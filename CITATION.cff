@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+type: article
+title: "Generalized Minimal Surfaces Are Smooth Almost Everywhere in Every Curved Space and Dimension"
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+date-released: "2026-12-15"
+version: "1.10"
+url: "https://github.com/david44hello/paper_riemannian-varifold-regularity"
+keywords:
+  - "stationary integral varifolds"
+  - "singular set"
+  - "Riemannian manifolds"
+  - "mean curvature flow self-shrinkers"
+  - "Almgren-Pitts min-max theory"

@@ -1,0 +1,1359 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Generalized Minimal Surfaces Are Smooth Almost Everywhere in Every Curved Space and Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\allowdisplaybreaks
+\emergencystretch=2.2em
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Regularity of Stationary Integral Varifolds in Curved Manifolds]{Generalized Minimal Surfaces Are Smooth Almost Everywhere in Every Curved Space and Dimension}
+\author{Dave Goel}
+\dedicatory{\normalfont\footnotesize First version: December 14, 2026. This version: December 15, 2026.}
+\subjclass[2020]{Primary 49Q15; Secondary 53A10, 53E10, 28A75}
+\keywords{stationary integral varifolds, singular set, Riemannian manifolds, mean curvature flow self-shrinkers, Almgren--Pitts min-max theory}
+
+\begin{document}
+
+\begin{abstract}
+Allard's 1972 regularity theorem shows that a stationary integral $m$-varifold is smooth on an open dense set, yet whether its interior singular set can have positive $m$-dimensional measure in a curved manifold has remained open without stability or minimizing assumptions. We prove that in any smooth Riemannian manifold $(M^{m+n}, g)$, every stationary integral $m$-varifold satisfies $\dim_{\mathcal{H}_g}(\mathrm{Sing}\,V) \le m - 1$ and hence $\mathcal{H}^m_g(\mathrm{Sing}\,V) = 0$, with no stability, minimizing, orientability, density, or codimension hypotheses. We also prove the Riemannian multiplicity-$Q$ local regularity criterion. By conformal equivalence, the same codimension-one bound follows for every smoothly weighted ($f$-stationary) integral varifold (including higher-codimension mean curvature flow self-shrinkers, solitons, and negative-time slices of Brakke tangent flows) and for higher-codimension Almgren--Pitts min-max minimal varifolds.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $(M^{m+n}, g)$ be a smooth Riemannian manifold without boundary of dimension $m + n$, with $m, n \ge 1$. An integral $m$-varifold $V$ in an open subset $U \subseteq M$ carries the weight measure $\mu = \|V\|_g = \theta\,\mathcal{H}^m_g \llcorner E$, where $E \subseteq U$ is countably $\mathcal{H}^m_g$-rectifiable and $\theta : E \to \mathbb{N}_{\ge 1}$ is locally $\mathcal{H}^m_g$-integrable. At $\mu$-almost every $x \in U$, let $T_x V \subseteq T_x M$ denote the approximate tangent $m$-plane and $P_{T_x V} : T_x M \to T_x V$ the $g$-orthogonal projection. The varifold $V$ is \emph{stationary} in $(U, g)$ if its first variation vanishes under every compactly supported $C^1$ ambient deformation:
+\[
+\delta_g V(X) := \int_U \operatorname{div}_{T_x V, g} X(x)\, d\mu(x) = \int_U \operatorname{tr}_g\bigl(P_{T_x V} \nabla^g X(x)\bigr)\, d\mu(x) = 0 \qquad \forall\, X \in C^1_c(U; TM).
+\]
+For any integral $m$-varifold $V$ in $U$ (stationary, $f$-stationary, or in a metric of finite regularity), a point $p \in \mathrm{spt}\,\mu \cap U$ is \emph{regular} ($p \in \mathrm{Reg}\,V$) if there exist an open neighborhood $W \subseteq U$ of $p$, a boundaryless embedded $C^1$ $m$-submanifold $\Sigma \subseteq W$, and an integer $q \in \mathbb{N}_{\ge 1}$ such that $\mathrm{spt}\,\mu \cap W = \Sigma$ and $V \llcorner W = q|\Sigma|$. The \emph{interior singular set} $\mathrm{Sing}\,V := (\mathrm{spt}\,\mu \cap U) \setminus \mathrm{Reg}\,V$ is relatively closed in $\mathrm{spt}\,\mu \cap U$. By normal first variation and elliptic regularity, every local $C^1$ sheet $\Sigma$ automatically upgrades to a smooth embedded $g$-minimal $m$-submanifold when $g$ is smooth, a smooth $f$-minimal $m$-submanifold when $V$ is $f$-stationary with $f \in C^\infty(U)$, and a $C^{J_{\mathrm{met}}+2,\alpha}$ $g$-minimal sheet when $g \in C^{J_{\mathrm{met}}+2}(U)$ (Theorem~\ref{thm:minmax-finite}(2)). By Allard's interior regularity theory (recalled in \cite[Section 1]{BDD25} and \cite[Section 2.1]{NV20}), $\mathrm{Sing}\,V$ is nowhere dense in $\mathrm{spt}\,\mu \cap U$ whenever $V$ is stationary.
+
+Whether an unrestricted stationary integral $m$-varifold can nevertheless carry a singular set of positive $\mathcal{H}^m$-measure remained open for over five decades after Allard's theorem. In flat Euclidean open sets $U \subseteq \mathbb{R}^{m+n}$, Brena, Decio, and De Lellis \cite[Conjectures 1.1--1.3]{BDD25} codified the three fundamental regularity conjectures: the sharp codimension-one bound $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$, almost-everywhere regularity $\mathcal{H}^m(\mathrm{Sing}\,V) = 0$, and the local multiplicity-$Q$ regularity criterion. Recent work resolved these conjectures in flat Euclidean open sets \cite{Ope26a, Ope26b}, together with $\mathcal{H}^m(\mathrm{Sing}\,V) = 0$ on round spheres $S^{m+n}$ via Euclidean coning into $\mathbb{R}^{m+n+1}$ \cite[Corollary 1.2 and Section 9]{Ope26a}; combining the punctured-cone singular-set identity on \cite[p. 76]{Ope26a} with \cite[Theorem 1.1]{Ope26b} and product slicing also yields $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$ on round spheres.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig1_singular_dim_landscape.pdf}
+\caption{\textbf{Singular-set dimension bounds across ambient geometries and variational classes.} (a)~Previously, the codimension-one bound $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$ was known in flat Euclidean space and round spheres \cite{Ope26a, Ope26b}; in general smooth Riemannian manifolds and for $f$-stationary or MCF soliton varifolds, only the lower strata $\mathcal{S}^{m-1}$ were bounded \cite{NV20}, leaving $\mathcal{H}^m(\mathrm{Sing}\,V) = 0$ open, while general $H_V \in L^\infty$ allows $\mathcal{H}^m(\mathrm{Sing}\,V) > 0$ \cite{Bra78}. (b)~Theorems~\ref{thm:main-dim}, \ref{thm:f-stationary}, and \ref{thm:minmax-finite} prove $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$ and $\mathcal{H}^m(\mathrm{Sing}\,V) = 0$ in all smooth Riemannian manifolds, min-max realizations, $f$-stationary varifolds, and higher-codimension MCF solitons and Brakke tangent flows.}
+\label{fig:dim-landscape}
+\end{figure}
+
+In general curved smooth Riemannian manifolds $(M^{m+n}, g)$, as well as for $f$-stationary varifolds, higher-codimension mean curvature flow self-shrinkers and solitons, and Almgren--Pitts min-max varifolds, even $\mathcal{H}^m_g(\mathrm{Sing}\,V) = 0$ remained open in arbitrary dimension and codimension. Two geometric phenomena mark the exact boundary of the theory. First, almost-everywhere regularity fails outright for integral varifolds with general bounded generalized mean curvature $H_V \in L^\infty$ \cite[pp. 2--3]{BDD25}: Brakke \cite[Section 6.1, pp. 162--163]{Bra78} constructed a double plane joined by dense bent-catenoid necks leaving a positive-measure residual singular set despite bounded mean curvature, and even the union of an $m$-plane with the graph of a smooth nonnegative function vanishing on a positive-measure Cantor set exhibits the same failure. Second, for every $m \ge 3$, De Lellis, Hirsch, Lihn, and Spolaor \cite[Theorem 1.1 and Remark 4.2]{DHLS26} constructed smooth Riemannian $(m + 1)$-manifolds admitting stationary integral $m$-varifolds with a flat multiplicity-$2$ tangent plane and infinite topology accumulating at a singular point.
+
+In this paper, we establish the complete Riemannian regularity theory across arbitrary smooth manifolds, arbitrary smooth conformal weights, higher-codimension mean curvature flow solitons and tangent flows, and higher-codimension Almgren--Pitts min-max minimal varifolds (Figure~\ref{fig:dim-landscape} and Table~\ref{tab:comparison}). We now state our four main theorems.
+
+\begin{theorem}[Riemannian Codimension-One Singular-Set Bound and Almost-Everywhere Regularity]\label{thm:main-dim}
+Let $m, n \ge 1$, let $(M^{m+n}, g)$ be a smooth Riemannian manifold, let $U \subseteq M$ be open, and let $V$ be a stationary integral $m$-varifold in $(U, g)$. Then its interior singular set satisfies
+\[
+\dim_{\mathcal{H}_g}(\mathrm{Sing}\,V) \le m - 1, \qquad\text{and in particular}\qquad \mathcal{H}^m_g(\mathrm{Sing}\,V) = 0.
+\]
+No stability, minimizing, orientability, density-upper-bound, or codimension hypothesis is required. The dimension bound $m - 1$ is sharp in every dimension $m \ge 1$ and codimension $n \ge 1$.
+\end{theorem}
+
+\begin{table}[!t]
+\centering
+\caption{Summary of singular-set regularity across ambient geometries and variational classes.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\textbf{Geometric / variational class} & \textbf{Prior Literature} & \textbf{This Paper} \\
+\midrule
+Flat Euclidean $\mathbb{R}^{m+n}$ (stationary) & $\dim_{\mathcal{H}} \le m-1$, $\mathcal{H}^m = 0$, mult.-$Q$ local regularity \cite{Ope26a, Ope26b} & Preserved as the flat case ($g = g_{\mathrm{Eucl}}$) \\[4pt]
+Round spheres $S^{m+n}$ (stationary) & $\mathcal{H}^m = 0$ via Euclidean cone \cite{Ope26a}; $\dim_{\mathcal{H}} \le m-1$ via \cite{Ope26b} & Direct intrinsic proof without ambient coning \\[4pt]
+Smooth curved $(M^{m+n}, g)$ (stationary, all $m,n \ge 1$) & Lower strata $\dim_{\mathcal{H}}(\mathcal{S}^{m-1}) \le m-1$ \cite{NV20}; $\mathcal{H}^m = 0$ open & \textbf{Sharp $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m-1$}, $\mathcal{H}^m = 0$, mult.-$Q$ criterion (Thms.~\ref{thm:main-dim}--\ref{thm:mult-q}) \\[4pt]
+$f$-Stationary, MCF self-shrinkers, solitons, Brakke tangent flows & Lower strata only \cite{NV20}; $\mathcal{H}^m = 0$ open in arbitrary codimension & \textbf{Sharp $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m-1$}, $\mathcal{H}^m = 0$ via $\tilde{g} = e^{2f/m}g$ (Thm.~\ref{thm:f-stationary}) \\[4pt]
+Almgren--Pitts min-max varifolds \& $C^{J_{\mathrm{met}}+2}$ metrics & Index bounds \cite{GT26}; $C^\infty$ rectifiability \cite{BDF25, Kol26}; $\mathcal{H}^m = 0$ open & \textbf{Sharp $\dim_{\mathcal{H}}(\mathrm{Sing}\,S) \le m-1$} and finite metric order $C^{J_{\mathrm{met}}+2}$ (Thm.~\ref{thm:minmax-finite}) \\[4pt]
+General bounded $H_V \in L^\infty$ (non-variational) & Regularity fails: $\mathcal{H}^m(\mathrm{Sing}\,V) > 0$ \cite{Bra78, BDD25} & Sharp boundary contrasted with smooth variational $H_V = (\nabla^g f)^\perp$ (Sec.~7.3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Riemannian Multiplicity-$Q$ Local Regularity Criterion]\label{thm:mult-q}
+Let $m, n \ge 1$, let $(M^{m+n}, g)$ be a smooth Riemannian manifold, and let $V$ be a stationary integral $m$-varifold in an open subset $U \subseteq M$. Suppose $p \in \mathrm{spt}\,\|V\|_g \cap U$ satisfies:
+\begin{enumerate}
+\item there exist a positive integer $Q \in \mathbb{N}_{\ge 1}$ and an $m$-plane $\Pi \subseteq T_p M$ such that the dilated varifolds $V_{p, r} := (\eta_{p, r})_\# V$ in geodesic normal coordinates at $p$ converge weakly as varifolds to $Q|\Pi|$ as $r \downarrow 0$; and
+\item the multiplicity-defect set has vanishing relative density at $p$:
+\[
+\lim_{r \downarrow 0} r^{-m} \|V\|_g\bigl(B_r^g(p) \cap \{\theta \neq Q\}\bigr) = 0.
+\]
+\end{enumerate}
+Then $p \in \mathrm{Reg}\,V$: there exist an open neighborhood $W \subseteq U$ of $p$ and a smooth embedded $g$-minimal $m$-submanifold $\Sigma \subseteq (W, g)$ without boundary in $W$ such that $V \llcorner W = Q|\Sigma|$.
+\end{theorem}
+
+\begin{theorem}[$f$-Stationary Integral Varifolds, Higher-Codimension MCF Self-Shrinkers, Solitons, and Brakke Tangent Flows]\label{thm:f-stationary}
+Let $m, n \ge 1$, let $(M^{m+n}, g)$ be a smooth Riemannian manifold, let $U \subseteq M$ be open, and let $f \in C^\infty(U)$. Let $V$ be an integral $m$-varifold in $U$ that is $f$-stationary, meaning
+\[
+\delta_{g, f} V(X) := \int_U \bigl(\operatorname{div}_{T_x V, g} X(x) + \langle \nabla^g f(x), X(x) \rangle_g\bigr)\, e^{f(x)}\, d\|V\|_g(x) = 0 \qquad \forall\, X \in C^1_c(U; TM),
+\]
+equivalently, the entire first variation of $V$ in $(U, g)$ has no singular part and equals $\delta_g V(Y) = -\int_U \langle H_V, Y \rangle_g\, d\|V\|_g$ with generalized mean curvature $H_V(x) = (\nabla^g f(x))^{\perp_{T_x V}}$ for $\|V\|_g$-almost every $x \in U$. Then
+\[
+\dim_{\mathcal{H}_g}(\mathrm{Sing}\,V) \le m - 1 \qquad\text{and}\qquad \mathcal{H}^m_g(\mathrm{Sing}\,V) = 0.
+\]
+In particular, in $\mathbb{R}^{m+n}$ for arbitrary $m, n \ge 1$:
+\begin{enumerate}
+\item Every integral mean curvature flow self-shrinker varifold ($H_V + \frac{1}{2} x^\perp = 0$, $f(x) = -\frac{1}{4}|x|^2$), translating soliton varifold ($H_V = v^\perp$, $f(x) = \langle v, x\rangle$ for $v \in \mathbb{R}^{m+n}$), and expanding soliton varifold ($H_V - \frac{1}{2} x^\perp = 0$, $f(x) = +\frac{1}{4}|x|^2$) satisfies $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$ and $\mathcal{H}^m(\mathrm{Sing}\,V) = 0$.
+\item Let $\{\mu_t\}_{t \in [0, T)}$ be an $m$-dimensional integral Brakke flow in $\mathbb{R}^{m+n}$ (cf.\ \cite{Bra78}, \cite{Ilm95}, \cite[Definition 2.1]{ST22}), let $(y, s) \in \mathbb{R}^{m+n} \times (0, T)$ be any interior positive-time spacetime point, and suppose either that $\{\mu_t\}$ satisfies Ilmanen's global initial area-ratio bound \cite[eq. (6)]{Ilm95} or more generally that $\{\mu_t\}$ obeys a uniform local area-ratio bound $\sup\{R^{-m}\mu_t(B_R(x)) : t \in (s - r_1^2, s),\, x \in B_{r_1}(y),\, 0 < R < r_1\} < \infty$ in a backward parabolic neighborhood of $(y, s)$. Then for every tangent flow $\{\nu_t\}_{t < 0}$ at $(y, s)$ (defined as an integral Brakke flow limit in the class of \cite[Definition 2.1]{ST22} with Radon-measure convergence at every $t < 0$; under \cite[eq. (6)]{Ilm95}, existence of such subsequential limits is supplied by \cite[Lemma 8, p. 15]{Ilm95}) and every negative time $t < 0$, the time-slice $\nu_t$ is the weight measure of the $\sqrt{-t}$-dilation of a normalized self-shrinking integral $m$-varifold (satisfying $H_{\nu_t} + x^\perp/(2(-t)) = 0$) whose interior singular set satisfies $\dim_{\mathcal{H}}(\mathrm{Sing}\,\nu_t) \le m - 1$ and $\mathcal{H}^m(\mathrm{Sing}\,\nu_t) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Higher-Codimension Almgren--Pitts Min-Max Varifolds and Non-Circular Finite Metric Regularity]\label{thm:minmax-finite}
+Let $m, n \ge 1$ and let $(M^{m+n}, g)$ be a closed smooth Riemannian manifold.
+\begin{enumerate}
+\item Every stationary integral $m$-varifold $S \in \mathcal{IV}_m(M)$ produced by Almgren--Pitts min-max theory in $(M^{m+n}, g)$ (including every stationary integral realization of the $m$-dimensional Gromov $p$-widths $\omega_p^m(M, g)$; see \cite[Theorem 1.2 and Definition 3.2]{GT26} for the arbitrary-codimension finite-Morse-index min-max realization with $\mathrm{index}(S) \le pn$, and \cite{LMN18} for the codimension-one volume-spectrum Weyl law) satisfies
+\[
+\dim_{\mathcal{H}_g}(\mathrm{Sing}\,S) \le m - 1 \qquad\text{and}\qquad \mathcal{H}^m_g(\mathrm{Sing}\,S) = 0.
+\]
+\item \textup{(Non-Circular Finite Metric Regularity)} For every positive integer $Q \ge 1$ and dimensions $m, n \ge 1$, there exists a finite regularity integer $J_{\mathrm{met}} = J_{\mathrm{met}}(m, n, Q) \ge 16$ such that if $g \in C^{J_{\mathrm{met}}+2}(U)$ is a Riemannian metric of class $C^{J_{\mathrm{met}}+2}$ and $V$ is a stationary integral $m$-varifold in $(U, g)$, then the multiplicity-bounded singular locus $\mathrm{Sing}_{\le Q} V := \{x \in \mathrm{Sing}\,V : \Theta^m_g(\|V\|_g, x) \le Q\}$ satisfies $\dim_{\mathcal{H}_g}(\mathrm{Sing}_{\le Q} V) \le m - 1$ and $\mathcal{H}^m_g(\mathrm{Sing}_{\le Q} V) = 0$, and Theorem~\ref{thm:mult-q} holds at every point of density $Q$ with $\Sigma$ an embedded $g$-minimal submanifold of class $C^{J_{\mathrm{met}}+2,\alpha}$ for every $0 < \alpha < 1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Background and Overview of the Proof}
+
+Classical Almgren--Federer stratification and the quantitative stratification of Naber and Valtorta \cite[Theorem 1.5]{NV20} control all lower strata $\mathcal{S}^k(V)$ ($0 \le k \le m - 1$) under local bounds on ambient curvature, injectivity radius, generalized mean curvature, and mass. Here $\mathcal{S}^k(V)$ consists of points where no tangent cone splits off an $\mathbb{R}^{k+1}$ factor; each stratum is countably $k$-rectifiable, so $\dim_{\mathcal{H}}(\mathcal{S}^{m-1}(V)) \le m - 1$.
+
+The flat singular set $\mathrm{Sing}\,V \setminus \mathcal{S}^{m-1}(V)$, consisting of singular points that admit a flat tangent plane $Q|\Pi|$ ($Q \ge 2$), is the main obstacle to Theorems~\ref{thm:main-dim} and \ref{thm:mult-q}. Earlier results handled it only in restricted settings: area-minimizing currents in $C^{3,\varepsilon_0}$ manifolds \cite[Theorem 0.3]{DS16b} via the center manifold \cite[Theorem 1.17]{DS16a} ($\dim_{\mathcal{H}} \le m - 2$), two-valued stationary Lipschitz graphs \cite[Theorem 1.2]{HS24}, classes built around an $\varepsilon$-regularity axiom \cite[Theorem A]{KMW26}, countable smooth or finite-order coverings off a null set rather than local embeddedness \cite[Theorem 1.2]{BDF25}, \cite[Theorem 1.1 and Corollary 10.8]{Kol26}, or flat Euclidean space and round spheres \cite{Ope26a, Ope26b}.
+
+One cannot transfer \cite{Ope26a, Ope26b} to a curved manifold $(M^{m+n}, g)$ by Nash embedding $M^{m+n} \hookrightarrow \mathbb{R}^N$ and treating $V$ as a varifold of bounded extrinsic mean curvature: almost-everywhere regularity fails in that class \cite[pp. 2--3]{BDD25}, \cite[Section 6.1]{Bra78}, and extrinsic curvature forcing produces $O(L_i \sqrt{e})$ terms that swamp the height-square scale $a_i^2$ whenever $a_i \ll L_i$.
+
+We therefore work directly in Riemannian Fermi coordinates $\Psi(y, z) = \exp_y^g(z)$ around reference disks $S \subseteq (M^{m+n}, g)$, using exact stationarity $\delta_g V = 0$. In Section~3, combining a radial-gauge normal frame with Cartan's formula $\mathcal{L}_X(\psi_1^* \mathrm{vol}_{\Sigma_1})$ cancels the linear-in-height Codazzi trace $\sum_\alpha R_g(e_\alpha, X, e_\alpha, z_{\mathrm{phys}})$, leaving only quadratic curvature terms $O(|R_g|\,|z_{\mathrm{phys}}|^2 |X|)$ and a cubic lift error $O(|R_g|\,|R^\perp|\,|z_{\mathrm{phys}}|^3 |X|)$. Away from $S$, the fiber tangent space $\ker(d\pi_q)$ departs from $\mathcal{V}_q = \mathcal{H}_q^\perp$ at order $O(|R_g|\,|z|^2)$ (as on $S^2 \times \mathbb{R}$; Figure~\ref{fig:fermi-nonorthogonality}): scaling absorbs the resulting mixed derivative error, the first Bianchi identity kills the leading vertical-vertical curvature block against symmetric $P_{vv}$, and the polar-projected normal frame $F = P_{\mathcal{V}_q}\widetilde{E}(\widetilde{E}^* P_{\mathcal{V}_q}\widetilde{E})^{-1/2} \subset \mathcal{V}_q$ removes all zero-tilt $hh$-errors at all three applications of the normal height test in \cite[Sections 4--6]{Ope26a} (Sections~3--4).
+
+In Section~5, setting $w := \nabla^g(\rho \circ \pi_S) = d\pi_S^* u$, $b := |(I - P_T)w|_g^2$, $h_r := |P_T w|_g^2 / |w|_g^2$, and $Y := \rho w / |w|_g^2$ keeps $|\langle Z, P_T w\rangle_g| \le |z|\sqrt{b h_r}$ exact with Gauss's Lemma $\nabla^g(|z|^2) = 2Z$, while normal holonomy yields the Jacobi operator $L_{S',g} = -\Delta^\perp_{S'} - \mathcal{A}_{S'} - \mathrm{Ric}^\perp_g$ for $-H_{\exp_{S'}^g(v), g}$ and proves Theorem~\ref{thm:mult-q} and $\mathcal{H}^m_g(\mathrm{Sing}\,V) = 0$. All working orders $(p, J_0, \beta_1, \zeta, \kappa)$, $J_{\mathrm{se}}$, $j_{\mathrm{center}}$, $j_{\mathrm{fit}} = j_{\mathrm{center}} + 1$, $(q, s, j_{\mathrm{coeff}})$, and $k_0 > j_{\mathrm{fit}} + 4$ are fixed before choosing $J_{\mathrm{met}}(m, n, Q)$ (Sections~2, 5, and 7). In Section~6, along prescribed flat scales $L_i \downarrow 0$, we prove planar integrality directly via Proposition~\ref{prop:proj-jac}, compare consecutive fitting intervals multiplicatively, and choose a slow dilation $d'_i \downarrow 0$ ($L_i/d'_i \to 0$) so dilated curvature derivatives vanish while $|R_{\tilde{g}_i}|\,|z_{\mathrm{phys}}|^2 \le C L_i^2 |z_i|^2 = o(a_i^2)$ even for $a_i \ll L_i^2$. Finally, the Fermi-normal shift $S = \exp_{S_i}^{g_i}(\widetilde{w})$ keeps $|H_{S,g_i}| + |\nabla^\perp H_{S,g_i}| = o(a_i)$, $\langle Y, G\rangle_{g_i} = d^2$, footpoint drift $\operatorname{dist}_{S_i}(y', y) = o(a_i^2)$, and $\Phi^*(d\mathrm{vol}_S) = (1 + o(a_i^2))\,d\mathrm{vol}_{S_i}$, proving Theorem~\ref{thm:main-dim}.
+
+
+\section{Riemannian Preliminaries, Monotonicity, and Conformal \texorpdfstring{$f$}{f}-Stationarity}
+
+\subsection{Local Normal Coordinates, Non-Circular Derivative Hierarchy, and Curvature Scaling}
+
+Since Theorems 1.1, 1.2, and 1.3 are local assertions on $U \subseteq M$, we fix an interior point $p_0 \in U$ and work inside a geodesic normal coordinate ball $B_{r_*}^g(p_0) \Subset U$ with $0 < r_* < \frac{1}{4}\operatorname{inj}_g(p_0)$. Throughout this paper we adopt the Riemann curvature sign convention
+\begin{equation*}
+R_g(X, Y) Z := \nabla^g_X \nabla^g_Y Z - \nabla^g_Y \nabla^g_X Z - \nabla^g_{[X, Y]} Z, \qquad R_{abcd} := \langle R_g(e_a, e_b) e_c, e_d \rangle_g,
+\tag{2.1}
+\end{equation*}
+for which sectional curvature of an orthonormal two-plane spanned by $X, Y$ is $K(X, Y) = \langle R_g(X, Y) Y, X \rangle_g = R_{1221} = -R_{1212}$ and the Jacobi equation along a geodesic $\gamma$ reads $J'' + R_g(J, \dot\gamma)\dot\gamma = 0$. In geodesic normal coordinates $x : B_{r_*}^g(p_0) \to B_{r_*}(0) \subset \mathbb{R}^{m+n}$ centered at $p_0$, the metric tensor expands as
+\[
+\begin{aligned}
+g_{ab}(0) &= \delta_{ab}, \qquad \partial_c g_{ab}(0) = 0, \\
+g_{ab}(x) &= \delta_{ab} - \frac{1}{3} R_{acdb}(p_0) x^c x^d + O(|x|^3) = \delta_{ab} + \frac{1}{3} R_{acbd}(p_0) x^c x^d + O(|x|^3).
+\end{aligned}
+\]
+
+(In particular, on a positively curved unit sphere where $R_{1221} = +1$ and $R_{1212} = -1$, the transverse metric coefficient $g_{11}(0, x^2) = 1 - \frac{1}{3}(x^2)^2 + O((x^2)^4)$ decreases away from the origin.)
+
+We fix our finite regularity orders in a strictly non-circular sequence depending only on $m, n$, and a prescribed multiplicity bound $Q \ge 1$ (cf. \cite[eq. (3.12)]{Ope26b}):
+\begin{enumerate}
+\item Fix an integer kernel exponent $p \ge 4$, set $J_0 := m + p + 4$, and choose parameters $0 < \beta_1 < \frac{1}{4}$, $0 < \zeta < \min\{1, 1/m\}$, and $\kappa > 0$ satisfying $3\kappa < \zeta$ and $\kappa(2 J_0 + 4) < 2\beta_1$.
+\item For each integer reference count $1 \le q' \le Q$, fix the signed-excess reference-disk order $J_{\mathrm{se}}(m, n, q') \ge 6$ (chosen nondecreasing in $q'$) strictly above the scalar-potential test order $J_{\mathrm{sc}}$ of \cite[Lemma 2.4]{Ope26a} and the Fermi-tube derivative requirements of Theorem 4.1 at counts $\le q'$.
+\item For each $1 \le q' \le Q$, fix the center-manifold regularity order $j_{\mathrm{center}}(q')$ strictly larger than $\max\{J_{\mathrm{se}}(m, n, q'),\, m/2 + 6\}$ with spare derivatives for compactness, radial normal frames, and the Fermi-normal shift, and set the local-fit order $j_{\mathrm{fit}}(q') := j_{\mathrm{center}}(q') + 1$.
+\item For each $1 \le q' \le Q$, fix the Sobolev/inversion orders $q(q') > m/2 + 1$, $s(q') > m/2 + j_{\mathrm{fit}}(q') + 3$, the finite coefficient order $j_{\mathrm{coeff}}(q')$ required for the $g$-minimal graph operator composition estimates in Proposition 5.1, and the fitting exponent $k_0(q') > j_{\mathrm{fit}}(q') + 4$.
+\item Finally, select the ambient metric regularity integer $J_{\mathrm{met}} = J_{\mathrm{met}}(m, n, Q)$ strictly last (never feeding $J_{\mathrm{met}}$ back into $j_{\mathrm{fit}}, q, s$, or $k_0$) as
+\[
+J_{\mathrm{met}}(m, n, Q) := \max_{1 \le q' \le Q}\Bigl(\max\bigl\{j_{\mathrm{fit}}(q'),\, k_0(q'),\, q(q') + 2,\, s(q') + 2,\, j_{\mathrm{coeff}}(q')\bigr\} + 10\Bigr).
+\]
+When working at a fixed multiplicity $Q$, we abbreviate $J_{\mathrm{se}} := J_{\mathrm{se}}(m, n, Q)$, $j_{\mathrm{center}} := j_{\mathrm{center}}(Q)$, $j_{\mathrm{fit}} := j_{\mathrm{fit}}(Q)$, $q := q(Q)$, $s := s(Q)$, $j_{\mathrm{coeff}} := j_{\mathrm{coeff}}(Q)$, and $k_0 := k_0(Q)$.
+\end{enumerate}
+
+When $g \in C^{J_{\mathrm{met}}+2}(U)$, the Christoffel symbols lie in $C^{J_{\mathrm{met}}+1}(U)$, the geodesic exponential map lies in $C^{J_{\mathrm{met}}+1}$, the pullback metric in geodesic normal coordinates has uniform $C^{J_{\mathrm{met}}}$ bounds, and the Riemann curvature tensor $R_g$ lies in $C^{J_{\mathrm{met}}}(U)$ with uniform covariant derivative bound $\Lambda_g := \sum_{k=0}^{J_{\mathrm{met}}} \|\nabla^{g,k} R_g\|_{L^\infty(B_{r_*}^g(p_0))} < \infty$.
+
+For any base point $p \in B_{r_*/2}^g(p_0)$, any fixed working radius $R > 0$, and any dilation scale $r \in (0, r_*/(4R))$, define the rescaled normal-coordinate map $\eta_{p, r}(q) := r^{-1} (\exp_p^g)^{-1}(q) : B_{r R}^g(p) \to B_R(0) \subset T_p M \cong \mathbb{R}^{m+n}$, the pushed-forward varifold $V_{p, r} := (\eta_{p, r})_\# V$ with weight $\mu_{p, r} := r^{-m}(\eta_{p, r})_\# \mu$, and the rescaled ambient metric $g_{p, r}(y) := r^{-2} (\eta_{p, r}^{-1})^* g(y) = (g^{(p)}_{ab}(r y))_{a,b=1}^{m+n}$, where $g^{(p)}_{ab}$ denotes the metric components in geodesic normal coordinates centered at $p$. For every integer $0 \le k \le J_{\mathrm{met}}$,
+\begin{equation*}
+\|g_{p, r} - \delta\|_{C^{J_{\mathrm{met}}}(B_R)} \le C_R r^2, \qquad \|\nabla^{g_{p, r}, k} R_{g_{p, r}}\|_{L^\infty(B_R)} = r^{2+k} \|\nabla^{g, k} R_g\|_{L^\infty(B_{r R}^g(p))} \le C_k \Lambda_g r^{2+k}.
+\tag{2.2}
+\end{equation*}
+
+Because $\eta_{p, r}$ is a homothety from $(B_{r R}^g(p), r^{-2} g)$ onto $(B_R(0), g_{p, r})$, $V$ is stationary in $(B_{r R}^g(p), g)$ if and only if $V_{p, r}$ is stationary in $(B_R(0), g_{p, r})$.
+
+Throughout the paper, for an embedded $m$-submanifold $S \subseteq (M^{m+n}, g)$ we denote by $\nabla^g$ the Levi-Civita connection of $g$, by $\nabla^S$ and $\nabla^\perp$ the induced tangent and normal connections on $TS$ and $NS$, by $\mathrm{II}_S(a, b) := (\nabla^g_a b)^\perp$ the second fundamental form, by $H_{S, g} := \operatorname{tr}_{g_S} \mathrm{II}_S$ the mean curvature vector, and by $A_v : TS \to TS$ the shape operator $\langle A_v a, b \rangle_g = \langle \mathrm{II}_S(a, b), v \rangle_g$ for $v \in NS$.
+
+\subsection{Riemannian Monotonicity and Subharmonic Mean-Value Inequality}
+
+Here we record the curved version of \cite[Lemma 2.1]{Ope26a} and \cite[Section 5, eq. (5.9)]{Ope26b} in explicit form, with the curvature radius built straight into the hypotheses.
+
+\setcounter{theorem}{0}
+\begin{lemma}[Riemannian Monotonicity and Mean-Value Inequality]\label{lem:monotonicity}
+
+There exists a dimensional constant $C_0 = C_0(m, n) > 0$ such that the following holds. Let $(M^{m+n}, g)$ be a $C^3$ Riemannian manifold with sectional curvature bound $|K_g| \le \Lambda_0$ ($\Lambda_0 \ge 0$) on a geodesically convex open ball $B_{r_0}^g(p_0)$ satisfying
+\[
+r_0 < \frac{1}{4}\operatorname{inj}_g(p_0), \qquad 4\sqrt{\Lambda_0}\, r_0 < 1, \qquad C_0 \Lambda_0 r_0^2 \le \log 2,
+\]
+and let $V$ be a stationary integral $m$-varifold in $(B_{r_0}^g(p_0), g)$ with weight $\mu = \|V\|_g$. Then for every $p \in B_{r_0/2}^g(p_0)$ and every $0 < r < r_0/2$:
+\begin{enumerate}
+\item (Weighted Monotonicity and Lower Density Bound) The function
+\[
+r \longmapsto e^{C_0 \Lambda_0 r^2} r^{-m} \mu\bigl(B_r^g(p)\bigr)
+\]
+is nondecreasing on $(0, r_0/2)$. Consequently, the density $\Theta^m_g(\mu, p) := \lim_{r \downarrow 0} (\omega_m r^m)^{-1} \allowbreak \mu(B_r^g(p))$ exists at every $p \in B_{r_0/2}^g(p_0)$, is upper semicontinuous in $p$, satisfies $\Theta^m_g(\mu, p) \ge 1$ for every $p \in \mathrm{spt}\,\mu \cap B_{r_0/2}^g(p_0)$, and obeys
+\begin{equation*}
+\mu\bigl(B_r^g(p)\bigr) \ge e^{-C_0 \Lambda_0 r^2} \omega_m r^m \ge \frac{1}{2}\omega_m r^m \qquad \forall\, p \in \mathrm{spt}\,\mu \cap B_{r_0/2}^g(p_0),\; 0 < r < r_0/2.
+\tag{2.3}
+\end{equation*}
+\item (Quasi-Subharmonic Mean-Value Inequality) Suppose $G \ge 0$ is a $C^2$ ambient function on $B_{r_0}^g(p_0)$ satisfying $\operatorname{tr}_g(P_{T_x V} \operatorname{Hess}_g G(x)) \ge -\kappa_0 G(x)$ for $\mu$-almost every $x \in B_{r_0}^g(p_0)$, for some constant $\kappa_0 \ge 0$. Then for every $p \in \mathrm{spt}\,\mu \cap B_{r_0/2}^g(p_0)$ and every $0 < r < r_0/2$,
+\begin{equation*}
+G(p) \le \frac{e^{(C_0 \Lambda_0 + \kappa_0) r^2}}{\omega_m r^m} \int_{B_r^g(p)} G(x)\, d\mu(x).
+\tag{2.4}
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $p \in B_{r_0/2}^g(p_0)$, put $\rho(x) := \operatorname{dist}_g(x, p)$, and set $U_p(x) := \rho(x) \nabla^g \rho(x) = \nabla^g(\frac{1}{2}\rho^2)(x)$. Since $B_{r_0}^g(p_0)$ is geodesically convex with $r_0 < \frac{1}{4}\operatorname{inj}_g(p_0)$ and $4\sqrt{\Lambda_0} r_0 < 1$, $U_p$ is $C^1$ on $B_{r_0/2}^g(p)$ (enough for $\delta_g V(X) = 0$ and Hessian comparison with $g \in C^3$), and Hessian comparison for $\frac{1}{2}\rho^2$ yields an absolute $C_1 > 0$ with $|\langle \nabla^g_v U_p, v \rangle_g - 1| \le C_1 \Lambda_0 \rho(x)^2$ for unit $v \in T_x M$. Taking $C_0 := \frac{1}{2} m C_1$, every $m$-plane $T \subseteq T_x M$ satisfies
+\begin{equation*}
+\operatorname{div}_{T, g} U_p(x) = \operatorname{tr}_g(P_T \nabla^g U_p(x)) \ge m - 2 C_0 \Lambda_0 \rho(x)^2.
+\tag{2.5}
+\end{equation*}
+
+Take a nonnegative nonincreasing cutoff $f \in C^\infty([0, \infty))$ that is constant near $0$ and supported in $[0, 1)$. Then $f(\rho/r)$ is $C^2$ on $B_{r_0/2}^g(p)$, including at $p$, so $X = f(\rho/r) U_p \in C^1_c$ is an admissible test field. Put $I(r) := r^{-m} \int f(\rho/r)\, d\mu$; stationarity $\delta_g V(X) = 0$ yields
+\[
+0 = \int \Bigl(f(\rho/r) \operatorname{div}_{T, g} U_p + \frac{f'(\rho/r)}{r \rho} |P_T U_p|_g^2\Bigr)\, d\mu.
+\]
+Meanwhile,
+\[
+\frac{d I}{d\log r}(r) = r^{-m} \int \Bigl(-m f(\rho/r) - \frac{\rho}{r} f'(\rho/r)\Bigr)\, d\mu.
+\]
+Adding $r^{-m}$ times the stationarity identity and using $|U_p|_g^2 = \rho^2$, $|U_p|_g^2 - |P_T U_p|_g^2 = |P_T^\perp U_p|_g^2$, and (2.5),
+\[
+\frac{d I}{d\log r}(r) = r^{-m} \int \Bigl(f(\rho/r)(\operatorname{div}_{T,g} U_p - m) + \frac{-f'(\rho/r)}{r \rho} |P_T^\perp U_p|_g^2\Bigr)\, d\mu \ge -2 C_0 \Lambda_0 r^2 I(r).
+\]
+Hence $\frac{d}{dr}(e^{C_0 \Lambda_0 r^2} I(r)) \ge 0$, so $e^{C_0 \Lambda_0 r_1^2} I(r_1) \le e^{C_0 \Lambda_0 r_2^2} I(r_2)$ for $0 < r_1 < r_2 < r_0/2$. Approximating $\mathbf{1}_{[0, 1)}$ from below by such $f$ yields
+\[
+e^{C_0 \Lambda_0 r_1^2} r_1^{-m} \mu\bigl(B_{r_1}^g(p)\bigr) \le e^{C_0 \Lambda_0 r_2^2} r_2^{-m} \mu\bigl(B_{r_2}^g(p)\bigr).
+\]
+At any rectifiable density point $q \in E$, we have
+\[
+  \lim_{r_1 \downarrow 0} (\omega_m r_1^m)^{-1} \mu\bigl(B_{r_1}^g(q)\bigr) = \theta(q) \in \mathbb{N}_{\ge 1}.
+\]
+Because such points are dense in $\mathrm{spt}\,\mu$, we can choose $q_j \to p$ in $\mathrm{spt}\,\mu$ and radii $r_j \uparrow r$ to obtain $e^{C_0 \Lambda_0 r^2} r^{-m}\mu(B_r^g(p)) \ge \omega_m$. Since $C_0 \Lambda_0 r^2 \le C_0 \Lambda_0 r_0^2 \le \log 2$, we have $e^{-C_0 \Lambda_0 r^2} \ge \frac{1}{2}$, which gives (2.3). Upper semicontinuity of $\Theta^m_g(\mu, \cdot)$ follows directly from monotonicity and outer regularity of $\mu$.
+
+To prove (2.4), set $J(r) := r^{-m} \int f(\rho/r) G\, d\mu$ for the same cutoffs $f$, and test stationarity against $f(\rho/r) G U_p$. Adding $r^{-m}$ times the resulting first-variation identity gives
+\[
+\frac{d J}{d\log r}(r) \ge -2 C_0 \Lambda_0 r^2 J(r) + r^{-m} \int f(\rho/r) \langle \nabla^T G, U_p \rangle_g\, d\mu.
+\]
+Now put $F_r(t) := \int_t^\infty s f(s/r)\, ds$ for $t \ge 0$. Because $g \in C^3$ and $f$ is constant near $0$, the function $F_r(\rho) \ge 0$ is $C^2$ on $B_{r_0/2}^g(p)$ (including at $p$) and compactly supported in $B_r^g(p)$. Hence $F_r(\rho)\nabla^g G \in C^1_c(B_r^g(p); TM)$ is an admissible test field. Observe that $\nabla^g(F_r \circ \rho) = -f(\rho/r) U_p$ and $F_r(t) \le \int_t^r s f(t/r)\, ds \le \frac{1}{2} r^2 f(t/r)$. Testing stationarity with $F_r(\rho) \nabla^g G$ yields
+\[
+0 = \int \Bigl(F_r(\rho) \operatorname{tr}_g(P_T \operatorname{Hess}_g G) - f(\rho/r) \langle \nabla^T G, U_p \rangle_g\Bigr)\, d\mu.
+\]
+Rearranging this identity, we get
+\[
+\begin{aligned}
+\int f(\rho/r) \langle \nabla^T G, U_p \rangle_g\, d\mu &= \int F_r(\rho) \operatorname{tr}_g(P_T \operatorname{Hess}_g G)\, d\mu \\
+&\ge -\kappa_0 \int F_r(\rho) G\, d\mu \ge -\frac{1}{2}\kappa_0 r^2 \int f(\rho/r) G\, d\mu.
+\end{aligned}
+\]
+
+It follows that $\frac{d J}{d\log r}(r) \ge -(2 C_0 \Lambda_0 + \frac{1}{2}\kappa_0) r^2 J(r)$, so the map $r \mapsto e^{(C_0 \Lambda_0 + \frac{1}{4}\kappa_0) r^2} J(r)$ is nondecreasing. Approximating $\mathbf{1}_{[0,1)}$ monotonically from below gives
+\[
+  e^{(C_0 \Lambda_0 + \frac{1}{4}\kappa_0) r_1^2} r_1^{-m} \int_{B_{r_1}^g(p)} G\, d\mu \le e^{(C_0 \Lambda_0 + \frac{1}{4}\kappa_0) r^2} r^{-m} \int_{B_r^g(p)} G\, d\mu.
+\]
+Letting $r_1 \downarrow 0$ and using continuity of $G$, $\Theta^m_g(\mu, p) \ge 1$, and $\frac{1}{4}\kappa_0 \le \kappa_0$, we obtain (2.4).
+\end{proof}
+
+\subsection{Exact Conformal Equivalence for \texorpdfstring{$f$}{f}-Stationary Integral Varifolds}
+
+\setcounter{theorem}{1}
+\begin{proposition}[Exact Conformal $f$-Stationarity Equivalence]\label{prop:conformal}
+
+Let $m, n \ge 1$, let $(M^{m+n}, g)$ be a smooth Riemannian manifold, let $U \subseteq M$ be open, and let $f \in C^\infty(U)$. Define the conformally rescaled smooth Riemannian metric
+\[
+\tilde{g} := e^{2f/m} g \qquad\text{on } U.
+\]
+
+For any countably $\mathcal{H}^m_g$-rectifiable set $E \subseteq U$ and locally integrable positive integer multiplicity $\theta : E \to \mathbb{N}_{\ge 1}$, let $V = (E, \theta)$ denote the associated integral $m$-varifold. Then:
+\begin{enumerate}
+\item The weight measures satisfy $d\|V\|_{\tilde{g}} = e^f\, d\|V\|_g$ on $U$, while the support $\mathrm{spt}\,\|V\|_{\tilde{g}} = \mathrm{spt}\,\|V\|_g$, the approximate tangent planes $T_x V$, the multiplicity function $\theta$, and the upper and lower $m$-dimensional densities $\Theta^{*m}_{\tilde{g}}(\|V\|_{\tilde{g}}, x) = \Theta^{*m}_g(\|V\|_g, x)$ and $\Theta^m_{*, \tilde{g}}(\|V\|_{\tilde{g}}, x) = \Theta^m_{*, g}(\|V\|_g, x)$ (hence $\Theta^m_{\tilde{g}} = \Theta^m_g$ wherever defined) coincide identically.
+\item For every $X \in C^1_c(U; TM)$,
+\begin{equation*}
+\delta_{\tilde{g}} V(X) = \delta_{g, f} V(X) = \int_U \bigl(\operatorname{div}_{T_x V, g} X(x) + \langle \nabla^g f(x), X(x)\rangle_g\bigr)\, e^{f(x)}\, d\|V\|_g(x).
+\tag{2.6}
+\end{equation*}
+Hence $V$ is stationary in $(U, \tilde{g})$ iff $V$ is $f$-stationary in $(U, g)$. Equivalently, the first variation of $V$ in $(U, g)$ has no singular part and satisfies $\delta_g V(Y) = -\int_U \langle H_V, Y \rangle_g\, d\|V\|_g$ with $H_V(x) = (\nabla^g f(x))^{\perp_{T_x V}}$ for $\|V\|_g$-almost every $x \in U$.
+\item The interior singular sets coincide identically ($\mathrm{Sing}_{\tilde{g}} V = \mathrm{Sing}_g V$), and $\dim_{\mathcal{H}_{\tilde{g}}}(\mathrm{Sing}\,V) = \dim_{\mathcal{H}_g}(\mathrm{Sing}\,V)$, while $\mathcal{H}^m_{\tilde{g}}(\mathrm{Sing}\,V) = 0 \iff \mathcal{H}^m_g(\mathrm{Sing}\,V) = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $e^{2f/m} > 0$ is smooth on $U$, the metrics $g$ and $\tilde{g}$ are bi-Lipschitz on every compact subset $K \Subset U$. They therefore share the same topology, Borel sets, Hausdorff dimensions, $\mathcal{H}^m$-null sets, countably $m$-rectifiable sets, and approximate tangent $m$-planes $T_x V$.
+
+On any $m$-plane $T \subseteq T_x M$, the restriction $\tilde{g}|_T = e^{2f(x)/m} g|_T$ rescales the $m$-dimensional volume element by $(e^{2f(x)/m})^{m/2} = e^{f(x)}$. Thus $d\mathcal{H}^m_{\tilde{g}} \llcorner E = e^f\, d\mathcal{H}^m_g \llcorner E$ and $d\|V\|_{\tilde{g}} = e^f\, d\|V\|_g$. For $x \in U$ and small $r > 0$, we have the ball inclusions
+\[
+  B_{(1 - C r) e^{-f(x)/m} r}^g(x) \subseteq B_r^{\tilde{g}}(x) \subseteq B_{(1 + C r) e^{-f(x)/m} r}^g(x),
+\]
+while $e^{f(y)} = e^{f(x)}(1 + O(r))$ on $B_r^{\tilde{g}}(x)$. Hence the upper and lower $m$-dimensional densities at $x$ agree under $\tilde{g}$ and $g$. This proves (1).
+
+To prove (2), let $X \in C^1_c(U; TM)$ generate the flow $\Phi_t : U \to U$ for $|t| < \varepsilon$. Pick a precompact open set $W \Subset U$ containing $\operatorname{spt} X$; then $\|V\|_g(W)$ and $\|V\|_{\tilde{g}}(W)$ are finite even if the total mass on $U$ is infinite. Since $\Phi_t = \mathrm{id}$ outside $W$, we have
+\[
+\|(\Phi_t)_\# V\|_{\tilde{g}}(W) - \|V\|_{\tilde{g}}(W) = \int_W \Bigl(e^{f(\Phi_t(y))} J_{T_y V, g} \Phi_t(y) - e^{f(y)}\Bigr)\, d\|V\|_g(y),
+\]
+where $J_{T_y V, g} \Phi_t(y)$ denotes the $g$-tangential Jacobian of $\Phi_t$ along $T_y V$. Now differentiate at $t = 0$. Since
+\[
+  \left.\frac{d}{dt}\right|_{t=0} J_{T_y V, g}\Phi_t(y) = \operatorname{div}_{T_y V, g} X(y), \qquad \left.\frac{d}{dt}\right|_{t=0} e^{f(\Phi_t(y))} = e^{f(y)}\langle \nabla^g f(y), X(y)\rangle_g,
+\]
+identity (2.6) follows at once.
+
+Define $Y := e^f X \in C^1_c(U; TM)$; this gives a linear bijection on $C^1_c(U; TM)$. Along $T_x V$, the product rule gives
+\[
+\operatorname{div}_{T_x V, g} Y = e^f \bigl(\operatorname{div}_{T_x V, g} X + \langle (\nabla^g f)^{\top_{T_x V}}, X\rangle_g\bigr).
+\]
+Split $\nabla^g f = (\nabla^g f)^{\top_{T_x V}} + (\nabla^g f)^{\perp_{T_x V}}$ to rewrite (2.6) as
+\begin{equation*}
+\begin{aligned}
+\delta_{\tilde{g}} V(X) &= \int_U \Bigl(\operatorname{div}_{T_x V, g} Y(x) + \bigl\langle (\nabla^g f(x))^{\perp_{T_x V}}, Y(x) \bigr\rangle_g\Bigr)\, d\|V\|_g(x) \\
+&= \delta_g V(Y) + \int_U \bigl\langle (\nabla^g f)^{\perp_{T_x V}}, Y \bigr\rangle_g\, d\|V\|_g.
+\end{aligned}
+\tag{2.7}
+\end{equation*}
+Consequently, $\delta_{\tilde{g}} V = 0$ if and only if $\delta_g V(Y) = -\int_U \langle (\nabla^g f)^{\perp_{T_x V}}, Y \rangle_g\, d\|V\|_g$ for all $Y \in C^1_c(U; TM)$. That is, the first variation of $V$ in $(U, g)$ has no singular part and its generalized mean curvature is $H_V = (\nabla^g f)^{\perp_{T_x V}}$.
+
+Finally, regularity in Section 1 is defined solely through a local representation $V \llcorner W = q|\Sigma|$ for a boundaryless embedded $C^1$ $m$-submanifold $\Sigma \subseteq W$. Because this condition is metric-independent, $\mathrm{Reg}_{\tilde{g}} V = \mathrm{Reg}_g V$ and $\mathrm{Sing}_{\tilde{g}} V = \mathrm{Sing}_g V$, which proves (3).
+\end{proof}
+
+\section{Riemannian Fermi-Coordinate Calculus and First-Variation Identities}
+
+Let $(M^{m+n}, g)$ be an $(m+n)$-dimensional Riemannian manifold whose metric $g$ has class $C^{J_{\mathrm{met}}+2}$ on an open set $U \subseteq M$. Here $J_{\mathrm{met}} = J_{\mathrm{met}}(m, n, Q)$ is the non-circular finite regularity integer fixed in Section 2.1. It strictly exceeds the signed-excess order $J_{\mathrm{se}} \ge 6$, the center-manifold order $j_{\mathrm{center}}$, the fitting order $j_{\mathrm{fit}} = j_{\mathrm{center}} + 1$, the Sobolev inversion orders $q + 2$ and $s + 2$, the graph-operator coefficient order $j_{\mathrm{coeff}}$, and the fitting exponent $k_0$, with spare derivatives as in Section 2.1.
+
+Throughout the paper, we adopt the Riemann curvature sign convention
+\[
+R_g(X, Y) Z = \nabla^g_X \nabla^g_Y Z - \nabla^g_Y \nabla^g_X Z - \nabla^g_{[X, Y]} Z.
+\]
+Under this convention, the Jacobi equation along a constant-speed geodesic $\gamma$ is $J'' + R_g(J, \dot\gamma)\dot\gamma = 0$, and the sectional curvature of a two-plane spanned by orthonormal vectors $X, Y$ is $\langle R_g(X, Y)Y, X\rangle_g$. Work in a fixed precompact normal-coordinate chart around a base point $p_0 \in U$. We assume uniform curvature bounds across the entire working tube (not only at a footpoint):
+\[
+\sum_{k=0}^{J_{\mathrm{met}}} \|\nabla^{g,k} R_g\|_{L^\infty} \le K \le \Lambda_0
+\]
+for finite constants $K, \Lambda_0$. Let $V$ be a stationary integral $m$-varifold in this chart, with weight measure $\mu = \|V\|_g$.
+
+\subsection{The Riemannian Fermi tube, radial gauge, and scaled measures}
+
+Let $S \subset (M^{m+n}, g)$ be an embedded $m$-dimensional reference disk of class $C^{j_{\mathrm{disk}}+1}$ (where $J_{\mathrm{se}} \le j_{\mathrm{disk}} \le j_{\mathrm{fit}} \le J_{\mathrm{met}} - 10$), parameterized over a Euclidean base ball by a coordinate immersion $F$ with bounded coordinate derivatives through order $j_{\mathrm{disk}} + 1$, small coordinate slope, and a \textbf{uniformly small normal tube radius} $r_{\mathrm{tub}} > 0$ chosen in advance (depending only on $m, n$, the curvature bound $K \le \Lambda_0$, and the $C^{j_{\mathrm{disk}}+1}$ geometry of $S$, cf. \cite[p. 7]{Ope26a}) strictly below the normal injectivity radius of $S$ and sufficiently small that at every point $q = \exp_{y_0}^g(z_0)$ in the working tube $\mathcal{T}(S) := \Psi(\{(y, z) : |z|_g < r_{\mathrm{tub}}\})$:
+\begin{enumerate}
+\item the Riemannian Fermi exponential map
+\[
+\Psi : NS \supset \{(y, z) : |z|_g < r_{\mathrm{tub}}\} \longrightarrow M, \qquad \Psi(y, z) = \exp_y^g(z),
+\]
+is a $C^{j_{\mathrm{disk}}}$ diffeomorphism onto $\mathcal{T}(S)$ with uniformly bounded derivatives through order $j_{\mathrm{disk}}$ and uniformly bi-Lipschitz inverse $\Psi^{-1}(q) = (\pi(q), z_{\mathrm{phys}}(q))$, where $\pi : \mathcal{T}(S) \to S$ is the nearest-point projection and $z_{\mathrm{phys}}(q) \in N_{\pi(q)} S$ has $|z_{\mathrm{phys}}(q)|_g = \operatorname{dist}_g(q, S)$;
+\item both the normal-fiber tangent space $\ker(d\pi_q) = (d\exp_{y_0}^g)_{z_0}(N_{y_0} S)$ and the parallel-transported normal plane $\mathcal{P}_\gamma(N_{y_0} S)$ lie within orthogonal projection distance at most $\frac{1}{4}$ of $\mathcal{V}_q := \mathcal{H}_q^\perp$ (which holds automatically for $r_{\mathrm{tub}}$ sufficiently small depending on $K$ and $|A_S|$ by the $O(K |z_0|_g^2)$ Jacobi estimates of Section 3.2 below).
+\end{enumerate}
+
+We write $z = z_{\mathrm{phys}}$ when unambiguous. Because $S \in C^{j_{\mathrm{disk}}+1}$ and $g \in C^{J_{\mathrm{met}}+2}$, the normal bundle $NS$ admits local orthonormal frames of class $C^{j_{\mathrm{disk}}}$. We restrict $V$ to an open tubular cylinder inside this uniformly small tube $\mathcal{T}(S)$ whose support is separated from the vertical boundary $|z_{\mathrm{phys}}|_g = r_{\mathrm{tub}}$ over every compact subset of $S$ (in every downstream application in Sections 4--6, initial planar convergence or the small physical-height condition $\sup |z_{\mathrm{phys}}|_g \le e^{-\kappa T}$ / $|z_i| \le C a_i \downarrow 0$ places the entire restricted support deep inside this uniformly small tube with a positive support-free vertical cutoff gap preserved); as in \cite[Section 2.1]{Ope26a}, all test fields below have compact base support and are multiplied by a vertical cutoff equal to one near the restricted support, so no vertical boundary term appears.
+
+Denote by $\mathrm{II}(a, b) = (\nabla^g_a b)^\perp$ the second fundamental form of $S$ in $(M, g)$, by $H_{S,g} = \operatorname{tr}_{g_S} \mathrm{II}$ its mean curvature vector, and by $A_v \in \operatorname{End}(T_y S)$ the shape operator defined by $\langle A_v a, b\rangle_g = \langle \mathrm{II}(a, b), v\rangle_g$ for $v \in N_y S$. For any $q = \Psi(y_0, z_0) \in \mathcal{T}(S)$ with $z_0 = z_{\mathrm{phys}}(q)$, let $\gamma(t) = \exp_{y_0}^g(t z_0)$ ($t \in [0, 1]$) be the radial normal geodesic from $y_0 = \gamma(0)$ to $q = \gamma(1)$, let $\mathcal{P}_\gamma : T_{y_0} M \to T_q M$ denote $g$-parallel transport along $\gamma$, and let $Z(q) := \dot\gamma(1) = \frac{1}{2}\nabla^g(|z_{\mathrm{phys}}|_g^2)$ be the radial normal geodesic vector field.
+
+At $q$, let $\mathcal{H}_q := (d\Psi)_{(y_0, z_0)}(T_{y_0} S \oplus \{0\}) \subset T_q M$ be the horizontal Jacobi subspace induced by the normal connection $\nabla^\perp$ on $NS$ (explicitly, the space of values $J(1)$ of Jacobi fields along $\gamma$ satisfying $J(0) \in T_{y_0} S$ and $J'(0) = -A_{z_0} J(0)$), and let $\mathcal{V}_q := \mathcal{H}_q^\perp \subset T_q M$ be its $g$-orthogonal complement. Let $J_z : T_{y_0} S \to \mathcal{H}_q$ be the linear isomorphism $J_z(a) := (d\Psi)_{(y_0, z_0)}(a, 0)$, and let $D_z : N_{y_0} S \to T_q M$ be the fiber differential $D_z(v) := (d\exp_{y_0}^g)_{z_0}(v)$. Let $P = P_{T_q V} : T_q M \to T_q M$ be the $g$-orthogonal projection onto the approximate tangent plane $T_q V$ (with $P^c = I - P$), decomposed in the orthogonal splitting $T_q M = \mathcal{H}_q \oplus \mathcal{V}_q$ into blocks $P_{hh}, P_{hv}, P_{vh}, P_{vv}$. Following \cite[eq. (2.3)]{Ope26a}, define at $q$:
+\[
+B = I_{\mathcal{H}_q} - P_{hh}, \qquad e = \operatorname{tr} B = \operatorname{tr} P_{vv}, \qquad \lambda = |z_{\mathrm{phys}}|_g^2 + |H_{S,g}|_g^2 + |\nabla^\perp H_{S,g}|_g^2.
+\]
+
+Since $P$ has rank $m$ and $\dim \mathcal{H}_q = m$, $B$ is symmetric positive semidefinite with $0 \le e \le m$, and \cite[eq. (2.4)]{Ope26a} holds verbatim:
+\[
+P_{hv} P_{vh} = B - B^2, \qquad |P_{vh} a|_g^2 \le B[a, a], \qquad |P_{vh}|_g \le C \sqrt{e}.
+\]
+
+Push forward the weight, tilt, and geometric error measures to $S$ as in \cite[eq. (2.5)]{Ope26a}:
+\[
+\begin{aligned}
+\nu &= \pi_\# \mu, & M &= \nu - Q\,\mathrm{vol}_S, & D &= \pi_\#(e\mu), \\
+\Lambda &= \pi_\#(\lambda\mu), & L &= 2M - D, & \tau &= |M| + D + \Lambda.
+\end{aligned}
+\]
+
+Pick a chart center $y_* \in S$ and normalize base coordinates $y \in \mathbb{R}^m$ so $g_S = g_{\mathrm{Eucl}}$ at $y_*$. Writing $G_S$ for the matrix of $g_S$, put $C_y = G_S^{1/2}$ and take the $g$-orthonormal tangent frame $E_S = DF\, G_S^{-1/2}$ on $S$, identified with an orthonormal frame of $\mathcal{H}_q$ via the polar isometry $J_z (J_z^* J_z)^{-1/2}$ (agreeing with $\mathcal{P}_\gamma(E_S)$ up to $O(K|z|_g^2)$ once the symmetric shape factor is removed). Let $\{E_1(y), \dots, E_n(y)\}$ be a $g$-orthonormal normal frame of $NS$ in radial $\nabla^\perp$-parallel gauge centered at $y_*$; its normal connection one-form $\omega^\perp$ vanishes at $y_*$ and obeys $|\omega^\perp(y)| \le C l$ on a coordinate ball of radius $l$ around $y_*$. Parallel-transport $\{E_j(y)\}$ along each normal geodesic $\gamma_y(t) = \exp_y^g(t z)$ to obtain the $g$-orthonormal frame $\{\widetilde{E}_1(q), \dots, \widetilde{E}_n(q)\}$ of $\mathcal{P}_\gamma(N_y S)$, and take its orthonormal polar projection onto $\mathcal{V}_q$:
+\[
+F(q) := P_{\mathcal{V}_q} \widetilde{E}(q)\bigl(\widetilde{E}(q)^* P_{\mathcal{V}_q} \widetilde{E}(q)\bigr)^{-1/2} = \bigl(F_1(q), \dots, F_n(q)\bigr) \subset \mathcal{V}_q.
+\]
+By condition (2) above, every unit $v \in \mathcal{P}_\gamma(N_{y_0} S)$ satisfies $|P_{\mathcal{H}_q} v|_g \le \frac{1}{4}$ and $|P_{\mathcal{V}_q} v|_g^2 \ge \frac{15}{16}$, so $\widetilde{E}(q)^* P_{\mathcal{V}_q} \widetilde{E}(q) \ge \frac{15}{16} I_n$ on $\mathcal{T}(S)$, making $F(q)$ globally well-defined and $C^{j_{\mathrm{disk}}-1}$ with uniform derivative bounds on $\mathcal{T}(S)$.
+
+When scaling a physical base radius $l$ to $1$, we use coordinates $y/l$ and scaled heights $\zeta = (\zeta^1, \dots, \zeta^n) \in \mathbb{R}^n$ in the original base normal gauge,
+\[
+\zeta^j(q) := \frac{1}{l} \langle z_{\mathrm{phys}}(q), E_j(\pi(q))\rangle_g,
+\]
+divide all pushed-forward measures (including $\mathrm{vol}_S$) by $l^m$, and keep $\lambda$ in physical units. Put
+\[
+\gamma := l + \sup |z_{\mathrm{phys}}|_g,
+\]
+the supremum taken over the restricted support of $V$ above the chart; throughout Section 3, $C$ depends only on $m, n$, an upper bound for $Q$, $\Lambda_0$, and the $C^{j_{\mathrm{disk}}+1}$ tube bounds of $S$.
+
+\subsection{Jacobi-field expansions, fiber non-orthogonality, and exact projection relations}
+
+Fix $q = \Psi(y_0, z_0)$, an orthonormal basis $\{e_\alpha\}_{\alpha=1}^m$ of $T_{y_0} S$, and an orthonormal basis $\{\nu_j\}_{j=1}^n$ of $N_{y_0} S$, extended around $y_0$ in radial geodesic gauge on $TS$ and radial $\nabla^\perp$-parallel gauge on $NS$. In normal coordinates $x$ on $S$ at $y_0$, $\omega^\perp_j(x) = \int_0^1 t x^k R^\perp_{kj}(t x)\, dt$, so $\omega^\perp(y_0) = 0$ and $|\nabla \omega^\perp(y_0)|$ (hence the second covariant jet of $\{\nu_j\}$ at $y_0$) is at most $C|R^\perp(y_0)|$.
+\begin{enumerate}
+\item \textbf{Horizontal Jacobi fields.} Along $\gamma(t) = \exp_{y_0}^g(t z_0)$, $J_\alpha(t) = (d\Psi)_{(y_0, t z_0)}(e_\alpha, 0)$ solves $J_\alpha'' + R_g(J_\alpha, \dot\gamma)\dot\gamma = 0$ with $J_\alpha(0) = e_\alpha$, $J_\alpha'(0) = -A_{z_0} e_\alpha$, $J_\alpha''(0) = -R_g(e_\alpha, z_0) z_0$. Integrating twice in $\mathcal{P}_{\gamma|_t}$ yields
+\[
+\mathcal{P}_\gamma^{-1}\bigl(J_z(a)\bigr) = (I - A_{z_0}) a - \frac{1}{2} R_g(a, z_0) z_0 + O\bigl(K |z_0|_g^3 |a|_g\bigr) \qquad (a \in T_{y_0} S).
+\]
+Hence the angles between $\mathcal{H}_q = J_z(T_{y_0} S)$ and $\mathcal{P}_\gamma(T_{y_0} S)$, and between $\mathcal{V}_q = \mathcal{H}_q^\perp$ and $\mathcal{P}_\gamma(N_{y_0} S)$, are $O(K |z_0|_g^2)$. For $h_{\alpha\beta}(t) := \langle J_\alpha(t), J_\beta(t)\rangle_g$,
+\[
+h_{\alpha\beta}(t) = \delta_{\alpha\beta} - 2t\langle A_{z_0} e_\alpha, e_\beta\rangle_g + t^2\Bigl(\langle A_{z_0} e_\alpha, A_{z_0} e_\beta\rangle_g - \langle R_g(e_\alpha, z_0) z_0, e_\beta\rangle_g\Bigr) + O\bigl(t^3 K |z_0|_g^3\bigr),
+\]
+so $\det J_z := \sqrt{\det(h_{\alpha\beta}(1))}$ satisfies
+\[
+\det J_z = 1 - \langle H_{S,g}(y_0), z_0\rangle_g + O\Bigl(\bigl(|A_S|_g^2 + K\bigr)|z_0|_g^2\Bigr),
+\]
+with no $O(K |z_0|_g)$ term.
+\item \textbf{Vertical Jacobi fields and non-orthogonality of $\ker(d\pi_q)$ and $\mathcal{H}_q$.} For $v \in N_{y_0} S$, $J_v^{\mathrm{vert}}(t) = (d\exp_{y_0}^g)_{t z_0}(t v)$ has $J_v^{\mathrm{vert}}(0) = 0$, $(J_v^{\mathrm{vert}})'(0) = v$, $(J_v^{\mathrm{vert}})''(0) = 0$, $(J_v^{\mathrm{vert}})'''(0) = -R_g(v, z_0) z_0$, giving
+\[
+\mathcal{P}_\gamma^{-1}\bigl(D_z(v)\bigr) = v - \frac{1}{6} R_g(v, z_0) z_0 + O\bigl(K |z_0|_g^3 |v|_g\bigr).
+\]
+Pairing the two expansions and using $\langle R_g(a, z_0)z_0, v\rangle_g = \langle a, R_g(v, z_0)z_0\rangle_g$ yields
+\[
+\bigl\langle J_z(a), D_z(v)\bigr\rangle_g = -\frac{2}{3}\bigl\langle R_g(a, z_0)z_0, v\bigr\rangle_g + O\bigl(K |z_0|_g^3 |a|_g |v|_g\bigr).
+\]
+Even when $A_S \equiv 0$, this need not vanish: on $S^2 \times \mathbb{R}$ with orthonormal spherical directions $e_1, e_2$ and line direction $e_3$, taking a totally geodesic curve along $a = (e_1 + e_3)/\sqrt{2}$, $z_0 = t e_2$, $v = (e_1 - e_3)/\sqrt{2}$ gives parallel-frame values $(\cos t\, e_1 + e_3)/\sqrt{2}$ and $((\sin t/t) e_1 - e_3)/\sqrt{2}$, with inner product $(\frac{\sin t \cos t}{t} - 1)/2 = -t^2/3 + O(t^4) \neq 0$. Thus $\ker(d\pi_q) = D_z(N_{y_0} S)$ deviates from $\mathcal{V}_q = \mathcal{H}_q^\perp$ at order $O(K |z_0|_g^2)$.
+\item \textbf{Exact projection identities.} From $\pi(\Psi(y, z)) = y$ and Gauss's Lemma along $\gamma(t) = \exp_{y_0}^g(t z_0)$,
+\[
+d\pi_q \circ J_z = I_{T_{y_0} S}, \qquad d\pi_q(Z) = 0, \qquad Z \in \mathcal{V}_q,
+\]
+and the metric adjoint $d\pi_q^* u \in T_q M$ ($u \in T_{y_0} S$, $\langle d\pi_q^* u, w\rangle_g = \langle u, d\pi_q w\rangle_{g_S}$) splits orthogonally in $\mathcal{H}_q \oplus \mathcal{V}_q$ as
+\[
+d\pi_q^* u = (J_z^*)^{-1} u + \xi_u, \qquad \xi_u \in \mathcal{V}_q, \qquad |\xi_u|_g \le C K |z_0|_g^2 |u|_{g_S}, \qquad \langle \xi_u, Z\rangle_g = 0.
+\]
+Indeed, for $a \in T_{y_0} S$, $\langle d\pi_q^* u, J_z a\rangle_g = \langle u, a\rangle_{g_S} = \langle (J_z^*)^{-1} u, J_z a\rangle_g$ pins down the horizontal part as $(J_z^*)^{-1} u$; since $Z \in \ker(d\pi_q) \cap \mathcal{V}_q$, $\langle \xi_u, Z\rangle_g = \langle d\pi_q^* u, Z\rangle_g = \langle u, d\pi_q Z\rangle_{g_S} = 0$; and because $\ker(d\pi_q) = D_z(N_{y_0} S)$ makes angle $O(K |z_0|_g^2)$ with $\mathcal{V}_q$, $|d\pi_q|_{\mathcal{V}_q}| \le C K |z_0|_g^2$ and hence $|\xi_u|_g \le C K |z_0|_g^2 |u|_{g_S}$.
+\end{enumerate}
+
+\subsection{Cartan--Codazzi--Jacobi horizontal first variation}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig2_fermi_nonorthogonality.pdf}
+\caption{\textbf{Curved Fermi-tube geometry and fiber non-orthogonality.} (a)~In a curved ambient metric $g$, the normal-fiber tangent space $\ker(d\pi_q) = D_z(N_{y_0}S)$ deviates from the orthogonal complement $\mathcal{V}_q = \mathcal{H}_q^\perp$ at order $O(K|z_0|_g^2)$; testing normal variations with the orthonormal polar-projected frame $F = P_{\mathcal{V}_q}\widetilde{E}(\widetilde{E}^* P_{\mathcal{V}_q}\widetilde{E})^{-1/2} \subset \mathcal{V}_q$ eliminates zero-tilt horizontal leakage identically (Proposition~\ref{prop:gauss-normal}(2)). (b)~On unit $S^2 \times \mathbb{R}$ with $A_S \equiv 0$ (Section~3.2), the exact inner product $|\langle J_z(a), D_z(v)\rangle_g| = \frac{1}{2}(1 - \frac{\sin t \cos t}{t})$ closely tracks its leading curvature term $\frac{1}{3}t^2$ and stays strictly below the uniform small-angle tube cap for $t \lesssim 0.83$ (where normalizing by $|J_z(a)|_g |D_z(v)|_g$ reaches $|P_{\mathcal{H}_q}u_v|_g = \frac{1}{4}$).}
+\label{fig:fermi-nonorthogonality}
+\end{figure}
+
+
+\setcounter{theorem}{0}
+\begin{proposition}[Riemannian Curved Horizontal First Variation and Cartan--Codazzi Cancellation]\label{prop:horiz-fv}
+Let $S \subset (M^{m+n}, g)$ be a $C^{j_{\mathrm{disk}}+1}$ reference disk in the Fermi-tube setting of Section 3.1, and let $X \in \Gamma_c^2(TS)$ be a compactly supported tangent vector field on $S$. Then the stationary integral $m$-varifold $V$ satisfies
+\[
+\begin{aligned}
+\left|\int_S \operatorname{div}_S X\, dM - \int B : \nabla^S X\, d\mu\right| &\le C \int \bigl(|z_{\mathrm{phys}}|_g e + K |z_{\mathrm{phys}}|_g^2 \sqrt{e}\bigr)|\nabla^S X|_g\, d\mu \\
+&\quad + C \int \Bigl[\bigl(|\nabla^\perp H_{S,g}|_g + |z_{\mathrm{phys}}|_g\bigr)|z_{\mathrm{phys}}|_g + \sqrt{e}\,|z_{\mathrm{phys}}|_g\Bigr]|X|_g\, d\mu.
+\end{aligned}
+\]
+
+In coordinates scaled by physical radius $l$, the right-hand side is bounded by
+\[
+C \gamma \int (e + \lambda)\bigl(|\nabla X| + |X|\bigr)\, d\mu.
+\]
+
+Moreover, every ambient curvature contribution in the right-hand side carries a factor of $K$ multiplying $|z_{\mathrm{phys}}|_g^2$, $|z_{\mathrm{phys}}|_g^2 \sqrt{e}$, $|z_{\mathrm{phys}}|_g \sqrt{e}$, or $|z_{\mathrm{phys}}|_g e$.
+\end{proposition}
+
+\begin{proof}
+Define the Fermi lift $\widetilde{X} \in \Gamma_c^1(\mathcal{T}(S); TM)$ by $\widetilde{X}(\Psi(y, z)) := (d\Psi)_{(y, z)}(X(y), 0) = J_z(X(y))$, i.e., the velocity obtained by flowing $y \in S$ along $X$ while transporting $z$ parallel in the normal connection $\nabla^\perp$. Fix $q = \Psi(y_0, z_0)$ and evaluate the four blocks of $\nabla^g \widetilde{X}$ in the orthogonal decomposition $T_q M = \mathcal{H}_q \oplus \mathcal{V}_q$, using the radial-gauge local frames $\{e_\alpha\}$ and $\{\nu_j\}$ centered at $y_0$ from Section 3.2.
+
+\emph{Horizontal trace via Cartan's magic formula and lift discrepancy.} Extend $z_0 \in N_{y_0} S$ locally near $y_0$ to the smooth normal section $Z_{\mathrm{sec}}(y) := \sum_{j=1}^n \langle z_0, \nu_j(y_0)\rangle_g \nu_j(y)$, which satisfies $\nabla^\perp Z_{\mathrm{sec}}(y_0) = 0$ and, by the radial-gauge formula $\omega^\perp_j(x) = \int_0^1 t x^k R^\perp_{kj}(t x)\, dt$ of Section 3.2, has full second covariant jet at $y_0$ bounded by $C |R^\perp(y_0)|\,|z_0|_g$. Define $\psi_1(y) := \exp_y^g(Z_{\mathrm{sec}}(y))$ with image submanifold $\Sigma_1 = \psi_1(S)$ passing through $q = \psi_1(y_0)$. At any $y$ near $y_0$, the tangent map of $\psi_1$ has columns
+\[
+(d\psi_1)_y(a) = J_{Z_{\mathrm{sec}}(y)}(a) + D_{Z_{\mathrm{sec}}(y)}\bigl(\nabla^\perp_a Z_{\mathrm{sec}}(y)\bigr) \qquad (a \in T_y S),
+\]
+so at $y = y_0$ (where $\nabla^\perp Z_{\mathrm{sec}}(y_0) = 0$), we have $T_q \Sigma_1 = \mathcal{H}_q$ and $(\psi_1)_* X(q) = \widetilde{X}(q)$. Comparing $(\psi_1)_* X$ with $\widetilde{X}$ near $y_0$ gives
+\[
+\bigl((\psi_1)_* X - \widetilde{X}\bigr)(\psi_1(y)) = D_{Z_{\mathrm{sec}}(y)}\bigl(\nabla^\perp_{X(y)} Z_{\mathrm{sec}}(y)\bigr).
+\]
+
+Differentiating along $e_\alpha$ at $y_0$ gives $\nabla^g_{J_\alpha(1)}((\psi_1)_* X - \widetilde{X})(q) = D_{z_0}(W_\alpha)$, where $W_\alpha := (\nabla^\perp_{e_\alpha}\nabla^\perp_X Z_{\mathrm{sec}} - \nabla^\perp_{\nabla^S_{e_\alpha} X} Z_{\mathrm{sec}})(y_0) \in N_{y_0} S$ has norm $|W_\alpha|_g \le C |R^\perp(y_0)|\,|z_0|_g\,|X(y_0)|_g$. Section 3.2(2) bounds $\langle J_\beta(1), D_{z_0}(W_\alpha)\rangle_g = O(K |z_0|_g^2 |W_\alpha|_g) = O(K |R^\perp| |z_0|_g^3 |X(y_0)|_g)$. Contracting with $h^{\alpha\beta}(1) = \delta^{\alpha\beta} + O(|z_0|_g)$ shows the lift discrepancy is cubic:
+\[
+\bigl|\operatorname{tr}_{\mathcal{H}_q}\bigl(\nabla^g((\psi_1)_* X - \widetilde{X})\bigr)(q)\bigr| \le C K |R^\perp|\,|z_0|_g^3\,|X(y_0)|_g.
+\]
+
+Since $(\psi_1)_* X$ is tangent to $\Sigma_1$, its horizontal trace at $q$ equals $\operatorname{div}_{\Sigma_1}((\psi_1)_* X)(q)$. To evaluate the induced metric $g^{\Sigma_1}_{\alpha\beta}(y) = \langle (d\psi_1)_y(e_\alpha), (d\psi_1)_y(e_\beta)\rangle_g$, expand $(d\psi_1)_y(e_\alpha) = J_{Z_{\mathrm{sec}}}(e_\alpha) + D_{Z_{\mathrm{sec}}}(\nabla^\perp_{e_\alpha} Z_{\mathrm{sec}})$. The terms quadratic in $\nabla^\perp Z_{\mathrm{sec}}$ vanish to second order at $y_0$, so differentiating along $X$ at $y_0$ kills them. By Section 3.2(2), each cross term $2\langle J_{Z_{\mathrm{sec}}}(e_\alpha), D_{Z_{\mathrm{sec}}}(\nabla^\perp_{e_\beta} Z_{\mathrm{sec}})\rangle_g$ is $O(K |Z_{\mathrm{sec}}|_g^2 |\nabla^\perp Z_{\mathrm{sec}}|_g)$, and its $X$-derivative at $y_0$ is $O(K |R^\perp|\,|z_0|_g^3\,|X(y_0)|_g)$. We get
+\[
+\psi_1^* \mathrm{vol}_{\Sigma_1} = \Bigl(1 - \langle H_{S,g}(y), Z_{\mathrm{sec}}(y)\rangle_g + Q_2(y, Z_{\mathrm{sec}}(y)) + Q_{\mathrm{cross}}(y)\Bigr)\,\mathrm{vol}_S,
+\]
+where $Q_2(y, Z)$ is quadratic in $Z$ with $|Q_2| + |\nabla_y Q_2| \le C(|A_S|_g^2 + |\nabla^\perp A_S|_g + K)|Z|_g^2$, while $Q_{\mathrm{cross}}(y_0) = 0$ and $|X(Q_{\mathrm{cross}})(y_0)| \le C K |R^\perp| |z_0|_g^3 |X(y_0)|_g$. At $y_0$, we have $\nabla^\perp_X Z_{\mathrm{sec}}(y_0) = 0$. Cartan's identity $\mathcal{L}_X(\psi_1^* \mathrm{vol}_{\Sigma_1}) = (\operatorname{div}_{\Sigma_1}((\psi_1)_* X) \circ \psi_1)\,\psi_1^* \mathrm{vol}_{\Sigma_1}$ then yields
+\[
+\operatorname{div}_{\Sigma_1}\bigl((\psi_1)_* X\bigr)(q) = \frac{\operatorname{div}_S X(y_0)\,(1 - \langle H_{S,g}, z_0\rangle_g + Q_2) - \langle \nabla^\perp_X H_{S,g}, z_0\rangle_g + X(Q_2) + X(Q_{\mathrm{cross}})}{1 - \langle H_{S,g}, z_0\rangle_g + Q_2}.
+\]
+The $O(|H_{S,g}||z_0|_g|\operatorname{div}_S X|)$ term cancels immediately upon division. Expanding $(1 - \langle H_{S,g}, z_0\rangle_g + Q_2)^{-1}$ against $-\langle \nabla^\perp_X H_{S,g}, z_0\rangle_g$ leaves $O(|H_{S,g}||\nabla^\perp H_{S,g}||z_0|_g^2|X|_g) \allowbreak \le C(|A_S|_g^2 + |\nabla^\perp A_S|_g^2)|z_0|_g^2|X|_g$. Hence
+\[
+\begin{aligned}
+\operatorname{tr}_{\mathcal{H}_q}\bigl(\nabla^g \widetilde{X}\bigr)(q) &= \operatorname{div}_S X(y_0) - \langle \nabla^\perp_X H_{S,g}(y_0), z_0\rangle_g \\
+&\quad + O\Bigl(\bigl(|A_S|_g^2 + |\nabla^\perp A_S|_g + |\nabla^\perp A_S|_g^2 + K\bigr)|z_0|_g^2\,|X(y_0)|_g\Bigr).
+\end{aligned}
+\]
+No linear error $O(K |z_0|_g |X|_g)$ survives. In coordinates, the Codazzi trace $-\sum_\alpha \langle R_g(e_\alpha, X) e_\alpha, z_0\rangle_g$ cancels the Jacobi commutator $+\sum_\alpha \langle R_g(z_0, e_\alpha) X, e_\alpha\rangle_g$.
+
+\emph{Horizontal block contracted with $B$.} When $z_0 = 0$, $(\nabla^g \widetilde{X})_{hh} = \nabla^S X$. Expanding in $z_0$ in the polar-orthonormal horizontal frame gives
+\[
+  \bigl|(\nabla^g \widetilde{X})_{hh} - \mathcal{P}_\gamma \circ (\nabla^S X) \circ \mathcal{P}_\gamma^{-1}\bigr|_g \le C |z_0|_g\bigl(|\nabla^S X|_g + |X|_g\bigr).
+\]
+Contracting with $P_{hh} = I_{\mathcal{H}_q} - B$ leaves $\operatorname{tr}_{\mathcal{H}_q}(\nabla^g \widetilde{X}) - B : \nabla^S X$, with error at most $C |z_0|_g e (|\nabla^S X|_g + |X|_g)$.
+
+\emph{Symmetric off-diagonal blocks and the mixed derivative error.} Take unit vectors $a \in \mathcal{H}_q$ and $v \in \mathcal{V}_q$; we bound $\langle \nabla^g_a \widetilde{X}, v\rangle_g + \langle \nabla^g_v \widetilde{X}, a\rangle_g$. For $z_0 \neq 0$, $\mathcal{V}_q$ can differ from $\ker(d\pi_q)$, so write $v = J_z(d\pi_q v) + v_{\mathrm{fib}}$ with $v_{\mathrm{fib}} \in \ker(d\pi_q) = D_z(N_{y_0} S)$. Section 3.2(3) gives $|d\pi_q v|_{g_S} \le C K |z_0|_g^2 |v|_g$.
+\begin{itemize}
+\item Along $v_{\mathrm{fib}} \in \ker(d\pi_q)$, the footpoint $y_0$ does not move, so $\nabla^g_{v_{\mathrm{fib}}} \widetilde{X}$ is linear in $X(y_0)$. At $z_0 = 0$, $\langle \nabla^g_a \widetilde{X}, v\rangle_g = \langle A_v a, X\rangle_g$ and $\langle \nabla^g_{v_{\mathrm{fib}}} \widetilde{X}, a\rangle_g = -\langle A_v X, a\rangle_g$. Symmetry of $A_v$ makes their sum zero at $z_0 = 0$. A Taylor expansion in $z_0$ then gives
+\[
+  \bigl|\langle \nabla^g_a \widetilde{X}, v\rangle_g + \langle \nabla^g_{v_{\mathrm{fib}}} \widetilde{X}, a\rangle_g\bigr| \le C(|A_S|_g^2 + K)|z_0|_g |a|_g |v|_g |X(y_0)|_g,
+\]
+coming from $[A_{z_0}, A_v]$ and the Jacobi curvature terms.
+\item Along the horizontal drift $J_z(d\pi_q v)$, $\nabla^g_{J_z(d\pi_q v)} \widetilde{X}$ equals $J_z(\nabla^S_{d\pi_q v} X) + \mathrm{II}(d\pi_q v, X) + O(|z_0|_g |d\pi_q v|\,|X|)$. Even if $X(y_0) = 0$, the horizontal part $J_z(\nabla^S_{d\pi_q v} X) + O(|z_0|_g |d\pi_q v|\,|X|)$ need not vanish. Against $a \in \mathcal{H}_q$, this adds at most $C K |z_0|_g^2 |a|_g |v|_g (|\nabla^S X|_g + |X|_g)$.
+\end{itemize}
+
+Pairing against $P_{hv}$ and $P_{vh}$ with $|P_{vh}|_g \le C\sqrt{e}$ bounds the off-diagonal terms by
+\[
+C \sqrt{e}\, |z_{\mathrm{phys}}|_g |X|_g + C K |z_{\mathrm{phys}}|_g^2 \sqrt{e}\, |\nabla^S X|_g.
+\]
+
+\emph{Curved vertical-vertical block and skew-symmetry cancellation.} Let $v, w \in \mathcal{V}_q$ and split $v = J_z(d\pi_q v) + v_{\mathrm{fib}}$ as before. Because $J_z(\nabla^S_{d\pi_q v} X) \in \mathcal{H}_q$ is orthogonal to $w \in \mathcal{V}_q$, the gradient term drops out. The remaining drift piece $\mathrm{II}(d\pi_q v, X) + O(|z_0|_g |d\pi_q v|\,|X|)$ pairs with $w$ to give at most $C K |z_0|_g^2 |v|_g |w|_g |X|_g$.
+
+Write $v_{\mathrm{fib}} = D_z(v_0)$ for $v_0 \in N_{y_0} S$. Consider the three-parameter variation
+\[
+  \Gamma(r, s, t) := \exp_{y(s)}^g\bigl(t(Z_{\mathrm{sec}}(s) + r V_{\mathrm{sec}}(s))\bigr),
+\]
+where $y'(0) = X(y_0)$, $Z_{\mathrm{sec}}(0) = z_0$, $V_{\mathrm{sec}}(0) = v_0$, and $\nabla^\perp_X Z_{\mathrm{sec}}(0) = \nabla^\perp_X V_{\mathrm{sec}}(0) = 0$. Put $U(t) := \nabla^g_{\partial_r}\partial_s \Gamma(0, 0, t)$. Then $U(1) = \nabla^g_{D_z(v_0)} \widetilde{X}(q)$, $U(0) = 0$, $U'(0) = -A_{v_0} X$, and by the first Bianchi identity $R_g(z_0, v_0) X - R_g(X, v_0) z_0 = -R_g(X, z_0) v_0$,
+\[
+U''(0) = -\bigl(R_g(X, v_0) z_0 + R_g(X, z_0) v_0\bigr) + R_g(z_0, v_0) X = -2 R_g(X, z_0) v_0.
+\]
+A second-order Taylor expansion at $t = 1$ yields
+\[
+\mathcal{P}_\gamma^{-1}\Bigl(\nabla^g_{D_z(v_0)} \widetilde{X}(q)\Bigr) = -A_{v_0} X - R_g(X, z_0) v_0 + O\bigl(K |z_0|_g^2 |X|_g |v_0|_g\bigr).
+\]
+Recall that $\mathcal{V}_q$ stays within $O(K |z_0|_g^2)$ of $\mathcal{P}_\gamma(N_{y_0} S)$ and $-A_{v_0} X \in T_{y_0} S \perp N_{y_0} S$. Hence any $v, w \in \mathcal{V}_q$ obey
+\[
+\langle \nabla^g_v \widetilde{X}, w\rangle_g = -\bigl\langle R_g(X, z_0) v_0, w_0\bigr\rangle_g + O\bigl(K |z_0|_g^2 |X|_g |v|_g |w|_g\bigr).
+\]
+The leading term $(v_0, w_0) \mapsto -\langle R_g(X, z_0) v_0, w_0\rangle_g$ is \textbf{skew-symmetric}, while $P_{vv}$ is symmetric. Their contraction therefore vanishes at linear order in $z_0$, giving
+\[
+\bigl|P_{vv} : (\nabla^g \widetilde{X})_{vv}\bigr| \le C K |z_0|_g^2 e |X|_g \le C \sqrt{e}\,|z_{\mathrm{phys}}|_g |X|_g.
+\]
+
+\emph{Assembly and scaling.} Insert all four blocks into the stationarity identity $\int P : \nabla^g \widetilde{X}\, d\mu = 0$ and subtract $Q \int_S \operatorname{div}_S X\, d\mathrm{vol}_S = 0$. This gives the stated physical inequality. Rescale base coordinates by $l$. The coefficient of $|\nabla X|$ is $|z_{\mathrm{phys}}|_g e + K |z_{\mathrm{phys}}|_g^2 \sqrt{e}$, and the coefficient of $|X|$ is $l((|\nabla^\perp H_{S,g}|_g + |z_{\mathrm{phys}}|_g)|z_{\mathrm{phys}}|_g + \sqrt{e}|z_{\mathrm{phys}}|_g)$. Since $|z_{\mathrm{phys}}|_g^2 \sqrt{e} \le \frac{1}{2}\gamma(|z_{\mathrm{phys}}|_g^2 + e) \le \gamma(e + \lambda)$, Young's inequality bounds both coefficients by $C \gamma(e + \lambda)$. This completes the proof.
+\end{proof}
+
+\subsection{Projection Jacobian, integer counts, and height configurations}
+
+\setcounter{theorem}{1}
+\begin{proposition}[Riemannian Projection Jacobian, Integer Counts, and Height Configurations]\label{prop:proj-jac}
+In the Riemannian Fermi-tube setting of Section 3.1:
+\begin{enumerate}
+\item (Projection Jacobian and integer counts, cf. \cite[Lemma 2.3]{Ope26a}). The tangential Jacobian $J_\pi$ of $\pi : \mathcal{T}(S) \to S$ along $T_q V$ satisfies
+\[
+J_\pi = \frac{\sqrt{\det P_{hh}}}{\det J_z} + O\bigl(K |z_{\mathrm{phys}}|_g^2\bigr), \qquad |J_\pi - 1| \le C(e + \lambda).
+\]
+Let $N(y) := \sum_{q \in \pi^{-1}(y),\, J_\pi(q) > 0} \theta(q)$ be the integer-valued multiplicity count of nonzero-Jacobian fiber entries, finite $\mathrm{vol}_S$-almost everywhere. Then $\pi_\#(J_\pi \mu) = N\,\mathrm{vol}_S$ and $|\nu - N\,\mathrm{vol}_S| \le C(D + \Lambda)$ (including the deficient-rank locus $\{J_\pi = 0\}$, where some unit vector $u_0 \in T_q V$ lies in $\ker d\pi_q$; by the uniformly small tube condition (2) of Section 3.1, $|P_{\mathcal{H}_q} u_0|_g \le \min\{\frac{1}{4}, C K |z_{\mathrm{phys}}|_g^2\}$, forcing $e = \operatorname{tr} P_{vv} \ge |P_{\mathcal{V}_q} u_0|_g^2 \ge \max\{\frac{15}{16}, 1 - C K^2 |z_{\mathrm{phys}}|_g^4\}$). Moreover, for sufficiently small $e$,
+\[
+2(1 - J_\pi) - e \le C e^2 + C\bigl(|z_{\mathrm{phys}}|_g^2 + |H_{S,g}|_g^2\bigr).
+\]
+\item (Scalar mass, pre-selection bound, and integer propagation, cf. \cite[Lemma 2.5]{Ope26a} and \cite[Lemma 3.1]{Ope26b}). Fix an upper bound for $Q$, concentric enlargements $B_s \subset B_{cs}$ inside the scaled chart, and a fixed positive overlap fraction. Suppose the normalized projected mass $s^{-m}\nu(B_{cs})$ is bounded and $\epsilon = s^{-m}(D + \Lambda)(B_{cs})$ is sufficiently small. Then $N$ selects a unique integer $q \ge 0$ on a fixed majority of an intermediate ball, and before identifying $q$ with $Q$ one has the smooth-test defect estimate $|\int \phi\, d(\nu - q\,\mathrm{vol}_S)| \le C \epsilon$ (cf. \cite[eq. (3.6)]{Ope26b}) for every smooth nonnegative test $\phi$ supported in $B_s$ with $\int \phi\, d\mathrm{vol}_S = 1$ and bounded scaled derivatives (after multiplying by $s^m$), together with the total-variation and exceptional-volume estimate (cf. \cite[p. 10]{Ope26a})
+\[
+|\nu - q\,\mathrm{vol}_S|(B_s) + \mathrm{vol}_S\{y \in B_s : N(y) \neq q\} \le C(D + \Lambda)(B_{cs}).
+\]
+If either a smooth mass average with $\phi$ as above differs from $Q$ by less than $1/4$ or $N = Q$ on a fixed majority, then $q = Q$, yielding $|M|(B_s) + \mathrm{vol}_S\{y \in B_s : N(y) \neq Q\} \le C(D + \Lambda)(B_{cs})$. Moreover, the selected integer propagates along chains of comparable balls with fixed positive relative overlap.
+\item (Configurations, higher moments, and support heights, cf. \cite[Lemma 2.7]{Ope26a}). Choose a sufficiently large fixed enlargement $c > 1$. For every $\delta_0 > 0$ there is $d_0(\delta_0) > 0$ such that whenever $Q$ is selected on $B_{cs}(x)$ and $s^{-m}\tau(B_{cs}(x)) \le d \le d_0(\delta_0)$, there exists an unordered $Q$-tuple $A = \{a_1, \dots, a_Q\} \subset \mathbb{R}^n$ of scaled heights matching all fibers outside a base subset of relative volume at most $\delta_0$ within $C_{\delta_0} s\sqrt{d}$, and satisfying for every $p > 2$ with $m(1/2 - 1/p) < 1$ and every $0 < \beta < \min\{1/2, 1/m\}$:
+\[
+\left(s^{-m}\int_{\pi^{-1}(B_s(x))} \operatorname{dist}(\zeta, A)^p\, d\mu\right)^{1/p} \le C_p s\sqrt{d}, \qquad \sup_{\operatorname{spt}\mu \cap \pi^{-1}(B_s(x))} \operatorname{dist}(\zeta, A) \le C_\beta s d^\beta.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Section 3.2(3), we have $d\pi_q = J_z^{-1} P_{\mathcal{H}_q} + O(K |z_{\mathrm{phys}}|_g^2)$ on $T_q M$. Since $A \mapsto |\Lambda^m A|$ is Lipschitz on uniformly bounded linear maps, this $O(K |z_{\mathrm{phys}}|_g^2)$ perturbation shifts $J_\pi = |\Lambda^m(d\pi_q|_{T_q V})|$ by at most $C K |z_{\mathrm{phys}}|_g^2 \le C \lambda$, with no quadratic improvement near the identity needed. From Section 3.2(1),
+\[
+  \det J_z = 1 - \langle H_{S,g}, z_{\mathrm{phys}}\rangle_g + O\bigl((|A_S|_g^2 + K)|z_{\mathrm{phys}}|_g^2\bigr),
+\]
+where $|\langle H_{S,g}, z_{\mathrm{phys}}\rangle_g| \le \frac{1}{2}(|H_{S,g}|_g^2 + |z_{\mathrm{phys}}|_g^2) \le \lambda$. Combining this with $1 - \prod_i \sqrt{1 - b_i} \le e$ and $\sqrt{\det(I - B)} = 1 - e/2 + O(e^2)$ yields all three inequalities in (1). The rectifiable area formula gives $\pi_\#(J_\pi \mu) = N\,\mathrm{vol}_S$, just as in \cite[Lemma 2.3]{Ope26a}.
+
+(2) Rescale to $s = 1$ and write $d\mathrm{vol}_S = a(y)\, dy$. Apply Proposition 3.1 to $X = a^{-1} Y$ for compactly supported coordinate fields $Y$ on $B_4 \subset \mathbb{R}^m$. Since $\operatorname{div}_S X = a^{-1}\operatorname{div}_{\mathbb{R}^m} Y$, we obtain a distributional gradient equation $\partial_j (a^{-1}\nu) = \sum_i \partial_i F_{ij} + g_j$ on $B_4$ with
+\[
+  \sum_i |F_{ij}|(B_4) + \sum_j |g_j|(B_4) \le C(D + \Lambda)(B_4).
+\]
+Apply \cite[Lemma 2.4]{Ope26a} (whose test order obeys $J_{\mathrm{sc}} \le J_{\mathrm{se}}$ in \cite{Ope26b}) to $v = a^{-1}\nu$, and compare with $N\, dy$ via part (1). This selects an integer $q$ and gives \cite[eq. (3.6)]{Ope26b}.
+
+Because $N \ge 0$, the normalized mass bound forces $q \le C$. Combining part (1) with the weak-$L^1$ estimate of \cite[Lemma 2.4]{Ope26a} at threshold $< 1/2$ bounds $\mathrm{vol}_S\{N \neq q\} \le C\epsilon$, so $(\nu - q\,\mathrm{vol}_S)_-(B_{2s}) \le C\epsilon s^m$. Testing a smooth bump against \cite[eq. (2.14)]{Ope26a} then controls the positive part on $B_s$ before identifying $q = Q$. Identification and overlap propagation follow verbatim from \cite[Lemma 2.5]{Ope26a}.
+
+(3) For finite quantile and joint-box selection, use horizontal test fields $f(\zeta) \widetilde{X}$ with $X = a^{-1} Y$ and bounded Lipschitz $f(\zeta)$ ($|f| \le 1$). By Proposition 3.3(3) below, differentiating $f(\zeta)$ produces the mixed-block flux $-\int Df \cdot P_{vh} X\, d\mu$ (of size at most $C \operatorname{Lip}(f)\sqrt{e}$) together with a geometric error bounded by $C\gamma \operatorname{Lip}(f)(\sqrt{e} + \sqrt{\lambda})$. Meanwhile $a^{-1} Y$ cancels the derivative of the base volume factor inside the divergence integral against $\mu$. Cauchy--Schwarz and parts (1)--(2) then yield the weak-$L^1$ bound $C(d + s\operatorname{Lip}(f)\sqrt{d})$ of \cite[eq. (2.20)]{Ope26a}.
+
+For all-support exclusion on continuing cubes (\cite[pp. 12--13]{Ope26a}), recall that the restricted support stays away from the vertical tube boundary. Extending by zero across that boundary therefore preserves $g$-stationarity for variations away from the lateral boundary. A geodesic ball centered at any hypothetical far support point contradicts the lower bound $\mu(B_r^g(q)) \ge \frac{1}{2}\omega_m r^m$ of Lemma 2.1, via the uniform bi-Lipschitz equivalence of $\Psi$. The dyadic stopping iteration and interpolation (\cite[eqs. (2.21)--(2.22)]{Ope26a}) take place purely on the base and carry over without change.
+\end{proof}
+
+\subsection{Gaussian mass identity and polar-projected Riemannian normal height tests}
+
+\setcounter{theorem}{2}
+\begin{proposition}[Riemannian Gaussian Mass Identity and Normal Height Tests]\label{prop:gauss-normal}
+In the scaled Riemannian Fermi coordinates of Section 3.1, let $G_s(y) = (2\pi s^2)^{-m/2} \exp(-|y|^2/(2s^2))$, $u = (y - x)/s$, $A(s) = s^2 M_s(x)$, $R_s(x) = \int G_s(y - x) B[u, u]\, d\mu$, and let $T_s$ denote the chart-cutoff tail bounded by \cite[eq. (2.25)]{Ope26a}. Then:
+\begin{enumerate}
+\item (Gaussian mass identity, cf. \cite[Lemma 2.9]{Ope26a}). With $\dot{} = d/d\log s$,
+\[
+\dot{A} = s^2 L_s + s^2 R_s + E_s + T_s, \qquad |E_s| \le C\gamma s^2 \int G_s(y - x)\bigl(1 + |u|^2\bigr)\, d\tau(y).
+\]
+\item (Polar-projected normal height test, cf. \cite[Lemma 2.10]{Ope26a}). For a compactly supported base test $\varphi$ and a $C^1$ normal vector function $v(\zeta) = (v^1(\zeta), \dots, v^n(\zeta))$, testing stationarity with the $\mathcal{V}_q$-valued field $W = l\,\varphi(y/l)\sum_{j=1}^n v^j(\zeta) F_j(q)$ (using the orthonormal polar-projected frame $F = P_{\mathcal{V}_q}\widetilde{E}(\widetilde{E}^* P_{\mathcal{V}_q}\widetilde{E})^{-1/2} \subset \mathcal{V}_q$, uniformly well-defined across $\mathcal{T}(S)$ by Section 3.1(2) where $\widetilde{E}^* P_{\mathcal{V}_q}\widetilde{E} \ge \frac{15}{16} I_n$, while keeping the original height coordinates $\zeta$) gives
+\[
+\int \bigl\{\varphi\, Dv : P_{vv} + v \cdot P_{vh} \nabla \varphi\bigr\}\, d\mu = \mathcal{E}_{\mathrm{norm}},
+\]
+where the pointwise error integrand of $\mathcal{E}_{\mathrm{norm}}$ is bounded by
+\[
+C |\varphi| \Bigl(|Dv|\, l |z_{\mathrm{phys}}|_g \sqrt{e} + |Dv|\, K |z_{\mathrm{phys}}|_g^2\, e + l |v|\bigl(|H_{S,g}|_g + |z_{\mathrm{phys}}|_g + \sqrt{e} + e\bigr)\Bigr) + C \gamma |v|\,|\nabla\varphi|\,\sqrt{e}.
+\]
+\item (Horizontal height test, cf. \cite[Lemma 2.10]{Ope26a}). For a $C^1$ scalar function $f(\zeta)$ and a compactly supported scaled coordinate field $X(y)$, testing stationarity with $f(\zeta)\widetilde{X}$ yields the covariant curved horizontal identity integrated against full mass $\mu$ (with the error of Proposition 3.1 multiplied by $|f|$), plus the main flat height-gradient flux $-\int Df \cdot P_{vh} X\, d\mu$ with additional pointwise flux error bounded by
+\[
+C \gamma |Df|\,|X|\bigl(\sqrt{e} + \sqrt{\lambda}\bigr),
+\]
+and, in coordinate form, the divergence comparison error $C l \int |f|\,|X|\, d\mu$. Under a further interior rescaling at coordinate radius $s$ retaining the original frames and $\gamma$, the estimates transform identically to \cite[pp. 15--16]{Ope26a}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Test Proposition 3.1 with $X = (y - x)G_s(y - x)\chi$ (for the fixed chart cutoff $\chi$). Since Proposition 3.1 already puts $K|z_{\mathrm{phys}}|_g^2 \sqrt{e}|\nabla^S X|_g$ inside $C\gamma(e + \lambda)|\nabla X|$ and $|C_y - I| + |D_{y/l} C_y| + |D_{y/l} E_S| \le Cl$, every metric and coordinate error carries $C\gamma$ against $M$ or $D + \Lambda$, giving (1) as in \cite[Lemma 2.9]{Ope26a}.
+
+(2) First record the holonomy of $\widetilde{E}_j$ and difference bounds for $F_j \in \mathcal{V}_q$.
+\begin{itemize}
+\item \emph{Holonomy of $\widetilde{E}_j$.} Along $\Gamma(s, t) = \exp_{y(s)}^g(t Z_{\mathrm{sec}}(s))$ ($y'(0) = e_\alpha$, $\nabla^\perp_{e_\alpha} Z_{\mathrm{sec}}(0) = 0$) with $E_j(s, t)$ parallel along $t \mapsto \Gamma(s, t)$, integrating $\nabla^g_{\partial_t}(\nabla^g_{\partial_s} E_j) = R_g(\dot\gamma(t), J_\alpha(t)) E_j(t)$ from $t = 0$ ($\nabla^g_{\partial_s} E_j(0, 0) = -A_{E_j}(e_\alpha) + \omega^\perp(e_\alpha) E_j$) to $t = 1$ gives
+\[
+\mathcal{P}_\gamma^{-1}\bigl(\nabla^g_{J_\alpha(1)} \widetilde{E}_j(q)\bigr) = -A_{E_j}(e_\alpha) + \omega^\perp(e_\alpha) E_j + R_g(z_0, e_\alpha) E_j + O\bigl(K |z_0|_g^2\bigr).
+\]
+Along $\Gamma_v(s, t) = \exp_{y_0}^g(t(z_0 + s w_0))$ ($w_0 \in N_{y_0} S$, $E_j(s, 0) \equiv E_j(y_0)$), $\partial_s \Gamma_v(0, t) = J_{w_0}^{\mathrm{vert}}(t) = \mathcal{P}_{\gamma|_t}(t w_0 + O(t^3 K |z_0|_g^2 |w_0|_g))$ and $R_g(\dot\gamma(t), J_{w_0}^{\mathrm{vert}}(t)) E_j(t) = \mathcal{P}_{\gamma|_t}(t R_g(z_0, w_0) E_j + t^2(\nabla_{z_0} R_g)(z_0, w_0) E_j + O(t^3 K |z_0|_g^3 |w_0|_g))$, so integrating $t \in [0, 1]$ gives
+\[
+\begin{aligned}
+\mathcal{P}_\gamma^{-1}\bigl(\nabla^g_{D_z(w_0)} \widetilde{E}_j(q)\bigr) &= \frac{1}{2} R_g(z_0, w_0) E_j + \frac{1}{3}(\nabla_{z_0} R_g)(z_0, w_0) E_j + O\bigl(K |z_0|_g^3 |w_0|_g\bigr) \\
+&= \frac{1}{2} R_g(z_0, w_0) E_j + O\bigl(K |z_0|_g^2 |w_0|_g\bigr).
+\end{aligned}
+\]
+\item \emph{Polar-projected frame $F_j \in \mathcal{V}_q$.} By Section 3.2(1), $(y, z) \mapsto P_{\mathcal{V}_{\Psi(y,z)}} \widetilde{E}_j(\Psi(y,z)) - \widetilde{E}_j(\Psi(y,z)) = -P_{\mathcal{H}_{\Psi(y,z)}} \widetilde{E}_j(\Psi(y,z))$ vanishes to second order in $z$ in every fiber, and likewise after differentiating $y$ with $\nabla^\perp$-parallel $z$. Differentiating $F = P_{\mathcal{V}_q}\widetilde{E}(\widetilde{E}^* P_{\mathcal{V}_q}\widetilde{E})^{-1/2}$ gives
+\[
+\begin{aligned}
+|F_j - \widetilde{E}_j|_g &\le C K |z_0|_g^2, & |\nabla^g_h(F_j - \widetilde{E}_j)|_g &\le C K |z_0|_g^2 |h|_g \quad (h \in \mathcal{H}_q), \\
+|\nabla^g_w(F_j - \widetilde{E}_j)|_g &\le C K |z_0|_g |w|_g \quad (w \in \mathcal{V}_q).
+\end{aligned}
+\]
+\end{itemize}
+
+We now expand $P : \nabla^g W$ for $W = l\,\varphi(y/l)\sum_{j=1}^n v^j(\zeta) F_j(q)$ along the orthogonal splitting $T_q M = \mathcal{H}_q \oplus \mathcal{V}_q$.
+\begin{enumerate}
+\item \emph{Derivatives of $\zeta^j$.} For $h = J_z(a) \in \mathcal{H}_q$, we have $l|\nabla_h \zeta| \le C l |z_{\mathrm{phys}}|_g |h|_g$, or $|D_h \zeta| \le C l |z_{\mathrm{phys}}|_g |h|_g$ in scaled units \cite[p. 16]{Ope26a}. As $F_j(q) \in \mathcal{V}_q \perp \mathcal{H}_q$, the tensor $(D_h \zeta) \otimes F_j$ is purely off-diagonal. It pairs only with $P_{vh}$, contributing at most $C |\varphi|\,|Dv|\,l |z_{\mathrm{phys}}|_g \sqrt{e}$. For $w \in \mathcal{V}_q$, split $w = J_z(d\pi_q w) + D_z(w_0)$ with $|d\pi_q w|, |w_0 - \mathcal{P}_\gamma^{-1} w|_g \le C K |z_0|_g^2 |w|_g$. Then $\nabla^g_w(l\zeta^j) = \langle w, F_j(q)\rangle_g + O(K |z_0|_g^2 |w|_g)$. Because $F_j(q) \in \mathcal{V}_q$, the sum $l\varphi \sum_j (\nabla^g_w v^j(\zeta)) F_j$ pairs solely with $P_{vv}$, giving $\varphi\, Dv : P_{vv}$ up to $C |\varphi|\,|Dv|\,K |z_{\mathrm{phys}}|_g^2\, e$.
+\item \emph{Covariant derivatives of $F_j$.} Split $\nabla^g F_j = \nabla^g \widetilde{E}_j + \nabla^g(F_j - \widetilde{E}_j)$ and apply the holonomy and polar-projection estimates:
+\begin{itemize}
+\item against $P_{hh} = I_{\mathcal{H}_q} - B$, we get $-l\varphi\langle H_{S,g}, v\rangle_g$ up to $C l|\varphi||v|(|z_{\mathrm{phys}}|_g + e + K|z_{\mathrm{phys}}|_g + K|z_{\mathrm{phys}}|_g^2) \le C l|\varphi||v|(|H_{S,g}|_g + |z_{\mathrm{phys}}|_g + e)$;
+\item against $P_{vh}$, the contribution is at most $C l|\varphi||v|(l + K|z_{\mathrm{phys}}|_g)\sqrt{e} \le C l|\varphi||v|\sqrt{e}$;
+\item against $P_{vv}$, it is at most $C l|\varphi||v|\,K |z_{\mathrm{phys}}|_g e \le C l|\varphi||v|\,|z_{\mathrm{phys}}|_g$.
+\end{itemize}
+\item \emph{Base gradient of $\varphi$.} By Section 3.2(3), $l \nabla^g(\varphi(\pi(q)/l)) = d\pi_q^*(\nabla\varphi) = (J_z^*)^{-1}(\nabla\varphi) + \xi_{\nabla\varphi}$, where $\xi_{\nabla\varphi} \in \mathcal{V}_q$ satisfies $|\xi_{\nabla\varphi}|_g \le C K |z_0|_g^2 |\nabla\varphi|$. Since $F_j(q) \in \mathcal{V}_q \perp \mathcal{H}_q$, the tensor $F_j \otimes (J_z^*)^{-1}(\nabla\varphi)$ has vanishing $hh$-block (so no zero-tilt error appears). Pairing with $P_{vh}$ gives $v \cdot P_{vh}\nabla\varphi$ up to $C\gamma |v||\nabla\varphi|\sqrt{e}$ via $|(J_z^*)^{-1} C_y^{-\top} - I| \le C\gamma$. The vertical term $F_j \otimes \xi_{\nabla\varphi}$ pairs with $P_{vv}$ to at most $C K |z_{\mathrm{phys}}|_g^2 e |v| |\nabla\varphi| \le C\gamma |v||\nabla\varphi|\sqrt{e}$. Summing (1)--(3) proves (2).
+\end{enumerate}
+
+(3) Test stationarity with $f(\zeta)\widetilde{X}$, integrating $P : \nabla^g(f(\zeta)\widetilde{X}) = 0$ against $\mu$, and apply Proposition 3.1 to $f(\zeta)\nabla^g\widetilde{X}$ without subtracting $Q\int f \operatorname{div}_S X\, d\mathrm{vol}_S$: this gives the covariant horizontal identity plus $|f|$ times the Proposition 3.1 error. The divergence rule $\operatorname{div}_S(l\,DF(l\xi) X) = \operatorname{div}_\xi X + D_\xi(\log a_l)\cdot X$ ($|D_\xi \log a_l| \le Cl$) adds $C l \int |f||X|\, d\mu$. Differentiating $f(\zeta)$ yields $-\int Df \cdot P_{vh} X_{\mathrm{coord}}\, d\mu$ plus $|J_z C_y - I| \le C\gamma$ against $|Df||X|\sqrt{e}$ and $|D_h \zeta| + K|z_0|_g^2 \le C\gamma\sqrt{\lambda}$ against $|Df||X|$, bounded together by $C\gamma |Df||X|(\sqrt{e} + \sqrt{\lambda})$. Interior rescaling at radius $s$ keeping the original frames and $\gamma$ transforms the bounds just as in \cite[pp. 15--16]{Ope26a}.
+\end{proof}
+
+\section{The Riemannian Signed-Excess Theorem}
+
+Using Lemma 2.1 and Propositions 3.1--3.3, we extend the signed-excess estimate \cite[Theorem 3.1]{Ope26a}---whose curved branch in \cite{Ope26a} treats a curved reference disk in flat Euclidean space---to an arbitrary Riemannian manifold $(M^{m+n}, g)$. As in \cite[eq. (3.1)]{Ope26a}, set for large $T$
+\[
+F_Q(T) := \exp_{2Q}\Bigl(\sqrt{\log_{2Q} T}\Bigr),
+\]
+where $\exp_j$ and $\log_j$ denote $j$-fold compositions, so that $(\log T)^p = o(F_Q(T))$ for every fixed $p < \infty$ and $F_Q(T) = T^{o(1)}$.
+
+\setcounter{theorem}{0}
+\begin{theorem}[Riemannian Signed-Excess Estimate]\label{thm:signed-excess}
+Fix a positive integer $Q$, $\kappa > 0$, a curvature bound $\Lambda_0 < \infty$, and a metric $g \in C^{J_{\mathrm{met}}+2}$ on $M^{m+n}$ with $\sum_{k=0}^{J_{\mathrm{met}}} \|\nabla^{g,k} R_g\|_{L^\infty} \le \Lambda_0$. Let $V$ be a stationary integral $m$-varifold in the Riemannian Fermi-tube setting of Section 3.1 over a $C^{j_{\mathrm{disk}}+1}$ reference disk $S$ ($j_{\mathrm{disk}} \ge J_{\mathrm{se}}$), with base coordinates scaled by a physical radius $l$ so that $B_4 \subset \mathbb{R}^m$ is available. Suppose
+\[
+\tau(B_4) \le d = e^{-T}, \qquad l + \sup |z_{\mathrm{phys}}|_g \le e^{-\kappa T},
+\]
+where the supremum is taken over the restricted support of $V$ above the chart. The same statement holds after any interior rescaling in the inherited frames of Proposition 3.3, provided the second smallness condition is imposed on the inherited parameter $\gamma = l + \sup |z_{\mathrm{phys}}|_g$. Then there exist a constant $C_Q$ and a threshold $T_0$, depending only on $m, n, Q, \kappa, \Lambda_0$, and the fixed $C^{j_{\mathrm{disk}}+1}$ tube bounds of $S$, such that for all $T \ge T_0$,
+\[
+\int w\,(L - C_Q \Lambda) \le e^{-F_Q(T)} d
+\]
+whenever $w$ is supported in $B_1$, $0 \le w \le 1$, and $\operatorname{Lip} w \le 1$.
+\end{theorem}
+
+\begin{proof}
+We argue by induction on the integer reference count $Q \ge 1$, maintaining the curved smallness hypothesis $\gamma = l + \sup |z_{\mathrm{phys}}|_g \le e^{-\kappa T}$ throughout every stage of the induction (in curved $(M, g)$ we never invoke the flat-plane $\Lambda = 0$ branch of \cite[Theorem 3.1]{Ope26a}). The proof of \cite[Sections 4--6]{Ope26a} operates on the pushed-forward Borel measures $M, D, \Lambda, L, \tau$ on the scaled base chart $B_4 \subset \mathbb{R}^m$ (periodized onto a fixed flat torus $X$) and accesses the ambient varifold $V$ exclusively through Lemma 2.1 and Propositions 3.1--3.3. We carry out all four stages in $(M, g)$ explicitly, checking each of the three places where the normal height test Proposition 3.3(2) is invoked inside \cite[Sections 4--6]{Ope26a} (and confirming that the uniformly small tube hypothesis of Section 3.1 holds automatically for $T \ge T_0$ since $\gamma = l + \sup|z_{\mathrm{phys}}|_g \le e^{-\kappa T} \ll 1$, with the cutoff vertical gap inherited on every separated restriction).
+
+\textbf{Stage 1: Heat-potential contacts and source localization (\cite[Sections 4.1--4.2 and eqs. (5.1)--(5.2)]{Ope26a}).} Assuming the conclusion fails for a unit-Lipschitz test $0 \le w \le 1$ supported in $B_1$, form the shifted source $f = w(L - C_Q \Lambda) - \eta(\tau + d\, dy)$ with $\eta = e^{-2 F_Q(T)}$ and localize it on the flat torus $X$ as in \cite[eqs. (5.1)--(5.2)]{Ope26a} (in Stage 2's separated recursion, $f$ also includes the far-tilt gain). The entrance boundary, the positive contact measure $\widehat{h}$ with spatial projection $h$ (\cite[Lemma 4.1]{Ope26a}, which yields a pointwise sign at each contact and a cumulative integral sign outward), and uniform weight localization (\cite[Lemma 4.2]{Ope26a}) are purely parabolic heat-semigroup constructions on $X$ with zero ambient geometry and transfer verbatim.
+
+\textbf{Stage 2: Separated configurations and induction step $q < Q$ (\cite[Section 4.3, Proposition 4.3]{Ope26a}).} Assume $Q > 1$ and that Theorem 4.1 already holds for all $1 \le q < Q$. Take a majority configuration $A = \{a_1, \dots, a_Q\}$ split into $r \ge 2$ nonempty clusters $A_1, \dots, A_r$ of sizes $q_g < Q$, separated by more than $10 S(T)\sqrt{d}$ (with far region outside $S(T)\sqrt{d}$ and gain $c(T) = (\log T)^2/T$). The argument of \cite[Proposition 4.3, pp. 22--31]{Ope26a} needs only three ingredients:
+\begin{enumerate}
+\item Integer selection, majority matching, and all-support confinement from Proposition 3.2(2)--(3). As in \cite[eq. (4.19), p. 24]{Ope26a}, we restrict to disjoint vertical tubes only on small stopping nodes where the support-height bound confines $\operatorname{spt}\mu$ inside the separated tubes; multiplying test fields by smooth vertical cutoffs equal to $1$ on one tube and $0$ on the others preserves $g$-stationarity without vertical boundary terms.
+\item Propagating the cluster counts $q_g < Q$ on each separated tube before setting the local budgets $d_{g\alpha} = e^{-T_{g\alpha}}$ (\cite[eqs. (4.20)--(4.21)]{Ope26a}), which obey $b(T)/2 \le T_{g\alpha} \le T$ (\cite[eq. (4.22)]{Ope26a}). Since $T_{g\alpha} \le T$ and subcell radii shrink, $\gamma = l + \sup |z_{\mathrm{phys}}|_g \le e^{-\kappa T} \le e^{-\kappa T_{g\alpha}}$ holds automatically in every inductive application of Theorem 4.1 at $q_g < Q$.
+\item On large nodes, Gaussian weight comparison (\cite[Corollary 2.8]{Ope26a}, following from Proposition 3.2(2)--(3) under propagated counts, fixed interior room, and polynomial dilation control) together with the Gaussian mass identity (Proposition 3.3(1)), whose curved error in \cite[eqs. (4.28)--(4.29)]{Ope26a} is $C e^{-\kappa T}(1 + T^2) = o(T^{-N})$.
+\end{enumerate}
+
+Stage 2 makes no separate normal height test, so \cite[Proposition 4.3]{Ope26a} carries over verbatim to $(M, g)$.
+
+\textbf{Stage 3: Outward envelope, initialization, and low-frequency barrier (\cite[Sections 5.1--5.4]{Ope26a}).} Bottom-boundary vanishing (\cite[Lemma 5.1, pp. 32--33]{Ope26a}) uses the quadratic Jacobian bound of Proposition 3.2(1) weighted by $\theta/J_\pi$ at low density, taking $C_Q$ large enough to absorb both that geometric term and the lower-count constants. The future envelope (\cite[Lemma 5.2]{Ope26a}) relies on Proposition 3.3(1) and Gaussian scalar comparison (\cite[eq. (2.23)]{Ope26a}) on the cells of \cite[eq. (5.12)]{Ope26a}. Next we check the first two applications of the polar-projected normal height test Proposition 3.3(2) in \cite[Sections 4--6]{Ope26a}, tracking its curved transverse-exponential error $C |\varphi|\,|Dv|\,K |z_{\mathrm{phys}}|_g^2\, e \le C K e^{-2\kappa T} |\varphi|\,|Dv|\, e$:
+\begin{enumerate}
+\item \emph{Initialization (\cite[Lemma 5.3, p. 38]{Ope26a}).} On the single-well branch $D_v \ge c d_*$ ($d_* = e^{-F_Q(T)^2}$), let $V_v$ be the smoothly clipped displacement from the common well at scale $v$, with $|DV_v| \le C$ and $\int G_v |V_v|^2\, d\mu \le C v^2 S_h(a_0)^2 d_*$. Testing Proposition 3.3(2) with $\varphi = G_v$ and $v_{\mathrm{test}} = V_v$ reproduces every error of \cite[eq. (2.31)]{Ope26a} at relative size $e^{-\kappa T}\operatorname{poly}(a_0, S_h(a_0)) = o(1)$. The curved transverse-exponential piece adds
+\[
+C K \int G_v |DV_v|\,|z_{\mathrm{phys}}|_g^2\, e\, d\mu \le C K \gamma^2 D_v \le C K e^{-2\kappa T} D_v = o(D_v),
+\]
+which absorbs directly into the left-hand side $D_v$ (as on \cite[p. 38]{Ope26a}; on the controlled-density branch $D_v + \Lambda_v \le C d_*$ it is likewise $o(d_*)$).
+\item \emph{Low-frequency barrier (\cite[Proposition 5.4, eqs. (5.18)--(5.19), pp. 41--42]{Ope26a}).} Along the outward path, set $\langle f \rangle_s = \int G_s f\, d\mu$. Dilation control gives $\langle (1 + |u|^2)(e + \lambda)\rangle_s \le P(a) I / s^2$ for a fixed polynomial $P$, while $v_{\mathrm{test}} \in \{V_b, D\Gamma_s\}$ obeys $\langle |v_{\mathrm{test}}|^2\rangle_s \le C U \le C I / k$ and $|Dv_{\mathrm{test}}| \le C$. Multiplying Proposition 3.3(2) by $s^2$, all errors from \cite[eq. (2.31)]{Ope26a} (including the Gaussian-derivative term via $\langle |v_{\mathrm{test}}|^2\rangle_s^{1/2} \le C \sqrt{I/k}$) match \cite[p. 41]{Ope26a}, totaling $C e^{-\kappa T}\operatorname{poly}(a, k^{-1}) I$. The extra curved piece satisfies
+\[
+s^2 K \bigl\langle |z_{\mathrm{phys}}|_g^2\, e \bigr\rangle_s \le K \gamma^2 s^2 D_s \le K \gamma^2 P(a) I \le K e^{-2\kappa T} P(a) I \ll C e^{-\kappa T}\operatorname{poly}(a, k^{-1}) I.
+\]
+In the horizontal test ($f = \Gamma_s$, $X = (y - x)G_s$), Proposition 3.3(3) gives the same error bounds as \cite[p. 41]{Ope26a}. Because $\log(1/k) = o(T)$ and $a \le T$, the curved total stays well inside the inverse-power envelope $E I$ in \cite[eq. (5.18)]{Ope26a} and $E k I$ after completing the square in \cite[eq. (5.19)]{Ope26a}. Multiple-well applications for \cite[eq. (5.20)]{Ope26a} invoke Stage 2 on subcells with $T_c \le T/2 + O(1)$, keeping $\gamma \le e^{-\kappa T}$ throughout. Hence \cite[Proposition 5.4]{Ope26a} holds in $(M, g)$.
+\end{enumerate}
+
+\textbf{Stage 4: Uniform bands, witness scales, third normal-test verification, packing, and charging (\cite[Section 5.5 and Section 6]{Ope26a}).} Choosing uniform excess bands (\cite[Lemma 5.5]{Ope26a}) and ordered witness scales along merger-free barrier traversals (\cite[Lemma 6.1]{Ope26a}) involves only ODE and base-scale arguments. A third application of the normal height test in \cite[Sections 4--6]{Ope26a} appears in \cite[Lemma 6.2, pp. 47--48]{Ope26a}: dividing the normal first-variation identity of \cite[Proposition 5.4]{Ope26a} by $s^2$ gives the lower flux bound \cite[eq. (6.15)]{Ope26a} at a witness scale in $[B, 2B] \subset (2 a_0, T/2)$, where $\delta = I/s^2 = e^{-a}$ and $k \ge B^{-\varepsilon_0}$. Dividing the curved error bound of Stage 3(2) by $s^2$ bounds the total curved error by
+\[
+C e^{-\kappa T}\operatorname{poly}(a, k^{-1})\,\delta = o\bigl(B^{-\varepsilon_0} \delta\bigr),
+\]
+so \cite[eq. (6.15)]{Ope26a} continues to hold. The companion $L^p$ witness bound \cite[eq. (6.16)]{Ope26a} then follows from Proposition 3.2(3), the area formula, and the uniform projection Jacobian of Proposition 3.2(1). Next, dyadic packing (\cite[Lemma 6.3]{Ope26a}) and contact charging (\cite[Lemma 6.4]{Ope26a}) operate strictly on the base chart $B_4 \subset \mathbb{R}^m$ and flat torus $X$, giving \cite[eq. (6.30)]{Ope26a}: $\widehat{h}(G_\sigma) \le C \sum_{i=1}^Q e^{-B_i^{1/8}} d$. Combining this with the bottom-and-complement bound \cite[eq. (6.29)]{Ope26a} (which bounds the remaining contact mass by $o_{\sigma \downarrow 0}(1) + C e^{-a_0} d$), taking $T$ sufficiently large first and then letting $\sigma \downarrow 0$ contradicts $\widehat{h}(K_\sigma) = h(X) \ge \eta d$. Restoring the subtractive margin yields $\int w(L - C_Q \Lambda) \le e^{-F_Q(T)} d$ (\cite[eq. (3.4)]{Ope26a}), completing the induction on $Q$ and the proof of Theorem 4.1.
+\end{proof}
+
+\section{Local \texorpdfstring{$g$}{g}-Minimal Fits, Center Manifold, and Theorem 1.2}
+
+Throughout Sections 5 and 6 we adopt the non-circular finite derivative-order hierarchy fixed in Section 2.1: we choose in order the kernel exponent $p \ge 4$, $J_0 = m + p + 4$, $0 < \beta_1 < 1/4$, $0 < \zeta < \min\{1, 1/m\}$, $3\kappa < \zeta$, $\kappa(2 J_0 + 4) < 2\beta_1$ (matching \cite[eq. (3.12)]{Ope26b}), the signed-excess order $J_{\mathrm{se}} = J_{\mathrm{se}}(m, n, Q) \ge 6$ (above the scalar test order $J_{\mathrm{sc}}$ of \cite[Lemma 2.4]{Ope26a} and the Fermi requirements of Sections 3--4), a center order $j_{\mathrm{center}} > m/2 + 6$ above $J_{\mathrm{se}}$ with spare derivatives for compactness, radial frames, and normal shifts, the fitting order $j_{\mathrm{fit}} = j_{\mathrm{center}} + 1$, the Sobolev, inversion, and composition orders $q > m/2 + 1$, $s > m/2 + j_{\mathrm{fit}} + 3$, and $j_{\mathrm{coeff}}$ for the $g$-minimal graph operator, the fitting exponent $k_0 > j_{\mathrm{fit}} + 4$, and finally the ambient metric order
+\[
+J_{\mathrm{met}} = J_{\mathrm{met}}(m, n, Q) := \max_{1 \le q' \le Q}\Bigl(\max\bigl\{j_{\mathrm{fit}}(q'),\, k_0(q'),\, q(q') + 2,\, s(q') + 2,\, j_{\mathrm{coeff}}(q')\bigr\} + 10\Bigr).
+\]
+
+Working inside a geodesic normal-coordinate ball $B_{2000}(0)$ centered at a fixed base point $p \in \operatorname{spt}\|V\|_g$ (with a fixed interior support-free vertical boundary gap on the working cylinder over $B_{300}(0)$, and all projected cylinders and mass tests taken relative to this restriction), we dilate initially so that the ambient metric $g \in C^{J_{\mathrm{met}}+2}$ has $C^{J_{\mathrm{met}}}$ normal-coordinate metric bounds and intrinsic curvature bounds
+\[
+\sum_{k=0}^{J_{\mathrm{met}}} \|\nabla^{g,k} R_g\|_{L^\infty(B_{2000})} \le r_0^2,
+\]
+where $r_0 > 0$ is as small as needed depending only on $m$, $n$, $Q$, and the fixed finite orders above. Write $K$ for a uniform bound on $|R_g|$ and its finitely many needed covariant derivatives on the entire working tube.
+
+Whenever $S \subset B_{2000}$ is an embedded $m$-dimensional reference disk of class $C^{j}$ (with $j = j_{\mathrm{fit}}$ for local fits or $j = j_{\mathrm{center}}$ for glued centers), its normal bundle $NS$ and Fermi exponential map $\Psi(y, z) = \exp_y^g(z)$ are of class $C^{j-1}$ with nearest-point projection $\pi_S$, orthogonal splitting $T_q M = \mathcal{H}_q \oplus \mathcal{V}_q$ ($\mathcal{H}_q = J_z(T_y S)$, $\mathcal{V}_q = \mathcal{H}_q^\perp$), normal fiber differential $D_z v = (d\exp_y^g)_z(v) \in \ker d\pi_S$, and normal geodesic radial vector field $Z(q) = \frac{1}{2}\nabla^g(|z|^2) = \dot{\gamma}(1)$ ($\gamma(t) = \exp_y^g(t z)$). By Section 3.2 and Gauss's Lemma,
+\[
+d\pi_S J_z = I_{T_y S}, \qquad d\pi_S Z = 0, \qquad Z \in \mathcal{V}_q, \qquad \nabla^g(|z|^2) = 2Z,
+\]
+and for every $u \in T_y S$ the metric adjoint $d\pi_S^* u$ satisfies
+\begin{equation*}
+d\pi_S^* u = (J_z^*)^{-1} u + \xi_u, \qquad \xi_u \in \mathcal{V}_q, \qquad |\xi_u|_g \le C K |z|^2 |u|_g, \qquad \langle \xi_u, Z\rangle_g = 0,
+\tag{5.0}
+\end{equation*}
+where the subspaces $\ker d\pi_S = D_z(N_y S)$ and $\mathcal{V}_q$ differ by $O(K |z|^2)$ in angle.
+
+\subsection{Riemannian Local \texorpdfstring{$g$}{g}-Minimal Fits and Compatibility}
+
+\setcounter{theorem}{-1}
+\begin{lemma}[Riemannian Normal-Displacement Trace and Normal-Test First Variation]\label{lem:normal-disp}
+Let $S' \subset B_{2000}$ be an embedded $C^4$ $m$-submanifold (requiring uniform $C^2$ bounds on $A_{S'}$; in particular any $C^{j_{\mathrm{fit}}}$ local fit or $C^{j_{\mathrm{center}}}$ glued center) with uniform tube bounds $|A_{S'}|_{C^2} \le C m_0$ and ambient curvature tube bound $K \le C r_0^2$, and let $Z = \frac{1}{2}\nabla^g(|z|^2)$ in its Fermi tube. Then at every $q = \exp_y^g(z)$ in the tube and every $m$-plane $T \subset T_q M$ with $B = I_{\mathcal{H}_q} - (P_T)_{hh}$ and $e = \operatorname{tr} B$,
+\begin{equation*}
+P_T : \nabla^g Z = e - \langle H_{S', g}(y), z\rangle_g + O\Bigl((|A_{S'}|^2 + K)|z|^2 + |A_{S'}|\, e\, |z|\Bigr).
+\tag{5.1}
+\end{equation*}
+
+Furthermore, for any smooth normal section $v \in \Gamma_c(NS')$ extended to the Fermi tube as $\widetilde{v}$ by $g$-parallel transport along the normal geodesics $t \mapsto \exp_y^g(t z)$,
+\begin{equation*}
+P_T : \nabla^g \widetilde{v} = -\langle H_{S', g}(y), v(y)\rangle_g - \operatorname{tr}(A_z A_v) - \langle \operatorname{Ric}^\perp_g(z), v(y)\rangle_g + (P_T)_{vh} : \nabla^\perp v(y) + \mathcal{E}_v,
+\tag{5.2}
+\end{equation*}
+where $\operatorname{Ric}^\perp_g(z) \in N_y S'$ is defined by $\langle \operatorname{Ric}^\perp_g(z), v\rangle_g = \sum_{\alpha=1}^m \langle R_g(e_\alpha, z)v, e_\alpha\rangle_g$ for an orthonormal basis $\{e_\alpha\}$ of $T_y S'$, and
+\begin{equation*}
+|\mathcal{E}_v| \le C\Bigl((|A_{S'}|^2 + K)|z|^2 + e + |z|\sqrt{e}\Bigr)\bigl(|v| + |\nabla^\perp v|\bigr),
+\tag{5.3}
+\end{equation*}
+with constants depending only on $m$, $n$, and the uniform tube norms.
+\end{lemma}
+
+\begin{proof}
+With the curvature convention $R_g(X, Y)W = \nabla^g_X \nabla^g_Y W - \nabla^g_Y \nabla^g_X W - \nabla^g_{[X, Y]} W$, a one-parameter family of normal geodesics $\gamma_s(t) = \exp_{y(s)}^g(t z(s))$ has Jacobi field $J(t) = \partial_s \gamma_s(t)$ satisfying $J'' + R_g(J, \gamma')\gamma' = 0$. Since $\nabla^g$ is torsion-free, $\nabla^g_{J(1)} Z = J'(1)$.
+
+For $\tilde{w} \in N_y S'$, set $y(s) \equiv y$ and $z(s) = z + s\tilde{w}$ along the fiber $\ker d\pi_{S'} = D_z(N_y S')$. Then $J(0) = 0$ and $J'(0) = \tilde{w}$. Expanding the Jacobi equation in the parallel frame $\mathcal{P}_\gamma$ along $\gamma$ with tube curvature bound $K$ gives
+\[
+J(1) = D_z \tilde{w} = \tilde{w} - \frac{1}{6} R_g(\tilde{w}, z)z + O(K |z|^3 |\tilde{w}|), \qquad J'(1) = \tilde{w} - \frac{1}{2} R_g(\tilde{w}, z)z + O(K |z|^3 |\tilde{w}|).
+\]
+Hence $\nabla^g_{D_z \tilde{w}} Z = D_z \tilde{w} - \frac{1}{3} R_g(D_z \tilde{w}, z)z + O(K |z|^3 |D_z \tilde{w}|)$. By Section 3.2, every unit $w \in \mathcal{V}_q$ differs from some $D_z \tilde{w} \in \ker d\pi_{S'}$ by a horizontal vector $J_z(h_0) \in \mathcal{H}_q$ of norm $O(K |z|^2 |w|)$. The vertical projection of $\nabla^g_{J_z(h_0)} Z = -A_z(h_0) + O(K |z|^2 |h_0|)$ has size $O(|A_{S'}|\,|z| + K |z|^2)|h_0| = O(K |z|^3 |w|)$. On $\mathcal{V}_q$, we therefore obtain
+\[
+(\nabla^g Z)_{vv} = I_{\mathcal{V}_q} - \frac{1}{3} P_{\mathcal{V}_q} R_g(\cdot, z)z + O(K |z|^3).
+\]
+
+Next take $a = J_z(a_0) \in \mathcal{H}_q$, generated by $y'(0) = a_0 \in T_y S'$ and a $\nabla^\perp$-parallel section $z(s)$. Its initial data are $J(0) = a_0$, $J'(0) = -A_z(a_0) \in T_y S'$, and $J''(0) = -R_g(a_0, z)z$. In the parallel frame $\mathcal{P}_\gamma$,
+\[
+\begin{aligned}
+J_z(a_0) &= a_0 - A_z(a_0) - \frac{1}{2} R_g(a_0, z)z + O(K |z|^3 |a_0|), \\
+\nabla^g_{J_z(a_0)} Z &= -A_z(a_0) - R_g(a_0, z)z + O(K |z|^3 |a_0|).
+\end{aligned}
+\]
+
+Because $\mathcal{H}_q$ lies at angle $O(K |z|^2)$ from $\mathcal{P}_\gamma(T_y S')$, inverting $J_z$ on $\mathcal{H}_q$ gives
+\[
+(\nabla^g Z)_{hh} = -A_z - A_z^2 - P_{\mathcal{H}_q} R_g(\cdot, z)z + O\bigl((|A_{S'}|^3 + K)|z|^3\bigr) = -A_z + O\bigl((|A_{S'}|^2 + K)|z|^2\bigr),
+\]
+with horizontal trace $-\langle H_{S', g}(y), z\rangle_g + O((|A_{S'}|^2 + K)|z|^2)$. Since $\nabla^g Z = \operatorname{Hess}_g(\frac{1}{2}|z|^2)$ is symmetric, $\mathcal{V}_q$ stays within $O(K |z|^2)$ of $\mathcal{P}_\gamma(N_y S')$, and $A_z(a_0) \in T_y S' \perp N_y S'$, the off-diagonal block obeys
+\[
+\langle \nabla^g_a Z, w\rangle_g = O\bigl(K |z|^2 |a|\,|w|\bigr) \qquad (a \in \mathcal{H}_q,\; w \in \mathcal{V}_q).
+\]
+Pairing $\nabla^g Z$ with $P_T = (I_{\mathcal{H}_q} - B) + (P_T)_{hv} + (P_T)_{vh} + (P_T)_{vv}$ via $\operatorname{tr}(P_T)_{vv} = e$ and $|(P_T)_{vh}| \le \sqrt{e}$ yields (5.1).
+
+To prove (5.2), pick $a = J_z(e_\alpha) \in \mathcal{H}_q$ from $\gamma_s(t)$ with $J(0) = e_\alpha$ and $J'(0) = -A_z(e_\alpha)$. Because $\widetilde{v}$ is $g$-parallel along every normal geodesic $\gamma_s$,
+\[
+\frac{D}{dt}\bigl(\nabla^g_{J(t)} \widetilde{v}\bigr) = R_g(\gamma'(t), J(t))\widetilde{v}(t), \qquad \nabla^g_{J(0)} \widetilde{v} = -A_v(e_\alpha) + \nabla^\perp_{e_\alpha} v.
+\]
+Integrating over $t \in [0, 1]$ in $\mathcal{P}_\gamma$ yields
+\[
+\mathcal{P}_\gamma^{-1}\bigl(\nabla^g_{J_z(e_\alpha)} \widetilde{v}\bigr) = -A_v(e_\alpha) + \nabla^\perp_{e_\alpha} v + R_g(z, e_\alpha)v + O\bigl((|A_{S'}|\,K + K)|z|^2 |v| + K^2 |z|^3 |v|\bigr).
+\]
+Polar-orthonormalize $\{J_z(e_\alpha)\}$ in $\mathcal{H}_q$ into $\{f_\alpha\}$. Then $\mathcal{P}_\gamma^{-1}(f_\alpha) = e_\alpha + O(K |z|^2)$ and $J_z^{-1}(f_\alpha) = e_\alpha + A_z(e_\alpha) + O((|A_{S'}|^2 + K)|z|^2)$. The $O(K |z|^2)$ tilt of $\{f_\alpha\}$ toward $\mathcal{P}_\gamma(N_y S')$ adds an $O(K |z|^2 |\nabla^\perp v|)$ term when pairing $\nabla^g_{f_\alpha} \widetilde{v}$ with $f_\alpha$:
+\[
+\begin{aligned}
+\langle \nabla^g_{f_\alpha} \widetilde{v}, f_\alpha\rangle_g &= -\langle A_v(e_\alpha), e_\alpha\rangle_g - \langle A_v(A_z(e_\alpha)), e_\alpha\rangle_g \\
+&\quad + \langle R_g(z, e_\alpha)v, e_\alpha\rangle_g + O\bigl((|A_{S'}|^2 + K)|z|^2|v| + K |z|^2 |\nabla^\perp v|\bigr).
+\end{aligned}
+\]
+Summing over $\alpha = 1, \dots, m$ and using $\langle R_g(z, e_\alpha)v, e_\alpha\rangle_g = -\langle R_g(e_\alpha, z)v, e_\alpha\rangle_g$ produces $-\langle H_{S', g}, v\rangle_g - \operatorname{tr}(A_z A_v) - \langle \operatorname{Ric}^\perp_g(z), v\rangle_g$. Along $w \in \mathcal{V}_q$, write $w = D_z \tilde{w} + J_z(h_0)$ with $|h_0| \le C K |z|^2 |w|$. The fiber holonomy contributes $\nabla^g_{D_z \tilde{w}} \widetilde{v} = \frac{1}{2} R_g(z, \tilde{w})v + O(K |z|^2 |v|\,|w|)$, while the horizontal drift adds $\nabla^g_{J_z(h_0)} \widetilde{v} = O(K |z|^2(|v| + |\nabla^\perp v|)|w|)$. Pairing all four blocks against $P_T$ (using $|(P_T)_{vh}| \le \sqrt{e}$, $|B| \le e$, and $\operatorname{tr}(P_T)_{vv} = e$) proves (5.2) and (5.3).
+\end{proof}
+
+\setcounter{theorem}{0}
+\begin{proposition}[Riemannian Local $g$-Minimal Fits, Quadratic Compatibility, and Failed-Fit Separation]\label{prop:local-fits}
+With the non-circular orders $j_{\mathrm{center}}, j_{\mathrm{fit}} = j_{\mathrm{center}} + 1, q, s, k_0, J_{\mathrm{met}}$ fixed above, there exist constants $C, m_* > 0$ depending only on $m$, $n$, $Q$, and these fixed orders such that for every $0 < m_0 < m_*$, sufficiently small initial ambient curvature bound $r_0 \le m_0^{J_{\mathrm{met}}}$ on $B_{2000}$, and sufficiently small initial height and mass error over an $m$-plane $P_0 \subset T_p M$ inside the working cylinder over $B_{300}$:
+\begin{enumerate}
+\item (Local $g$-minimal fits and compatibility, cf. \cite[Lemma 7.1]{Ope26a}). Simultaneously for every $x \in B_5 \subset P_0$, there exist sufficiently differentiable $g$-minimal graphs $S_{x,j} = \operatorname{graph}(f_{x,j})$ (of class $C^{j_{\mathrm{fit}}}$, and $C^\infty$ when $g$ is smooth) over $B_{80\ell_j}(x)$ ($\ell_j = 2^{-j}$), constructed up to and including the first failed scale where $\sup\{|X_v - f_{x,j}(X_h)| : X \in \operatorname{spt}\mu,\, X_h \in B_{64\ell_j}(x)\} \le m_0 \ell_j^{k_0}$ fails. On fixed interior enlargements of its test ball, every constructed graph (including the first failed scale) satisfies the all-support height bound $\sup|X_v - f_{x,j}(X_h)| \le C m_0 \ell_j^{k_0}$, the tilt and mass-defect bound $\ell_j^{-m}(D + |M|)(B_{70\ell_j}(x)) \le C a_j^2$ ($a_j = m_0 \ell_j^{k_0 - 1}$), the centering estimate \cite[eq. (7.7)]{Ope26a} in both fixed-base and normal-coordinate forms, uniform physical $C^{j_{\mathrm{fit}}}$ bounds $\le C m_0$, and quadratic compatibility on common interior balls of comparable scale $\ell$:
+\begin{equation*}
+\|D^i(f - f')\|_{L^\infty} \le C m_0^2 \ell^{2k_0 - 1 - i} \qquad (0 \le i \le j_{\mathrm{fit}}).
+\tag{5.4}
+\end{equation*}
+\item (Failed-fit separation, cf. \cite[Lemma 7.2]{Ope26a}). For any $0 < c_0 < 1/10$ and $\varepsilon_0 > 0$, upon reducing $m_*$, there is $c > 0$ such that if the first failure at $x$ occurs at scale $\ell$, then every base ball of radius $c_0 \ell$ centered in $B_{30\ell}(x)$ contains a subset of base volume at least $c \ell^m$ on which normal projection onto $S_{x,\ell}$ has total integer count $Q$ and at least two entries of tilt at most $\varepsilon_0$, multiplicity strictly less than $Q$, and separation at least $c m_0 \ell^{k_0}$. In particular, no failure occurs when $Q = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify \cite[Lemmas 7.1 and 7.2]{Ope26a} inside $(B_{2000}, g)$.
+
+\emph{Initialization and local elliptic correction.} At scale $j = 0$, invert the Dirichlet minimal-graph operator at $P_0$ over $B_{160}(0) \subset B_{2000}$ with zero boundary data by Banach contraction. Since $\|g - \delta\|_{C^{J_{\mathrm{met}}}(B_{2000})} \le C r_0^2 \ll m_0$, we obtain an initial $g$-minimal graph $S'$ whose interior derivatives through all required orders are $O(r_0^2)$. Now consider any working scale $\ell$ around a $g$-minimal input $S'$, whose scaled bounds through order $j_{\mathrm{coeff}}$ come from interior elliptic bootstrapping in the room between consecutive balls. Rescale $B_{128\ell}$ to unit radius. Because $H_{S', g} \equiv 0$, testing with $\chi^2 Z$ via (5.1) drops the linear-$|z|$ term and gives $\int \chi^2 e\, d\mu \le C a^2$. By Proposition 3.2(2), a normalized smooth mass test shifts by at most $O(a)$ between the old and new projections. This preserves its $1/4$ gap around $Q$ and yields $|M| \le C a^2$ on smaller balls with count $Q$.
+
+In a local $g$-orthonormal frame of $NS'$ (of class $C^{j_{\mathrm{fit}}-1}$, smooth when $g$ is smooth), define the distributional section $u := Q^{-1}(\pi_{S'})_\#(z \mu)$ of $NS'$ with respect to $\operatorname{vol}_{S'}$. Test stationarity vertically with the parallel normal lift $\widetilde{v}$ ($v \in \Gamma_c(NS')$) via (5.2)--(5.3) (where $H_{S', g} \equiv 0$) and horizontally with $\langle z, \widetilde{v}\rangle_g \widetilde{X}$ via Proposition 3.1. Every remainder, including mixed-derivative and projection-drift terms, has pointwise size $O(e + |z|\sqrt{e} + |z|^2)$ against at most two derivatives of the test, hence total mass $O(a^2)$. We therefore obtain
+\begin{equation*}
+\left| \int_{S'} \Bigl(\nabla^\perp u : \nabla^\perp v - \operatorname{tr}(A_u A_v) - \langle \operatorname{Ric}^\perp_g(u), v\rangle_g\Bigr)\, d\operatorname{vol}_{S'} \right| \le C a^2 \|v\|_{H^{q+2}}
+\tag{5.5}
+\end{equation*}
+for $q > m/2 + 1$ large enough to control the test norm. Thus $L_{S', g} u = O(a^2)$ in $H^{-q-2}$, where
+\[
+L_{S', g} := -\Delta^\perp_{S'} - \mathcal{A}_{S'} - \operatorname{Ric}^\perp_g
+\]
+is the Riemannian Jacobi operator, namely the linearization of \textbf{minus} $v \mapsto H_{\exp_{S'}^g(v), g}$ at $v = 0$ (matching the sign in (6.16)).
+
+On the rescaled ball, ambient curvature rescales by $\ell^2 \le 1$. Because $g \in C^{J_{\mathrm{met}}+2}$ and $J_{\mathrm{met}} \ge \max\{j_{\mathrm{fit}}, q+2, s+2, j_{\mathrm{coeff}}\} + 10$, the coefficients of $L_{S', g}$ in the local gauge are $O(m_0 + r_0^2)$ perturbations of $-\Delta$ in $C^s$, where $s > m/2 + j_{\mathrm{fit}} + 3$. Embed the ball into a flat torus $\mathbb{T}^m$ and add the rank-one bump $b \int_{\mathbb{T}^m}(\cdot)$ componentwise as in \cite[eq. (7.11)]{Ope26a}. A Neumann series then produces a local right inverse $\mathcal{R}$ satisfying $\|\mathcal{R} F\|_{H^{t+2}} \le C_t \|F\|_{H^t}$ for $-q - 2 \le t \le s$, with $L_{S', g}\mathcal{R} F = F$ on the next nested ball.
+
+Set $v_0 := u - \mathcal{R}(L_{S', g} u)$. Then $L_{S', g} v_0 = 0$ and $v_0 - u = O(a^2)$ in $H^{-q}$. Nested cutoffs and commutator bootstrapping from $H^{-q}$ to $H^{s+2}$ give $\|v_0\|_{H^{s+2}} \le C a$. Write the $g$-minimal graph equation as $L_{S', g} v + \mathcal{N}_g(v) = 0$. The nonlinearity $\mathcal{N}_g$ has $C^s$-bounded coefficients under $g \in C^{J_{\mathrm{met}}+2}$ and vanishes quadratically at $(v, \nabla^\perp v, (\nabla^\perp)^2 v) = 0$. Solving $w = -\mathcal{R}\mathcal{N}_g(v_0 + w)$ with nested cutoffs by Banach contraction inside a $C a^2$-ball of $H^{s+2}$ yields the $g$-minimal graph $S_{\mathrm{new}} = \exp_{S'}^g(v_0 + w)$ obeying $v - u = O(a^2)$ in $H^{-q}$.
+
+Converting centering between normal and fixed base coordinates follows \cite[p. 56]{Ope26a}: shifting the test by $O(a)$ against $O(a)$ height costs $O(a^2)$, and evaluating the $O(a)$ graph shift against $\pi_\#\mu$ instead of $Q\operatorname{vol}_{S'}$ costs $O(a^3)$ via $|M| = O(a^2)$. Summing the dyadic increments closes the $C^{j_{\mathrm{fit}}}$ bounds up through the first failed scale, including the height estimate $C m_0 \ell_j^{k_0}$ on interior enlargements.
+
+To prove (5.4), rescale a common interior ball of two fits $f_1, f_2$ to unit radius with $a = m_0 \ell^{k_0-1}$. Their difference $d = f_1 - f_2$ solves a homogeneous uniformly elliptic system $\mathcal{L}_g d = 0$ with $C^{q+2}$-bounded coefficients and small ellipticity perturbation. Height bounds and Proposition 3.2 give $\|d\|_{L^1} \le C a$, so interior elliptic estimates imply $\|d\|_{C^{q+2}} \le C a$. Applying the two conversion steps of \cite[p. 57]{Ope26a} ($\pi_0 X \mapsto \pi_0 \pi_{S_1} X$ at cost $O(a^2)$, and $\pi_{S_1\#}\mu \mapsto Q\operatorname{vol}_{S_1}$ at cost $O(a^3)$) gives $\|J_{f_1, g} d\|_{H^{-q}} \le C a^2$. Multiplying by $J_{f_1, g}^{-1}$ and bootstrapping $\mathcal{L}_g d = 0$ from $H^{-q}$ yields $\|d\|_{C^{j_{\mathrm{fit}}}} \le C a^2$.
+
+\emph{Failed-fit separation.} Argue by contradiction as $m_0 \downarrow 0$ with $r_0 \le m_0^{J_{\mathrm{met}}}$. Dilate each failed ball by $\ell^{-1}$ and put $a = m_0 \ell^{k_0 - 1}$. Since $H_{S_{x,\ell}, g} \equiv 0$, estimate (5.1) gives $\operatorname{tr}_T(\operatorname{Hess}_g(|z|^2)) \ge -C(|A_{S_{x,\ell}}|^2 + K)|z|^2 = -o(1)|z|^2$ on the support. Applying Lemma 2.1(2) to $G = |z|^2$ (with $\kappa_0 = o(1)$) on a geodesic ball centered at the maximum-height point $X_1$ gives $\nu(B_{70}) \ge c > 0$ for the limiting measure $\nu$ in \cite[eq. (7.12)]{Ope26a}.
+
+To apply Theorem 4.1, choose $\kappa_{\mathrm{fail}} < \min\{\sigma/2,\, 1/(2(k_0 - 1))\}$ with $0 < \sigma < 1/(j_{\mathrm{fit}} - 1)$ as in \cite[eq. (7.14)]{Ope26a}, and dilate physical space by $\lambda_0 = m_0^\sigma$. In these dilated units, the ball has physical radius $l \asymp \lambda_0 \ell$, physical height $\le C \lambda_0 \ell a$, and curvature derivatives
+\[
+\|\nabla^{g_{\mathrm{dil}}, k} R_{g_{\mathrm{dil}}}\|_{L^\infty} \le C r_0^2 \lambda_0^{-(2+k)} \le C m_0^{2 J_{\mathrm{met}} - \sigma(2+k)} \longrightarrow 0
+\]
+for every $0 \le k \le J_{\mathrm{met}}$, because $\sigma < 1$ implies $2 J_{\mathrm{met}} > \sigma(2 + J_{\mathrm{met}})$. Rescaling physical units by $\lambda_0 = m_0^\sigma$ sends $B_{2000}$ to a ball of radius $2000\lambda_0$, which still contains the working region of radius $\asymp \lambda_0 \ell$. Note that Theorem 4.1 uses only tubes and balls of radius a fixed multiple of $l \asymp \lambda_0 \ell$, while $K_{\mathrm{dil}} l^2 \to 0$ and the support-free vertical gap is preserved.
+
+To retain uniform tube bounds across the working cylinder, extend each physical fit on an interior subball as follows: subtract its degree-$(j_{\mathrm{fit}} - 1)$ Taylor polynomial at the center, cut off smoothly there, and add the polynomial back on the working region. All derivatives through order $j_{\mathrm{fit}}$ then remain uniformly bounded. Since $H_{S_{x,\ell}, g} \equiv 0$, we have $a^{-2}\Lambda \le C \lambda_0^2 \ell^2 (\pi_\#\mu) \to 0$ locally, and with $d_0 := C a^2$ we obtain $l + \sup|z_{\mathrm{phys}}| \le d_0^{\kappa_{\mathrm{fail}}}$. Passing to the limit in Theorem 4.1 gives $2m \le d$, and Proposition 3.2 yields the zero-core bound on \cite[p. 59]{Ope26a}.
+
+In addition, (6.8)--(6.9) below hold on the failed fits with $H_{S_{x,\ell}, g} \equiv 0$, vanishing ambient curvature, and bounded normalized tilt and height, giving \cite[eq. (7.15)]{Ope26a}. Dividing the linear height test by $a$ produces \cite[eq. (7.17)]{Ope26a}: the mixed flux is bounded by Cauchy--Schwarz, the height-tilt and mixed-derivative terms vanish, and the inverse-volume horizontal test removes base divergence drift. Because $|z|/a \le C$ and Proposition 3.2(1) keep the normalized count density within $O(a^2)$ total variation of the projected first moment, the unique-continuation and variance-positivity arguments of \cite[pp. 58--60]{Ope26a} on $B_{70}$ produce the separated entries and rule out failure when $Q = 1$.
+\end{proof}
+
+\subsection{Whitney Center Manifold and Proof of Theorem 1.2}
+
+\setcounter{theorem}{1}
+\begin{proposition}[Riemannian Glued Center, Inward Frequency Comparison, Theorem 1.2, and Almost-Everywhere Regularity]\label{prop:center-freq}
+Let $V$ be a stationary integral $m$-varifold in a smooth Riemannian manifold $(M^{m+n}, g)$, and suppose $p \in \operatorname{spt}\|V\|_g$ satisfies the multiplicity-$Q$ typical-point hypotheses of Theorem 1.2: $V$ admits a unique tangent varifold $Q|\Pi|$ at $p$ ($\Pi \subset T_p M$, $Q \in \mathbb{N}_{\ge 1}$) and
+\begin{equation*}
+r^{-m} \|V\|_g\bigl(B_r^g(p) \cap \{\theta_V \neq Q\}\bigr) \longrightarrow 0 \qquad \text{as } r \downarrow 0.
+\tag{5.6}
+\end{equation*}
+
+Then $p \in \mathrm{Reg}\,V$: there exist an open neighborhood $W \ni p$ and a smooth embedded $g$-minimal $m$-submanifold $\Sigma \subset W$ such that $V \llcorner W = Q|\Sigma|$. Consequently, for every stationary integral $m$-varifold $V$ in $(M^{m+n}, g)$, $\mathcal{H}^m_g(\operatorname{Sing} V) = 0$.
+\end{proposition}
+
+\begin{proof}
+Pass to geodesic normal coordinates on $B_{2000}(0)$ centered at $p$, dilating initially so that $r_0 \le m_0^{J_{\mathrm{met}}}$ and the initial height, tilt, and multiplicity-defect smallness of \cite[eqs. (7.1)--(7.4)]{Ope26a} hold on the restricted cylinder over $B_{300}$. Apply Proposition 5.1 with fitting order $j_{\mathrm{fit}} = j_{\mathrm{center}} + 1$.
+
+\emph{Glued $C^{j_{\mathrm{center}}}$ center and boundary weights.} Put $t(y) = \sup_{x \in B_5}(\ell_x - |x - y|)_+$ and patch the local $g$-minimal fits with a Whitney partition of unity at scale $t_\epsilon = \max(t, \epsilon)$, following \cite[Proposition 7.3]{Ope26a}. On each cell of scale $L$, (5.4) gives $\|D^j(f_\epsilon - f_*)\|_{L^\infty} \le C m_0^2 L^{2k_0 - 1 - j}$ ($0 \le j \le j_{\mathrm{fit}}$), producing a $C^{j_{\mathrm{center}}}$ center manifold $S$ through $p$ with $T_p S = \Pi$ such that
+\begin{equation*}
+|H_{S, g}| + |\nabla^\perp H_{S, g}| \le C m_0^2 t^{2k_0 - 4}, \qquad |z| \le C m_0 t^{k_0} \quad \text{on } \operatorname{spt}\mu,
+\tag{5.7}
+\end{equation*}
+along with $t(0) = 0$, $\sup_{B_r} t = o(r)$, and $\operatorname{vol}_S(I \cap B_r) = o(r^m)$ for $I = \{t > 0\}$, by \cite[eqs. (7.21)--(7.22)]{Ope26a} and (5.6). Since $t(y) = o(\rho(y))$ and $k_0 > 2$, estimate (5.7) implies $|z| \le C \rho^2$ on $\operatorname{spt}\mu$ near $p$.
+
+Suppose first that $\operatorname{spt}\mu$ is contained in $S$ on some connected neighborhood $W \subset S$ of $p$. Extend $\theta_V$ by zero on $W \setminus \operatorname{spt}\mu$. Then $z \equiv 0$ and $T_x V = T_x S$ for $\mu$-almost every $x$. Testing $g$-stationarity with the lift of any $X \in C^1_c(W; TS)$ gives $\int_W (\operatorname{div}_S X)\,\theta_V\, d\operatorname{vol}_S = 0$, so $\theta_V$ is constant on $W$. By (5.6), $\theta_V \equiv Q$ on $W$ and $V \llcorner W = Q|S|$. The normal first variation then forces $H_{S, g} \equiv 0$. Elliptic regularity in the original smooth atlas upgrades $S$ to $C^\infty$ (or $C^{J_{\mathrm{met}}+2,\alpha}$ when $g \in C^{J_{\mathrm{met}}+2}$), so $p \in \mathrm{Reg}\,V$.
+
+Assume therefore the positive-height alternative. Write $\rho(y) = \operatorname{dist}_S(y, p)$ for geodesic distance on $S$, $u = \nabla^S \rho$, and define the exact ambient gradient of $\rho \circ \pi_S$ together with the curved frequency quantities:
+\[
+w := \nabla^g(\rho \circ \pi_S) = d\pi_S^* u = (J_z^*)^{-1} u + \xi_u, \qquad b := |P_T^c w|_g^2, \qquad h_r := \frac{|P_T w|_g^2}{|w|_g^2},
+\]
+where $P_T^c := I - P_T$, $\xi_u \in \mathcal{V}_q$ satisfies $|\xi_u|_g \le C K |z|^2$ and $\langle \xi_u, Z\rangle_g = 0$ by (5.0), $|w|_g \asymp 1$, $\langle w, Z\rangle_g = 0$, and $\langle w, J_z u\rangle_g = \langle u, d\pi_S J_z u\rangle_{g_S} = |u|_{g_S}^2 = 1$ identically. Set $\phi_r = (1 - \rho^2/r^2)_+^p$, $\psi_r = 2p(1 - \rho^2/r^2)_+^{p-1}$ ($p \ge 4$), $\delta(r) = r^{-1}\sup\{|z(X)| : X \in \operatorname{spt}\mu,\; \rho(\pi_S X) < r\}$, and (with the exact $r^{-m}$ normalization of \cite[eq. (8.1)]{Ope26a} on $R$ as well as $H$, and $r^{2-m}$ on $E$ and $A$):
+\[
+\begin{aligned}
+H(r) &= r^{-m}\int \psi_r |z|^2 h_r\, d\mu, & R(r) &= r^{-m}\int \rho^2 \psi_r b\, d\mu, \\
+E(r) &= r^{2-m}\int \phi_r e\, d\mu, & A(r) &= r^{2-m}\int \phi_r\, dM,
+\end{aligned}
+\]
+and $P = A/H$, $n_* = E/H$, $q_* = R/H$. Notice that since $1 - h_r = b / |w|_g^2 \le C(e + K^2 |z|^4)$, the inward-subball covering argument of \cite[Proposition 7.4]{Ope26a} transfers cleanly to $(M^{m+n}, g)$: choose a witness support point $X_*$ with $\rho(\pi_S X_*) < r$ and height $|z(X_*)| \ge \frac{1}{2}\delta(r) r$ (cf. \cite[p. 64]{Ope26a}), and select a nearby failed local fit $(x, \ell)$ via \cite[eq. (7.28)]{Ope26a} (which gives both proximity and $t(\pi_S X_*) \le 2\ell$). Because the glued center $S$ and the failed local fit $S_{x,\ell}$ have uniformly small $C^{j_{\mathrm{center}}}$ slopes and ambient curvature is $O(r_0^2)$, the Fermi charts over $S$ and $S_{x,\ell}$ are $(1 + o(1))$-bi-Lipschitz equivalent on the inward subball $B_{c_0 \ell}$, and the chord joining the separated pair of Proposition 5.1(2) lies in a uniformly transverse vertical cone; hence the separation $\ge c m_0 \ell^{k_0}$ relative to $S_{x,\ell}$ compares \textbf{multiplicatively} to $|z|$ over $S$ (at least one entry of the separated pair has $|z| \ge c' m_0 \ell^{k_0}$ with zero additive $O(r^2)$ curvature loss, and $h_r \ge 3/4$ on the low-tilt separated entries). This yields $0 < \delta(r) \le C r$, $c \delta(r)^{J_0} \le H(r)/r^2 \le C \delta(r)^2$ (for $J_0 = m + p + 4 > 2 + (m + p - 1)/k_0$), $|H_{S,g}| + |\nabla^\perp H_{S,g}| \le C \delta(r) r$, and
+\begin{equation*}
+r^{-m}\int \phi_r\bigl(|H_{S,g}|^2 + |\nabla^\perp H_{S,g}|^2\bigr)\, d\mu \le C r^{-m}\int \phi_r |z|^2\, d\mu.
+\tag{5.8}
+\end{equation*}
+
+Moreover, writing $[f] := r^{-m}\int f\, d\mu$, the bound $1 - h_r \le C(e + K^2 |z|^4)$ gives $[\phi_r |z|^2] \le C(H + \delta^2 E)$ after absorbing $C \sup|z|^4 [\phi_r |z|^2]$ for small tubes; splitting into the inner half $\rho \le r/2$ (where $\phi_r$ and $\psi_r$ are comparable) and the outer half $\rho > r/2$ (where $1 - h_r \le C b \le C (\rho/r)^2 b$) gives $[\psi_r |z|^2] \le C(H + \delta^2(E + R))$.
+
+\emph{Riemannian signed comparison and frequency identities.} First, we check \cite[Lemma 8.1]{Ope26a}. For the bulk term, apply Proposition 3.2, Theorem 4.1, and the Caccioppoli test $\xi^2 Z$ via (5.1), absorbing $K |z|^2$ into the weighted height integral. On the outer collar, (5.0) in the horizontal frame gives $B[u, u] \le 2b + C(|z|^2 e + K^2 |z|^4)$, whose fourth-power term integrates against $\phi_r$ to at most $C \sup|z|^2 [\phi_r |z|^2]$. Testing stationarity with the \textbf{radial divergence primitive with cutoff} of \cite[eqs. (8.10)--(8.11)]{Ope26a} then gives both inequalities of \cite[eq. (8.5)]{Ope26a} with bounded scaled multiplier norm by homogeneity (including $a_r = (\operatorname{div}_S(\rho u) - m)/r^2$): its derivative error is $O(\delta^{2\beta_1}\phi_r)$, its cutoff divergence lies on the bulk collar, and the mixed derivative term of Proposition 3.1 satisfies $|\nabla X| \le C \phi_r$.
+
+Next, we check the three frequency inequalities of \cite[Lemma 8.2]{Ope26a} in $(M^{m+n}, g)$:
+\begin{enumerate}
+\item \emph{Normal test $\phi_r Z$:} Since $\nabla^g(\phi_r \circ \pi_S) = -(\rho/r^2)\psi_r w$, testing with $\phi_r Z$ and inserting (5.1) and (5.8) gives
+\begin{equation*}
+\left| E - r^{-m}\int \rho \psi_r \langle Z, P_T w\rangle_g\, d\mu \right| \le C r^2 H + \eta E,
+\tag{5.9}
+\end{equation*}
+for $\eta = C \delta^\alpha$ with a small fixed $\alpha > 0$. Subtracting the component of $P_T w$ along $w$ and using $\langle Z, w\rangle_g = 0$ yields
+\[
+|\langle Z, P_T w\rangle_g|^2 = \left|\Bigl\langle Z,\, P_T w - \frac{|P_T w|_g^2}{|w|_g^2} w\Bigr\rangle_g\right|^2 \le |z|^2 \biggl(|P_T w|_g^2 - \frac{|P_T w|_g^4}{|w|_g^2}\biggr) = |z|^2 b h_r.
+\]
+By Cauchy--Schwarz, $|r^{-m}\int \rho \psi_r \langle Z, P_T w\rangle_g\, d\mu| \le \sqrt{R H}$ with constant one, hence $n_* \le \sqrt{q_*} + C r^2 + \eta n_*$.
+\item \emph{Horizontal radial test $(\phi_r \circ \pi_S) Z^0$:} Let $Z_0 = \rho u \in TS$ and $Z^0(q) = J_z(Z_0(\pi_S q)) = \rho J_z u \in \mathcal{H}_q$. Since $\nabla^g(\phi_r \circ \pi_S) = -(\rho/r^2)\psi_r w$ and $\langle w, J_z u\rangle_g = 1$, the product rule gives
+\begin{equation*}
+P_T : \nabla^g\bigl((\phi_r \circ \pi_S) Z^0\bigr) = \phi_r (P_T : \nabla^g Z^0) - \frac{\rho^2}{r^2}\psi_r + \frac{\rho^2}{r^2}\psi_r \langle P_T^c w, J_z u\rangle_g.
+\tag{5.10}
+\end{equation*}
+By Proposition 3.1 for $Z_0$, $P_T : \nabla^g Z^0 = \operatorname{div}_S Z_0 - B : \nabla^S Z_0 + \varepsilon_Z$, where separating the gradient terms from $|Z_0|$ (with the mixed derivative term $C K |z|^2 \sqrt{e}\,|\nabla^S Z_0|$ from Proposition 3.1) gives
+\begin{equation*}
+|\varepsilon_Z| \le C\bigl(|z|\,e + K |z|^2 \sqrt{e}\bigr)|\nabla^S Z_0| + C\Bigl(\bigl(|\nabla^\perp H_{S,g}| + |z|\bigr)|z| + \sqrt{e}\,|z|\Bigr)|Z_0|.
+\tag{5.11}
+\end{equation*}
+Since $|\nabla^S Z_0| \le C$, integrating the mixed derivative term contributes at most $C r^2(H + \delta^2 E)$, by $[\phi_r |z|^2] \le C(H + \delta^2 E)$. For the last term in (5.10), set
+\[
+  \widetilde{R}(r) := r^{-m}\int \rho^2 \psi_r \langle P_T^c w, J_z u\rangle_g\, d\mu.
+\]
+Since $|J_z u - w|_g \le C |z|$, we have $|\langle P_T^c w, J_z u\rangle_g - b| = |\langle P_T^c w, J_z u - w\rangle_g| \le C |z|\sqrt{b}$. By Cauchy--Schwarz and $[\psi_r |z|^2] \le C(H + \delta^2(E + R))$,
+\[
+|\widetilde{R} - R| \le C r \sqrt{R\, [\psi_r |z|^2]} \le C r \sqrt{R H} + C \delta r (E + R) \le C r \sqrt{R H} + \eta(E + R).
+\]
+Subtract $Q \int_S \operatorname{div}_S(\phi_r Z_0)\, d\operatorname{vol}_S = 0$ and apply \cite[eq. (8.5)]{Ope26a} to $a_r = (\operatorname{div}_S Z_0 - m)/r^2$. This gives
+\[
+  \left|\frac{\dot{A}}{H} - (2P - n_* + q_*)\right| \le C\bigl(r\sqrt{q_*} + r^2(1 + n_*)\bigr) + \eta(n_* + q_*).
+\]
+\item \emph{Height derivative test $\psi_r |z|^2 Y$:} Put $Y := \rho w / |w|_g^2$, so that $\langle Y, P_T w\rangle_g = \rho h_r$. By Gauss's Lemma, $\nabla^g(|z|^2) = 2Z$ with no normal-connection terms. Testing stationarity with $\psi_r |z|^2 Y$ cancels the $\dot{\psi}_r$ term and yields
+\begin{equation*}
+\dot{H} = r^{-m}\int \psi_r \left\{ |z|^2 \bigl(\operatorname{tr}_T \nabla^g Y - m h_r\bigr) + \frac{2\rho\, \langle Z, P_T w\rangle_g}{|w|_g^2} \right\} d\mu.
+\tag{5.12}
+\end{equation*}
+
+Away from $\{\rho = 0\}$, differentiate $Y = \rho w / |w|_g^2$ in the angular variable as in \cite[eq. (4.17)]{Ope26b}. The factor $\rho^{-1}$ cancels $\rho$ even on the order-$|z|$ correction to $w$, while the normal drift $\xi_u$ is $O(K |z|^2)$. Thus $\nabla^g Y = P_{\mathcal{H}_q} + O(\rho + |z|)$, which gives $\operatorname{tr}_T \nabla^g Y - m h_r = m(1 - h_r) - e + O(r)$ without needing $|z| \le C\rho^2$. We will use this again in Section 6.
+
+If $\{\rho = 0\}$ has positive $\mu$-measure, rectifiability forces $T_q V \subset \ker d\pi_S$ at $\mu$-almost every point of that fiber, so $P_T w = 0$ and $h_r = 0$ almost everywhere there. Cutting off smoothly on $\rho \le \epsilon$ with $|\nabla^g \chi_\epsilon| \le C/\epsilon$ and letting $\epsilon \downarrow 0$ justifies (5.12) across $\{\rho = 0\}$ since $|Y| = O(\rho)$.
+
+In (5.12), the term $-e \le 0$ has the favorable sign. Split the domain into the inner half (where $1 - h_r \le C(e + K^2 |z|^4)$) and the outer half (where $1 - h_r \le C b$). The $m(1 - h_r)|z|^2$ integral is then bounded by $C\delta^2(E + R) + C\sup|z|^4(H + \delta^2 E) \le C\delta^2(E + R) + C r H + \eta E$. Replacing $|w|_g^{-2}$ by $1$ in the flux term costs at most $C\sup|z|\sqrt{RH} \le C r H + \eta R$. Combined with $\dot{H}/H \ge -m$, we obtain $-m \le \dot{H}/H \le 2 n_* + C r + \eta(n_* + q_*)$.
+\end{enumerate}
+
+\emph{Inward bootstrap, vanishing height, and $\mathcal{H}^m_g(\operatorname{Sing} V) = 0$.} From the three ODE inequalities above and \cite[eq. (8.5)]{Ope26a}, \cite[Proposition 8.3]{Ope26a} provides uniform bounds on $P$, height doubling, and radii $r_j \downarrow 0$ with bounded $n_*(r_j)$ and $q_*(r_j)$. Apply Proposition 3.2(2)--(3) on a finite cover of $B_{r_j/4}$ as in \cite[Proposition 8.4, eqs. (8.23)--(8.26)]{Ope26a}. This gives
+\[
+  r_j^{-m}\int_{\rho < r_j/4} |z|^{p_*}\, d\mu \le C H(r_j)^{p_*/2} \quad (p_* > 2), \qquad r_j^{-m}\pi_{S\#}\mu(I \cap B_{r_j/4}) = o(1).
+\]
+H\"older's inequality then forces $r_j^{-m}\int_{\rho < r_j/4} |z|^2\, d\mu = o(H(r_j))$, contradicting $r_j^{-m}\int_{\rho < r_j/4} |z|^2\, d\mu \ge c H(r_j) > 0$. Thus $p \in \mathrm{Reg}\,V$, proving Theorem 1.2.
+
+Now let $V$ be any stationary integral $m$-varifold in $(M^{m+n}, g)$. By rectifiability (\cite[Section 1]{BDD25}, \cite[Section 2.1]{NV20}) and differentiation of $\{\theta_V = Q\}$ and of the approximate tangent-plane map in normal coordinates, $\|V\|_g$-almost every $p \in \operatorname{spt}\|V\|_g$ satisfies (5.6) with a unique flat tangent varifold $Q|\Pi|$. Applying Theorem 1.2 gives $\|V\|_g(\operatorname{Sing} V) = 0$. Since Lemma 2.1(1) and Vitali covering imply $\mathcal{H}^m_g \ll \|V\|_g$ on $\operatorname{spt}\|V\|_g$, it follows that $\mathcal{H}^m_g(\operatorname{Sing} V) = 0$.
+\end{proof}
+
+\section{Prescribed Flat Scales, Slow Dilation, and Proof of Theorem 1.1}
+
+We now prove Theorem 1.1 ($\dim_{\mathcal{H}_g}(\operatorname{Sing} V) \le m - 1$) in an arbitrary smooth Riemannian manifold $(M^{m+n}, g)$ (and, when $g \in C^{J_{\mathrm{met}}+2}$ as in Theorem 1.4(2), for the Borel subset $\operatorname{Sing}_{\le Q_{\max}} V := \{x \in \operatorname{Sing} V : \Theta^m_g(\|V\|_g, x) \le Q_{\max}\}$). Arguing by contradiction, suppose $m - 1 < s < \dim_{\mathcal{H}_g}(\operatorname{Sing} V)$ (or $s < \dim_{\mathcal{H}_g}(\operatorname{Sing}_{\le Q_{\max}} V)$ in the finite-regularity setting).
+
+\subsection{Prescribed Flat Scales and Centered Height Blow-Up in \texorpdfstring{$(M^{m+n}, g)$}{(M, g)}}
+
+\setcounter{theorem}{0}
+\begin{proposition}[Flat Scales, Density-Center Measures, and Centered Height Blow-Up]\label{prop:flat-scales}
+Suppose $m - 1 < s < \dim_{\mathcal{H}_g}(\operatorname{Sing} V)$ (respectively, $s < \dim_{\mathcal{H}_g}(\operatorname{Sing}_{\le Q_{\max}} V)$). Then there exist a point $p_0 \in \operatorname{Sing} V$, an integer $Q \ge 1$ (with $Q \le Q_{\max}$ in the bounded-density case), an $m$-plane $\Pi \subset T_{p_0} M$, target scales $L_i \downarrow 0$, positive height normalizations $a_i \downarrow 0$, positive Radon measures $\sigma_i$, and $C^{j_{\mathrm{center}}}$ reference disks $S_i$ over a fixed enlargement of $B_8 \subset \Pi$ in the dilated normal-coordinate spaces $(B_{r_*/L_i}, g_i)$ (for the fixed normal radius $r_* > 0$), where $g_i(x) := L_i^{-2}(\eta_{p_0, L_i}^{-1})^* g(x)$ is the rescaled Riemannian metric with $V_i := (\eta_{p_0, L_i})_\# V$ stationary for $g_i$, such that:
+\begin{enumerate}
+\item The rescaled metrics converge in $C^{J_{\mathrm{met}}}$ to the Euclidean metric on compact sets, with explicit curvature decay
+\begin{equation*}
+\|\nabla^{g_i, k} R_{g_i}\|_{L^\infty(B_{20})} \le C_k L_i^{2+k} \qquad (0 \le k \le J_{\mathrm{met}}).
+\tag{6.1}
+\end{equation*}
+\item The varifolds satisfy $V_i \rightharpoonup Q|\Pi|$ locally, each $\sigma_i$ is supported on singular points of $V_i$ in $\overline{B}_1$ having density $\Theta_{V_i} = Q$, and there exist constants $c, C > 0$ independent of $i$ such that $c \le \sigma_i(\overline{B}_1) \le C$ and $\sigma_i(B_u(X)) \le C u^s$ for all $X$ and $u > 0$.
+\item The disks $S_i$ converge to $\Pi$ in $C^{j_{\mathrm{center}}}$; letting $\mu_i = \|V_i\|_{g_i}$ restricted to a fixed interior normal cylinder with a support-free vertical gap, $\pi_i$ nearest $g_i$-projection onto $S_i$, $z_i$ the normal Fermi vector to $S_i$, $M_i = (\pi_i)_\# \mu_i - Q \operatorname{vol}_{S_i}$, and $D_i = (\pi_i)_\#(e_i \mu_i)$, one has on the part over $B_8$:
+\begin{equation*}
+\begin{aligned}
+D_i + |M_i| &= O(a_i^2), & |z_i| &\le C a_i \text{ on } \operatorname{spt}\mu_i, \\
+\sup\bigl(|H_{S_i, g_i}| + |\nabla^\perp H_{S_i, g_i}|\bigr) &= o(a_i), & a_i^{-1}(\pi_i)_\#(z_i \mu_i) &\rightharpoonup 0,
+\end{aligned}
+\tag{6.2}
+\end{equation*}
+together with the uniform nondegeneracy bounds
+\begin{equation*}
+c \le a_i^{-2}\int_{\pi_i X \in B_3} |z_i|_{g_i}^2\, d\mu_i \le a_i^{-2}\int_{\pi_i X \in B_8} |z_i|_{g_i}^2\, d\mu_i \le C.
+\tag{6.3}
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We transfer \cite[Sections 2, 4, and 5]{Ope26b} directly into $(M^{m+n}, g)$.
+
+\emph{Prescribed flat scales and direct planar integrality (\cite[Proposition 2.1]{Ope26b}).} In a local bi-Lipschitz normal chart, extract by Borel compactness, upper $s$-density restriction, and Lusin's theorem a compact set $K \subset \operatorname{Sing} V$ (inside $\operatorname{Sing}_{\le Q_{\max}} V$ in the finite-regularity case) with $0 < \mathcal{H}^s_g(K) < \infty$, $\mathcal{H}^s_g(K \cap B_r^g(X)) \le C r^s$, and continuous $\Theta_V|_K$. At an $\mathcal{H}^s$-typical $p \in K$, pick radii $r_i \downarrow 0$ with $\mathcal{H}^s_g(K \cap B_{r_i}^g(p)) \ge c_p r_i^s$ and form the dilated varifolds $V_{p, r_i}$ in normal coordinates $\exp_p^g(r_i \cdot)$ with $g_{p, r_i} \to g_{\mathrm{Eucl}}$ in $C^{J_{\mathrm{met}}}_{\mathrm{loc}}$.
+
+We show directly that any weak subsequential limit $C_p$ has the form $Q|\Pi|$ for an integer $Q \ge 1$ and an $m$-plane $\Pi$, avoiding any external varying-metric compactness theorem. Lemma 2.1(1) gives uniform local mass-ratio bounds for $V_{p, r_i}$, so a subsequence yields a Radon limit $C_p$ on $\mathbb{R}^{m+n} \times G(m, m+n)$ with weight $\mu_{C_p}$ and a nonzero Frostman limit $\lambda$ of $r_i^{-s}(\eta_{p, r_i})_\#(\mathcal{H}^s_g \llcorner (K \cap B_{r_i}^g(p)))$ carried on $\operatorname{spt}\mu_{C_p} \cap \overline{B}_1$. Because $g_{p, r_i} \to g_{\mathrm{Eucl}}$ in $C^1_{\mathrm{loc}}$, $C_p$ is Euclidean-stationary. By the lower density bound of Lemma 2.1(1), $\operatorname{spt}\mu_{p, r_i} \to \operatorname{spt}\mu_{C_p}$ locally in Hausdorff distance, and Vitali covering makes $\mathcal{H}^m(\operatorname{spt}\mu_{C_p})$ locally finite. At the origin, the density ratio is identically $q_p := \Theta_V(p)$. For each $z \in \operatorname{spt}\lambda$, pick $p_i \in K$ with $\eta_{p, r_i}(p_i) \to z$; on continuity radii $\rho > 0$ of $\mu_{C_p}(B_\rho(z))$, and hence for all $\rho > 0$ by monotonicity, Lemma 2.1(1) gives
+\[
+e^{C \rho^2 r_i^2}(\rho r_i)^{-m}\|V\|_g(B_{\rho r_i}^g(p_i)) \ge \omega_m \Theta_V(p_i) \longrightarrow \omega_m q_p,
+\]
+giving $\Theta_{C_p}(z) \ge q_p$. Comparing $B_R(z)$ with $B_{R - |z|}(0)$ and $B_{R + |z|}(0)$ pins the density ratio at infinity around $z$ to $q_p$. This forces equality in Euclidean monotonicity at $z$ for every radius. Hence $X - z \in T$ for $C_p$-almost every $(X, T)$, and testing stationarity against $\varphi(X)(X - z)$ makes $\mu_{C_p}$ homogeneous about $z$, without assuming rectifiability.
+
+As in \cite[p. 5]{Ope26b}, these translation symmetries span an $m$-plane $\Pi \subset T_p M$ because $\dim_{\mathcal{H}}(\operatorname{spt}\lambda) \ge s > m - 1$. Local finiteness of $\mathcal{H}^m(\operatorname{spt}\mu_{C_p})$ excludes off-plane rays, so $\operatorname{spt}\mu_{C_p} = \Pi$ and $\mu_{C_p} = q_p\,\mathcal{H}^m \llcorner \Pi$. Testing against $\varphi(X) X^\perp$ forces $T = \Pi$ $C_p$-almost everywhere, giving $C_p = q_p|\Pi|$.
+
+Now apply Proposition 3.2(2) (the pre-selection scalar bound, cf. \cite[eq. (3.6)]{Ope26b}) to $V_{p, r_i}$ over $\Pi$ in $(B_4, g_{p, r_i})$. Reference mean curvature, its derivative, heights, and tilt all tend to zero while the scaled mass stays bounded. A normalized smooth mass average therefore lies within $o(1)$ of an integer $q_i$, so $q_p = \lim q_i \in \mathbb{N}_{\ge 1}$ (and $q_p \le Q_{\max}$ in the bounded-density case). Restricting a second time to a positive-measure compact subset of $\{p \in K : \Theta_V(p) = Q\}$ as in \cite[p. 6]{Ope26b} produces $p_0 \in \operatorname{Sing} V$, scales $L_i \downarrow 0$, and measures $\sigma_i$ satisfying (6.1) and (2).
+
+\emph{Fitting intervals, integral bounds, and curvature below height scale (\cite[Sections 4--5]{Ope26b}).} Fix one ambient normal chart centered at $p_0$, varying only rotations and Euclidean dilations, with all origin density ratios below the starting scale close to $Q$. Using Proposition 5.1 and the frequency inequalities of Proposition 5.2, \cite[Lemmas 4.1--4.4 and Proposition 4.5]{Ope26b} carry over as follows:
+\begin{itemize}
+\item At each interval start scale $R$, take $b, t$ as in \cite[eq. (4.2)]{Ope26b}, centered over horizontal zero on $100 b \le r \le 4 r_*$. Metric comparison gives $|w_{\mathrm{base}}| \le (1 + o(1)) r$ in \cite[eq. (4.9)]{Ope26b}, so $\ell \le \max(b, 2r/15)$ with room for the inward witness subball; small slope and metric perturbation keep a fixed fraction of failed-fit separation and $h_r \ge 3/4$.
+\item In \cite[Lemma 4.2]{Ope26b}, the smooth mass test differs from the ambient radial test by $O(r)$ via the $O(m_0 b^{k_0})$ center shift, $O(r^{k_0})$ support height, and cubic chord-to-intrinsic error, selecting $Q$ within $1/8$.
+\item The frequency bounds from Proposition 5.2 hold verbatim on every interval (including across a displaced central fiber $\{\rho = 0\}$ where $h_r = 0$ a.e. and $|z| \le C\rho^2$ need not hold), so \cite[Lemma 4.3]{Ope26b} and the ODE step \cite[Lemma 4.4]{Ope26b} carry over unchanged.
+\item Interval coverage and restart selection \cite[eqs. (4.22)--(4.25)]{Ope26b} use homotheties in our fixed normal chart, support convergence, and conicality of limits. In \cite[eqs. (4.26)--(4.27)]{Ope26b}, both directions compare consecutive centers \textbf{multiplicatively} via their $(1 + o(1))$-bi-Lipschitz Fermi charts (no additive $O(R^2)$ curvature loss even when $h_0 \ll R^2$): for \cite[eq. (4.26)]{Ope26b}, a current-chart separated pair from Proposition 5.1(2) (gap $\ge c m_0 \ell^{k_0}$) keeps transverse gap $\ge c' m_0 \ell^{k_0}$ in the previous chart, at most $2 C h_0$ by triangle inequality ($c m_0 \ell^{k_0} \le C h_0$); for \cite[eq. (4.27)]{Ope26b}, a previous failure at $b_-$ (cf. \cite[p. 18]{Ope26b}) gives separated entries with lower-bounded mass in current units, and reverse bi-Lipschitz transversality forces current height $\ge c h_0$ on at least one entry per pair, giving $H(r_*) \ge c h_0^2$. The same multiplicative comparison at $100 b$ bounds the inner endpoint.
+\end{itemize}
+
+With $r_i = L_i / R$ and $a_i = \sqrt{H(r_i)}/r_i > 0$, \cite[Proposition 4.5]{Ope26b} gives \cite[eq. (5.4)]{Ope26b} at a radius in $[400 r_i, 600 r_i]$. Dilating into target units yields $S_i \to \Pi$ in $C^{j_{\mathrm{center}}}$ with $D_i = O(a_i^2)$ and (6.3); since $k_0 - 4 - m/2 > 0$, $a_i r_i \ge c m_0 \ell^{k_0}(\ell/r_i)^{m/2}$ (\cite[eq. (5.6)]{Ope26b}) forces $\sup(|H_{S_i, g_i}| + |\nabla^\perp H_{S_i, g_i}|) = o(a_i)$.
+
+\emph{Support height bound $|z_i| \le C a_i$ via Riemannian radial mean-value inequality.} Put $G(X) = |z_i(X)|_{g_i}^2 + a_i^2$ on the Fermi tube of $S_i$. By Gauss's Lemma $\nabla^{g_i} G = 2 Z_i$, and by Lemma 5.0 eq. (5.1),
+\[
+\operatorname{tr}_{T V_i}(\operatorname{Hess}_{g_i} G) = 2 P_T : \nabla^{g_i} Z_i = 2 e_i - 2\langle H_{S_i, g_i}, z_i\rangle_{g_i} + O\Bigl((|A_{S_i}|^2 + L_i^2)|z_i|^2 + |A_{S_i}|\,e_i\,|z_i|\Bigr).
+\]
+For large $i$, absorbing $O(|A_{S_i}|\,e_i\,|z_i|)$ into $2e_i$ and using $|H_{S_i, g_i}| = o(a_i)$ with Young's inequality yields
+\begin{equation*}
+\operatorname{tr}_{T V_i}(\operatorname{Hess}_{g_i} G) \ge -C G \qquad \text{on } \operatorname{spt}\mu_i.
+\tag{6.4}
+\end{equation*}
+Lemma 2.1(2) applied to $G$ on a small geodesic ball $B_{l_0}^{g_i}(X_*)$ around any support point $X_*$ over $B_{25}$ bounds $G(X_*)$ by $C \int_{B_{l_0}^{g_i}(X_*)} G\, d\mu_i = O(a_i^2)$, giving $|z_i| \le C a_i$ on the inner room.
+
+\emph{Vanishing first height moment and mass defect.} Sum the centering bounds of Proposition 5.1(1) over the Whitney cover of $\{t > 0\}$ as in \cite[eqs. (5.10)--(5.11)]{Ope26b}; this yields an error of size $o(a_i r_i^{m+1})$ in start units. Switching from vertical graph-height differences to normal displacements via the normal projection alters heights by a smooth linear map up to $O(a_i^2)$ (since $|z_i| \le C a_i$) and shifts test arguments by $O(a_i)$. Hence $a_i^{-1}(\pi_i)_\#(z_i \mu_i) \rightharpoonup 0$ in a converging orthonormal normal frame on $S_i$. Re-identifying $Q$ through smooth mass averages and applying Proposition 3.2(2) together with (6.2) gives $|M_i| = O(a_i^2)$.
+\end{proof}
+
+\subsection{Linearized Measures and Slow Physical Dilation \texorpdfstring{$L_i / d'_i \to 0$}{Li / di' -> 0}}
+
+\setcounter{theorem}{1}
+\begin{proposition}[Riemannian Linearized Measure Equations]\label{prop:lin-measures}
+In the setting of Proposition 6.1, identify the converging disks $S_i$ with $\Omega \subset \Pi$ via graph coordinates and smoothly converging orthonormal frames (identifying $z_i$ in the vertical frame by the actual radial field $Z_i$). After passing to a subsequence, the normalized measures
+\begin{equation*}
+\begin{aligned}
+a_i^{-2}(\pi_i)_\#(|z_i|_{g_i}^2 \mu_i) &\rightharpoonup \nu, & a_i^{-2}(\pi_i)_\#(B_i \mu_i) &\rightharpoonup \beta, & a_i^{-2} D_i &\rightharpoonup d_0 = \operatorname{tr}\beta, \\
+a_i^{-2} M_i &\rightharpoonup m, & a_i^{-2}(\pi_i)_\#\bigl(z_i \cdot (P_T)_{vh} \mu_i\bigr) &\rightharpoonup f
+\end{aligned}
+\tag{6.5}
+\end{equation*}
+exist as Radon measures on $\Omega$ with $\nu \neq 0$, satisfy the block positivity \cite[eq. (6.2)]{Ope26b}, obey the distributional system
+\begin{equation*}
+\nabla \nu = 2f, \qquad \operatorname{div} f = d_0, \qquad \int_\Omega (\operatorname{div} X)\, dm = \int_\Omega DX : d\beta \qquad (X \in C_c^\infty(\Omega; \mathbb{R}^m)),
+\tag{6.6}
+\end{equation*}
+and satisfy the signed-excess and absolute-mass inequalities
+\begin{equation*}
+2m \le d_0, \qquad |m| \le C d_0 \qquad \text{locally on } \Omega.
+\tag{6.7}
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Block positivity and $\nu \neq 0$ come directly from $(P_T)_{hv}(P_T)_{vh} = B_i - B_i^2 \le B_i$ and (6.3).
+
+\emph{Equations (6.6) with no rate comparison between $a_i$ and $L_i$.} Pick $\varepsilon_i \downarrow 0$ dominating $L_i^2$, the vanishing geometric derivatives of $S_i$, and $a_i^{-1}\sup(|H_{S_i, g_i}| + |\nabla^\perp H_{S_i, g_i}|)$. By Proposition 3.1 (including $C K |z|^2 \sqrt{e}\,|\nabla^S Y|$) and Lemma 5.0 eq. (5.1), any smooth tangent field $Y$ on $S_i$ with lift $\widetilde{Y} = J_{z_i} Y$ satisfies
+\begin{equation*}
+\begin{aligned}
+P_T : \nabla^{g_i} \widetilde{Y} &= \operatorname{div}_{S_i} Y - B_i : \nabla^{S_i} Y + E_Y, \\
+|E_Y| &\le C\varepsilon_i\Bigl(\bigl(|z_i|\, e_i + |z_i|^2 \sqrt{e_i}\bigr)|\nabla^{S_i} Y| + \bigl(a_i |z_i| + |z_i|^2 + \sqrt{e_i}\,|z_i|\bigr)|Y|\Bigr),
+\end{aligned}
+\tag{6.8}
+\end{equation*}
+and
+\begin{equation*}
+P_T : \nabla^{g_i} Z_i = e_i - \langle H_{S_i, g_i}, z_i\rangle_{g_i} + O\Bigl((|A_{S_i}|^2 + L_i^2)|z_i|^2 + |A_{S_i}|\, e_i\, |z_i|\Bigr).
+\tag{6.9}
+\end{equation*}
+From $|z_i| \le C a_i$ and $\int e_i\, d\mu_i = O(a_i^2)$, Cauchy--Schwarz gives $\int(|z_i|^2 + \sqrt{e_i}\,|z_i| + e_i |z_i| + |z_i|^2\sqrt{e_i})\, d\mu_i = O(a_i^2)$, so multiplying by $\varepsilon_i \downarrow 0$ makes all remainders $o(a_i^2)$ in total mass with no rate comparison between $a_i$ and $L_i$. Testing $g_i$-stationarity with $\widetilde{Y}$, $|z_i|_{g_i}^2 \widetilde{Y}$ (using $\nabla^{g_i}(|z_i|_{g_i}^2) = 2 Z_i$), and $(\varphi \circ \pi_i) Z_i$ (the vertical drift $\xi_{\nabla^{S_i}\varphi}$ in $d\pi_i^* \nabla^{S_i}\varphi$ from (5.0) is orthogonal to $Z_i$ and costs at most $O(K |z_i|^3) = o(a_i^2)$ against derivatives of $\varphi$) and dividing by $a_i^2$ yields (6.6).
+
+\emph{Slow physical dilation $L_i / d'_i \to 0$ and (6.7).} Extend the graph function $g_{S_i}$ of $S_i$ over $\Pi$ with a smooth cutoff $\chi$ equal to one on a fixed enlargement as in \cite[p. 25]{Ope26b}, keeping the inner cylinder unchanged (vertical boundary inside a support-free gap). Rescale physical units by $d'_i \downarrow 0$, setting $\tilde{g}_i(v) = g_i(v / d'_i)$ (original argument scale $L_i / d'_i$). Because $L_i$, $\|H_{S_i, g_i}\|/a_i$, $(\|\nabla^\perp H_{S_i, g_i}\|/a_i)^{1/2}$, and $\|D^j(\chi g_{S_i})\|^{1/(j-1)}$ ($2 \le j \le J_{\mathrm{se}} + 1 \le j_{\mathrm{center}}$, taking $j_{\mathrm{disk}} = J_{\mathrm{se}}$) all vanish independently of $a_i$, choose $d'_i \downarrow 0$ more slowly than their maximum so that
+\begin{equation*}
+\begin{aligned}
+\frac{L_i}{d'_i} &\longrightarrow 0, & \frac{\|H_{S_i, g_i}\|_{L^\infty}}{d'_i a_i} &\longrightarrow 0, \\
+\frac{\|\nabla^\perp H_{S_i, g_i}\|_{L^\infty}}{(d'_i)^2 a_i} &\longrightarrow 0, & (d'_i)^{1-j}\|D^j(\chi g_{S_i})\|_{L^\infty} &\longrightarrow 0 \quad (2 \le j \le J_{\mathrm{se}} + 1).
+\end{aligned}
+\tag{6.10}
+\end{equation*}
+By (6.1) and (6.10),
+\begin{equation*}
+\|\nabla^{\tilde{g}_i, k} R_{\tilde{g}_i}\|_{L^\infty} \le C_k \Bigl(\frac{L_i}{d'_i}\Bigr)^{2+k} \longrightarrow 0 \qquad (0 \le k \le J_{\mathrm{met}}),
+\tag{6.11}
+\end{equation*}
+so the dilated ambient geometry converges in $C^{J_{\mathrm{met}}}$ to Euclidean space on the unit ball. All regularity hypotheses of Theorem 4.1 and Proposition 3.2 are therefore met. In target-unit mass normalization, $\Lambda_i$ integrates
+\[
+  (d'_i)^2 |z_i|_{g_i}^2 + (d'_i)^{-2}|H_{S_i, g_i}|^2 + (d'_i)^{-4}|\nabla^\perp H_{S_i, g_i}|^2,
+\]
+which is $o(a_i^2)$ by (6.2) and (6.10). At the same time, the curvature-height product has size $O((d'_i)^{-2} L_i^2 \cdot (d'_i)^2 |z_i|^2) = O(L_i^2 |z_i|^2) = o(a_i^2)$.
+
+Retain the exponents from Section 5 (\cite[eq. (3.12)]{Ope26b}: $0 < \zeta < \min\{1, 1/m\}$, $3\kappa < \zeta$, and $\kappa(2 J_0 + 4) < 2\beta_1$). Cover the compact support of any nonnegative test function by cells of target radius $\lambda_i = a_i^\zeta$ with bounded enlargement overlap. On each enlarged cell, set $b_{i,j}$ to a fixed multiple of its normalized $(|M_i| + D_i + \Lambda_i)$-mass plus $a_i^3$, following \cite[eq. (6.8)]{Ope26b}. Then $a_i^3 \le b_{i,j} \le C a_i^2 \lambda_i^{-m} + a_i^3 = o(1)$ (because $m\zeta < 1$) and $\sum_j \lambda_i^m b_{i,j} = O(a_i^2)$.
+
+In fresh gauges, both the physical radius $O(d'_i \lambda_i)$ and the physical height $O(d'_i a_i)$ fall below $b_{i,j}^\kappa$ for all large $i$, since $3\kappa < \zeta < 1$. Apply Theorem 4.1 on each cell, sum over the partition of unity, and divide by $a_i^2$ to obtain $2m \le d_0$. In the same units, Proposition 3.2(2) gives $|m|(B_u(y)) \le C d_0(B_{3u}(y))$. Covering any compact set by equal balls and using Radon regularity (\cite[p. 26]{Ope26b}) yields $|m| \le C d_0$.
+\end{proof}
+
+\subsection{Fermi-Normal Shift and Proof of Theorem 1.1}
+
+For $x, y \in \Pi$ and $l > 0$ with $p \ge 4$ fixed, retain the Euclidean kernels of \cite[eq. (7.1)]{Ope26b}:
+\begin{equation*}
+\phi_{x,l}(y) = l^{-m}\biggl(1 - \frac{|y - x|^2}{l^2}\biggr)_+^p, \qquad \psi_{x,l}(y) = 2p\, l^{-m}\biggl(1 - \frac{|y - x|^2}{l^2}\biggr)_+^{p-1}.
+\tag{6.12}
+\end{equation*}
+
+\setcounter{theorem}{2}
+\begin{proposition}[Riemannian Comparison at Density Centers via Fermi-Normal Shift]\label{prop:fermi-shift}
+In the setting of Propositions 6.1 and 6.2, let $\sigma$ be a weak subsequential limit of the center measures $\sigma_i$. Then $\sigma \neq 0$, $\operatorname{spt}\sigma \subset \overline{B}_1 \subset \Pi$, and $\sigma(B_u(x)) \le C u^s$ for all $x \in \Pi$ and $u > 0$. Moreover, there exists $l_* > 0$ such that
+\begin{equation*}
+2 l^2 \int \phi_{x,l}\, dm \ge \int \psi_{x,l}\, d\nu \qquad \text{for all } x \in \operatorname{spt}\sigma \text{ and all } 0 < l < l_*.
+\tag{6.13}
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Proposition 6.1(2) immediately gives weak compactness, $\sigma \neq 0$, $\operatorname{spt}\sigma \subset \overline{B}_1$, and the Frostman bound. Fix $0 < l < l_*$ with common interior room and any density-$Q$ center $X_0 \in \operatorname{spt}\sigma_i$; all constants below are uniform in $X_0$.
+
+\emph{Fermi-normal shift $S = \exp_{S_i}^{g_i}(\widetilde{w})$ and curvature estimates.} Write $y_0 = \pi_i(X_0) \in S_i$ and $X_0 = \exp_{y_0}^{g_i}(w)$ ($w \in N_{y_0} S_i$, $|w|_{g_i} \le C a_i$ by (6.2)). Let $\widetilde{w} \in \Gamma(N S_i)$ be the radial $\nabla^\perp$-parallel transport of $w$ along minimizing $S_i$-geodesics from $y_0$, and set
+\begin{equation*}
+S = \Phi(S_i), \qquad \Phi(y) = \exp_y^{g_i}\bigl(\widetilde{w}(y)\bigr),
+\tag{6.14}
+\end{equation*}
+so $X_0 = \Phi(y_0) \in S$. Enlarge $\varepsilon_i \downarrow 0$ to dominate $a_i$, $L_i^2$, the vanishing derivatives of $S_i$, and $a_i^{-1}\sup(|H_{S_i, g_i}| + |\nabla^\perp H_{S_i, g_i}|)$.
+
+By the Ricci equation for $S_i \subset (M, g_i)$, $|R^\perp| + |\nabla R^\perp| + |\nabla^2 R^\perp| \le C \varepsilon_i$. In radial normal gauge at $y_0$ ($\omega_j(x) = \int_0^1 t x^k R^\perp_{kj}(t x)\, dt$), $\nabla^\perp_{\partial_\rho} \widetilde{w} \equiv 0$ gives
+\begin{equation*}
+|\nabla^\perp \widetilde{w}(y)| \le C \varepsilon_i \rho_{S_i}(y, y_0) |w|, \qquad |\nabla^\perp \nabla^\perp \widetilde{w}(y)| + |\Delta^\perp_{S_i} \widetilde{w}(y)| + |\nabla^\perp \Delta^\perp_{S_i} \widetilde{w}(y)| \le C \varepsilon_i |w| \le C \varepsilon_i a_i.
+\tag{6.15}
+\end{equation*}
+
+Along $t \mapsto \exp_{S_i}^{g_i}(t \widetilde{w})$, the normal part of the first variation of mean curvature is $-L_{S_i, g_i}(\widetilde{w}) = (\Delta^\perp_{S_i} + \mathcal{A}_{S_i} + \operatorname{Ric}^\perp_{g_i})\widetilde{w}$, while the tangential part of $H'$ obeys $\langle H', e_\alpha\rangle_{g_i} = -\langle H_{S_i, g_i}, \nabla^\perp_{e_\alpha} \widetilde{w}\rangle_{g_i}$ (since $\langle H_t, d\Phi_t(e_\alpha)\rangle \equiv 0$). That tangential piece and its derivative are at most $C(|H_{S_i, g_i}| + |\nabla^\perp H_{S_i, g_i}|)(|\nabla^\perp \widetilde{w}| + |\nabla^\perp\nabla^\perp \widetilde{w}|) \le C \varepsilon_i^2 a_i^2$, and the quadratic remainder is $O(|w|^2) = O(\varepsilon_i a_i)$. Together with (6.15), $|\mathcal{A}_{S_i}(\widetilde{w})| \le C \varepsilon_i a_i$, and $|\operatorname{Ric}^\perp_{g_i}(\widetilde{w})| \le C L_i^2 a_i \le C \varepsilon_i a_i$,
+\begin{equation*}
+\sup_S \bigl(|H_{S, g_i}| + |\nabla^\perp H_{S, g_i}|\bigr) \le C \varepsilon_i a_i = o(a_i)
+\tag{6.16}
+\end{equation*}
+independently of any rate between $a_i$ and $L_i^2$. Passing from $S_i$ to $S$ tilts tangent planes by $O(a_i)$, so $e \le C(e_i + a_i^2)$.
+
+\emph{Adapted radial test and averaged lower bound.} Denote by $\pi$, $z$, $Z = \frac{1}{2}\nabla^{g_i}(|z|^2)$, $B$, $e$, $J_z$ the Fermi-coordinate objects relative to $S$, let $\rho_S$ be geodesic distance on $S$ from $X_0$ pulled back by $\pi$, and let $W_S$ be the reciprocal volume density of $S$ in geodesic normal coordinates on $S$ centered at $X_0$, pulled back by $\pi$. Define
+\[
+d^2 = \rho_S^2 + |z|^2, \qquad U = \rho_S \nabla^S \rho_S \in TS, \qquad G = \nabla^{g_i}(d^2/2) = d\pi^* U + Z, \qquad Y = J_z U + Z.
+\]
+
+By (5.0) ($d\pi J_z = I$, $d\pi Z = 0$, $Z \in \mathcal{V}_q$, and $\langle d\pi^* U, Z\rangle_{g_i} = \langle U, d\pi Z\rangle_{g_S} = 0$), we obtain the exact identity
+\begin{equation*}
+\langle Y, G\rangle_{g_i} = \langle J_z U, d\pi^* U\rangle_{g_i} + \langle Z, d\pi^* U\rangle_{g_i} + \langle J_z U, Z\rangle_{g_i} + |Z|_{g_i}^2 = |U|_{g_S}^2 + |z|^2 = d^2
+\tag{6.17}
+\end{equation*}
+with no ambient curvature error, and $|Y - G|_{g_i} = |(J_z - d\pi^*)U|_{g_i} \le C(|A_S|\,|z| + L_i^2 |z|^2)\rho_S \le C \varepsilon_i |z| \rho_S$. Enlarging $\varepsilon_i \downarrow 0$ if needed to dominate the geometry of $S$, normal-coordinate bounds on $S$ give $|\nabla^S W_S| \le C \varepsilon_i \rho_S$, $|\nabla^S U - I_S| \le C \varepsilon_i \rho_S^2$, and $W_S(\operatorname{div}_S U - m) + U \cdot \nabla^S W_S = 0$.
+
+Now combine (6.8) (Proposition 3.1 applied to $U$ on $S$, using (6.16)) with (6.9) (Lemma 5.0 applied to $Z$ on $S$). The leading tilt terms $-B : I_S + e$ cancel. Since $\nabla^{g_i}(W_S \circ \pi) = d\pi^* \nabla^S W_S$ pairs with $Y = J_z U + Z$ to give $U \cdot \nabla^S W_S$, the reference-volume error cancels as well. Pairing $d\pi^* \nabla^S W_S$ with $Y$ via $P_T^c$ produces $B[\nabla^S W_S, U] = O(\varepsilon_i \rho_S^2 e)$, the vertical drift $O(L_i^2 |z|^2 \varepsilon_i \rho_S |Y|) \le C \varepsilon_i |z|^2 \rho_S$, and $O(\varepsilon_i \rho_S \sqrt{e}\, |z|)$. All other curved errors in $P_T : \nabla^{g_i}(J_z U)$ and $P_T : \nabla^{g_i} Z$, including the mixed derivative term $C L_i^2 |z|^2 \sqrt{e} |\nabla^S U| \le C \varepsilon_i |z|^2$, obey the same bound. Hence $E := P_T : \nabla^{g_i}(W_S Y) - m W_S$ satisfies \cite[eq. (7.5)]{Ope26b}:
+\begin{equation*}
+|E| \le C\varepsilon_i\Bigl(e(\rho_S^2 + |z|) + (a_i |z| + |z|^2)(1 + \rho_S) + \rho_S \sqrt{e}\,|z|\Bigr).
+\tag{6.18}
+\end{equation*}
+
+Let $\Phi_t(d) = (1 - d^2/t^2)_+^p$, $\Psi_t(d) = 2p(1 - d^2/t^2)_+^{p-1}$, and $I_i(X_0, t) = t^{-m}\int W_S \Phi_t(d)\, d\mu_i$. Testing $g_i$-stationarity with $W_S \Phi_t(d) Y$ and substituting (6.17) yields
+\[
+\dot{I}_i(X_0, t) = t^{-m}\int \biggl(\frac{\Psi_t}{t^2} W_S \langle Y, P_T^c G\rangle_{g_i} + \Phi_t E\biggr)\, d\mu_i.
+\]
+
+When $z \neq 0$, we have $\langle G, Z/|z|\rangle_{g_i} = \langle d\pi^* U + Z, Z/|z|\rangle_{g_i} = |z|$. Since $Z/|z| \in \mathcal{V}_q$ and $|P_T(Z/|z|)|_{g_i} \le \sqrt{e}$, it follows that
+\[
+|z| = \langle P_T^c G, Z/|z|\rangle_{g_i} + \langle G, P_T(Z/|z|)\rangle_{g_i} \le |P_T^c G|_{g_i} + C t \sqrt{e}
+\]
+for $d \le t \le l_*$, even with the corrected field $G = d\pi^* U + Z$. Using $|Y - G| \le C \varepsilon_i |z| \rho_S$ and absorbing adverse terms into $\frac{1}{2}|P_T^c G|^2/t^2$ as in \cite[eqs. (7.7)--(7.8)]{Ope26b} yields $\dot{I}_i(X_0, t) \ge -C \varepsilon_i t^{1-m}\int_{B_{Ct}(X_0)}(e_i + a_i^2)\, d\mu_i$. Put $c_\Phi := \int_{\mathbb{R}^m}(1 - |y|^2)_+^p\, dy$, so $\lim_{t \downarrow 0} I_i(X_0, t) = Q c_\Phi$. Given a bounded nonnegative continuous weight $g(X_0)$ and a cutoff $t_0 \in (0, l)$, integrate $\dot{I}_i(X_0, t)$ in $\log t$ from $t_0$ to $l$ and average against $g(X_0)\, d\sigma_i(X_0)$. Passing to $t_0 \downarrow 0$ by Fatou's Lemma on $g I_i \ge 0$ and applying Fubini's Theorem with $\int_0^l t^{s-m}\, dt < \infty$ ($s > m - 1$), we obtain
+\begin{equation*}
+\int g(X_0)\bigl(I_i(X_0, l) - Q c_\Phi\bigr)\, d\sigma_i(X_0) \ge -o(a_i^2).
+\tag{6.19}
+\end{equation*}
+
+\emph{Fixed-radius upper expansion, trace-only volume Jacobian cancellation, and completion.} Keep $l > 0$ fixed. For $X \in \operatorname{spt}\mu_i$ in the test region, write $y = \pi_i(X) \in S_i$ with $X = \exp_y^{g_i}(z_i)$ and let $y' \in S_i$ satisfy $\pi(X) = \Phi(y') \in S$. We prove uniformly over $X$ and $X_0 \in \operatorname{spt}\sigma_i$ that
+\begin{equation*}
+\operatorname{dist}_{S_i}(y', y) = o(a_i^2), \qquad |z(X)|_{g_i}^2 = |z_i(X) - \widetilde{w}(y)|_{g_i}^2 + o(a_i^2).
+\tag{6.20}
+\end{equation*}
+
+First, by the triangle inequality and uniform chart bounds, $\operatorname{dist}_{g_i}(\Phi(y'), \Phi(y)) \le \operatorname{dist}_{g_i}(\Phi(y'), X) + \operatorname{dist}_{g_i}(X, \Phi(y)) \le 2\operatorname{dist}_{g_i}(X, \Phi(y)) \le C a_i$, so $\operatorname{dist}_{S_i}(y', y) = O(a_i)$. Next, $y'$ minimizes $u \mapsto \frac{1}{2}\operatorname{dist}_{g_i}(X, \Phi(u))^2$ over $S_i$. At $u = y$, the differential is $d\Phi_y(v) = J_{\widetilde{w}(y)}(v) + D_{\widetilde{w}(y)}(\nabla^\perp_v \widetilde{w}(y))$ with $|\nabla^\perp_v \widetilde{w}(y)| \le C \varepsilon_i a_i |v|$ by (6.15), while in parallel coordinates along the normal fiber $\exp_y^{g_i}(N_y S_i)$, the minimizing geodesic from $\Phi(y) = \exp_y^{g_i}(\widetilde{w}(y))$ to $X = \exp_y^{g_i}(z_i)$ has initial velocity $z_i - \widetilde{w}(y) + O(L_i^2 a_i^3)$. Because $\langle z_i - \widetilde{w}(y), J_{\widetilde{w}(y)}(v)\rangle_{g_i} = O(L_i^2 a_i^3 |v|)$ (by Section 3.2) and the $O(L_i^2 a_i^3)$ velocity remainder pairs with the unit horizontal vector $J_{\widetilde{w}}(v)$ at order $O(L_i^2 a_i^3 |v|)$, the first variation of $u \mapsto \frac{1}{2}\operatorname{dist}_{g_i}(X, \Phi(u))^2$ at $u = y$ satisfies
+\[
+\bigl|\langle \dot{\gamma}_{\Phi(y)\to X}(0),\, d\Phi_y(v)\rangle_{g_i}\bigr| \le C\bigl(\varepsilon_i a_i^2 + L_i^2 a_i^3\bigr)|v| = o(a_i^2)|v|.
+\]
+
+On the $O(a_i)$ geodesic segment in $S_i$ joining $y$ to $y'$, the Hessian of $u \mapsto \frac{1}{2}\operatorname{dist}_{g_i}(X, \Phi(u))^2$ is uniformly convex ($g_{S_i} + O(\varepsilon_i a_i)$), forcing $\operatorname{dist}_{S_i}(y', y) = o(a_i^2)$. The Riemannian cosine law in normal coordinates at $y$ then gives $|z(X)|_{g_i}^2 = |z_i - \widetilde{w}(y)|_{g_i}^2 + O(L_i^2 a_i^4 + \operatorname{dist}_{S_i}(y', y)^2) = |z_i - \widetilde{w}(y)|_{g_i}^2 + o(a_i^2)$, proving (6.20).
+
+Now define the smooth compactly supported $C^2$ base functions on $S_i$ (as $p \ge 4$) by
+\[
+q(y) = W_S(\Phi(y))\Phi_l\bigl(\rho_S(\Phi(y), X_0)\bigr), \qquad q_\Psi(y) = W_S(\Phi(y))\Psi_l\bigl(\rho_S(\Phi(y), X_0)\bigr) \ge 0.
+\]
+
+By (6.20), Taylor expansion in $|z|^2$ gives
+\begin{equation*}
+I_i(X_0, l) = l^{-m}\int q(y)\, d\mu_i - \frac{l^{-m}}{2 l^2}\int q_\Psi(y)\, |z_i - \widetilde{w}(y)|_{g_i}^2\, d\mu_i + o(a_i^2).
+\tag{6.21}
+\end{equation*}
+
+Although the pulled-back metric $\Phi^* g_i$ differs from $g_{S_i}$ by $-2\langle A_{S_i}, \widetilde{w}\rangle_{g_i} + O(|\nabla^\perp \widetilde{w}|^2 + (|A_{S_i}|^2 + L_i^2)|w|^2 + L_i^2 |w|^2 |\nabla^\perp \widetilde{w}|) = O(\varepsilon_i a_i)$, the \textbf{volume Jacobian} of $\Phi : S_i \to S$ has sole linear term $-\langle H_{S_i, g_i}, \widetilde{w}\rangle_{g_i}$:
+\begin{equation*}
+\begin{aligned}
+\Phi^*(d\operatorname{vol}_S) &= \Bigl(1 - \langle H_{S_i, g_i}, \widetilde{w}\rangle_{g_i} + O\bigl((|A_{S_i}|^2 + L_i^2)|w|^2 + |\nabla^\perp \widetilde{w}|^2 + L_i^2 |w|^2 |\nabla^\perp \widetilde{w}|\bigr)\Bigr)\, d\operatorname{vol}_{S_i} \\
+&= \bigl(1 + o(a_i^2)\bigr)\, d\operatorname{vol}_{S_i},
+\end{aligned}
+\tag{6.22}
+\end{equation*}
+by (6.2) and (6.15). Exact integration $l^{-m}\int_S W_S \Phi_l(\rho_S)\, d\operatorname{vol}_S = c_\Phi$ pulled back along $\Phi$ via (6.22) removes the $O(\varepsilon_i a_i)$ metric distortion before expanding the mass defect:
+\begin{equation*}
+l^{-m}\int_{S_i} q(y)\, Q\, d\operatorname{vol}_{S_i}(y) = Q c_\Phi + o(a_i^2).
+\tag{6.23}
+\end{equation*}
+
+Subtracting (6.23) from (6.21) gives
+\[
+I_i(X_0, l) - Q c_\Phi = l^{-m}\int_{S_i} q(y)\, dM_i(y) - \frac{l^{-m}}{2 l^2}\int q_\Psi(y)\Bigl(|z_i|_{g_i}^2 + |\widetilde{w}(y)|_{g_i}^2 - 2\langle z_i, \widetilde{w}(y)\rangle_{g_i}\Bigr)\, d\mu_i + o(a_i^2).
+\]
+Discard the nonpositive term $-\frac{l^{-m}}{2 l^2}\int q_\Psi |\widetilde{w}|^2\, d\mu_i \le 0$. By (6.15), the maps $y \mapsto q_\Psi(y)\widetilde{w}(y)/a_i$ are $C^1$-equicontinuous and hence $C^0$-precompact. Weak convergence $a_i^{-1}(\pi_i)_\#(z_i \mu_i) \rightharpoonup 0$ therefore kills the cross term uniformly over $X_0 \in \operatorname{spt}\sigma_i$. Because $l^{-m} q \to \phi_{\operatorname{pr}_\Pi(X_0), l}$ and $l^{-m} q_\Psi \to \psi_{\operatorname{pr}_\Pi(X_0), l}$ uniformly, we get
+\[
+a_i^{-2}\bigl(I_i(X_0, l) - Q c_\Phi\bigr) \le \int \phi_{\operatorname{pr}_\Pi(X_0), l}\, dm - \frac{1}{2 l^2}\int \psi_{\operatorname{pr}_\Pi(X_0), l}\, d\nu + o(1) \qquad \text{uniformly for } X_0 \in \operatorname{spt}\sigma_i.
+\]
+Testing against any nonnegative continuous $g$ via (6.19) and passing to the limit establishes (6.13) on $\operatorname{spt}\sigma$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem 1.1]
+Take the open Euclidean disk $\Omega = B_4 \subset \Pi \cong \mathbb{R}^m$. By (6.3), it carries a nonzero height moment on $\overline{B}_3$, and the limiting Radon measures $(\nu, f, \beta, m)$ from Proposition 6.2 meet all local assumptions \cite[eqs. (8.2)--(8.4)]{Ope26b} with $\nu \neq 0$. By Proposition 6.3, the compact set $Z = \operatorname{spt}\sigma \subset \overline{B}_1 \subset \Omega$ satisfies \cite[eq. (8.5)]{Ope26b} at every center and every radius $0 < l < l_*$.
+
+The Euclidean measure-theoretic dimension reduction theorem \cite[Proposition 8.1]{Ope26b} then gives $\dim_{\mathcal{H}}(\operatorname{spt}\sigma) \le m - 1$. On the other hand, Proposition 6.3 provides a nonzero measure $\sigma$ with $\sigma(B_u(x)) \le C u^s$, so Frostman's Lemma implies $\dim_{\mathcal{H}}(\operatorname{spt}\sigma) \ge s > m - 1$. This contradiction shows $\dim_{\mathcal{H}_g}(\operatorname{Sing} V) \le m - 1$ (and $\dim_{\mathcal{H}_g}(\operatorname{Sing}_{\le Q_{\max}} V) \le m - 1$ in the finite-regularity setting of Theorem 1.4(2)).
+\end{proof}
+
+\section{Proofs of Theorems 1.3 and 1.4, and Sharpness Remarks}
+
+\subsection{Proof of Theorem 1.3 (\texorpdfstring{$f$}{f}-Stationary Varifolds, MCF Solitons, and Brakke Tangent Flows)}
+
+\begin{proof}[Proof of Theorem 1.3]
+Let $V$ be an $f$-stationary integral $m$-varifold in $(U, g)$ with $f \in C^\infty(U)$. By Proposition 2.2, $V$ is a stationary integral $m$-varifold in the smooth Riemannian manifold $(U, \tilde{g})$ where $\tilde{g} = e^{2f/m} g$. Applying Theorem 1.1 to $V$ in $(U, \tilde{g})$ yields $\dim_{\mathcal{H}_{\tilde{g}}}(\mathrm{Sing}_{\tilde{g}} V) \le m - 1$ and $\mathcal{H}^m_{\tilde{g}}(\mathrm{Sing}_{\tilde{g}} V) = 0$. By Proposition 2.2(3), $\mathrm{Sing}_g V = \mathrm{Sing}_{\tilde{g}} V$ has identical Hausdorff dimension and $\mathcal{H}^m$-nullity under $g$, proving the general $f$-stationary assertion.
+
+For part (1) on $(U, g) = (\mathbb{R}^{m+n}, g_{\mathrm{Eucl}})$, we specialize $f \in C^\infty(\mathbb{R}^{m+n})$ in Proposition 2.2(2):
+\begin{itemize}
+\item For an integral mean curvature flow self-shrinker varifold ($H_V + \frac{1}{2} x^\perp = 0$, i.e., $H_V = -\frac{1}{2} x^\perp$; compare \cite[Section 3, pp. 13--14]{CM12} in the hypersurface setting), set $f(x) = -\frac{1}{4}|x|^2$, so $\nabla f(x) = -\frac{1}{2} x$ and $(\nabla f(x))^\perp = -\frac{1}{2} x^\perp = H_V(x)$. Thus $V$ is stationary in the smooth Huisken conformal metric $\tilde{g} = e^{-|x|^2/(2m)} g_{\mathrm{Eucl}}$.
+\item For an integral translating soliton varifold moving with constant velocity $v \in \mathbb{R}^{m+n}$ ($H_V = v^\perp$; compare \cite[Section 3, Definition 3 and Proposition 2, pp. 7, 9--10]{HIMW19} for velocity $-e_{n+1}$), set $f(x) = \langle v, x \rangle$, so $(\nabla f(x))^\perp = v^\perp = H_V(x)$, and $V$ is stationary in the smooth Ilmanen metric $\tilde{g} = e^{2\langle v, x \rangle/m} g_{\mathrm{Eucl}}$.
+\item For an integral expanding soliton varifold ($H_V - \frac{1}{2} x^\perp = 0$, i.e., $H_V = +\frac{1}{2} x^\perp$), set $f(x) = +\frac{1}{4}|x|^2$, so $(\nabla f(x))^\perp = +\frac{1}{2} x^\perp = H_V(x)$, and $V$ is stationary in $\tilde{g} = e^{+|x|^2/(2m)} g_{\mathrm{Eucl}}$.
+\end{itemize}
+
+In all three cases, Theorem 1.1 applied to $(U, \tilde{g})$ yields $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$ and $\mathcal{H}^m(\mathrm{Sing}\,V) = 0$.
+
+For part (2), let $\{\mu_t\}_{t \in [0, T)}$ be an $m$-dimensional integral Brakke flow in $\mathbb{R}^{m+n}$ (so for almost every $t \in [0, T)$, $\mu_t = \|V_t\|$ is the weight measure of an integral $m$-varifold with locally bounded first variation, no singular part, and $H_{\mu_t} \in L^2_{\mathrm{loc}}(\mu_t)$; cf. \cite{Bra78}, \cite[Definition 2.1]{ST22}), let $(y, s) \in \mathbb{R}^{m+n} \times (0, T)$, and let $\{\nu_t\}_{t < 0}$ be any tangent flow at $(y, s)$ obtained along a dilation sequence $\lambda_i \downarrow 0$ with Radon-measure convergence $\mu_t^{(i)} \rightharpoonup \nu_t$ for every $t < 0$, where $\mu_t^{(i)}(A) := \lambda_i^{-m}\mu_{s + \lambda_i^2 t}(y + \lambda_i A)$.
+\begin{itemize}
+\item \emph{Case A (Global initial area-ratio bound \cite[eq. (6)]{Ilm95}):} If $\sup \{(\omega_m R^m)^{-1}\mu_0(B_R(x)) : x \in \mathbb{R}^{m+n},\, R > 0\} \le D_0 < \infty$, then \cite[Lemma 8, pp. 14--17]{Ilm95} gives $\nu_t(A) = (-t)^{m/2}\nu_{-1}((-t)^{-1/2} A)$ for every $t < 0$ (varifold dilation $V_t = (\eta_{0, (-t)^{-1/2}})_\# V_{-1}$), and $H_{\nu_t}(x) + \frac{x^\perp}{2(-t)} = 0$ holds $\nu_t$-almost everywhere for Lebesgue-almost every $t < 0$ (\cite[eq. (19), p. 16]{Ilm95}).
+\item \emph{Case B (Uniform local backward area-ratio bound):} Suppose more generally that $\sup \{R^{-m}\mu_t(B_R(x)) : t \in (s - r_1^2, s),\, x \in B_{r_1}(y),\, 0 < R < r_1\} \le D_1 < \infty$ for some $r_1 \in (0, \sqrt{s})$. Translate $(y, s)$ to $(0, 0)$, write $\tau = -t > 0$, let $G(x, t) := (4\pi\tau)^{-m/2}\exp(-|x|^2/(4\tau))$ be the $m$-dimensional backward heat kernel, and fix a smooth radial cutoff $\chi \in C^\infty_c(B_{r_1/2}(0))$ with $0 \le \chi \le 1$ and $\chi \equiv 1$ on $B_{r_1/4}(0)$. Inserting $\chi^2 G$ into the integrated Brakke inequality (\cite[Definition 2.1]{ST22}) and subtracting the first-variation identity $\int(\operatorname{div}_T X + H \cdot X)\, d\mu_t = 0$ tested against $X = \chi^2 G x / (2\tau)$ (equivalently testing against $-\chi^2 G x/(2\tau)$) yields the localized Huisken monotonicity inequality (cf. \cite[pp. 13--14]{Ilm95}) for all $-r_1^2/4 < t_1 < t_2 < 0$:
+\[
+\begin{aligned}
+\int \chi^2 G(\cdot, t_2)\, d\mu_{t_2} - \int \chi^2 G(\cdot, t_1)\, d\mu_{t_1} &\le -\int_{t_1}^{t_2}\int \chi^2 G\,\Bigl|H + \frac{x^\perp}{2\tau}\Bigr|^2 d\mu_t\, dt \\
+&\quad + \int_{t_1}^{t_2}\int 2\chi G\Bigl(\nabla\chi\cdot H - \frac{x^\top \cdot \nabla\chi}{2\tau}\Bigr)\, d\mu_t\, dt.
+\end{aligned}
+\]
+On $\operatorname{spt}(\nabla\chi) \subset \{r_1/4 \le |x| \le r_1/2\}$, $G(x, t) \lesssim \tau^{-m/2}\exp(-r_1^2/(64\tau))$, so the local area-ratio bound and Brakke's local space-time $L^2$ bound on $H$ make the second integral absolutely integrable up to $t = 0$. Hence $\lim_{t \uparrow 0}\int \chi^2 G(\cdot, t)\, d\mu_t$ exists and is finite. Along the rescaled flows $\mu_t^{(i)}$ ($\lambda_i \downarrow 0$), the local area-ratio bound dominates the Gaussian tails on $B_{r_1/(4\lambda_i)}(0)$ by a summable polynomial times $G$, so $\int G(x, t)\, d\nu_t(x)$ equals that constant for every $t < 0$, and $\{\nu_t\}_{t < 0}$ obeys the global bound $\sup \{R^{-m}\nu_t(B_R(x)) : t < 0,\, x \in \mathbb{R}^{m+n},\, R > 0\} \le D_1$. Applying localized monotonicity to $\{\nu_t\}_{t < 0}$ with $\chi_R(x) = \chi_1(x/R)$ on $[t_1, t_2] \subset (-\infty, 0)$, absorbing $2\chi_R \nabla\chi_R \cdot H$ into $\frac{1}{2}\chi_R^2 |H + x^\perp/(2\tau)|^2$ via Young's inequality, and sending $R \to \infty$ yields
+\[
+\int_{t_1}^{t_2}\int_{\mathbb{R}^{m+n}} G(x, t)\Bigl|H_{\nu_t}(x) + \frac{x^\perp}{2(-t)}\Bigr|^2 d\nu_t(x)\, dt = 0,
+\]
+so $H_{\nu_t}(x) + x^\perp/(2(-t)) = 0$ $\nu_t$-a.e. for a.e. $t < 0$. By \cite[p. 16]{Ilm95}, the rescaled measures $\tilde{\nu}_t(A) := (-t)^{-m/2}\nu_t(\sqrt{-t}\, A)$ are nonincreasing in $t < 0$ on nonnegative compactly supported tests while having constant integral against $G(\cdot, -1) > 0$; thus $\tilde{\nu}_t = \nu_{-1}$ for all $t < 0$, i.e. $\nu_t(A) = (-t)^{m/2}\nu_{-1}((-t)^{-1/2} A)$.
+\end{itemize}
+
+In either case, if $\{\nu_t\}_{t < 0} \equiv 0$ then $\mathrm{Sing}\,\nu_t = \emptyset$ trivially. Otherwise $\{\nu_t\}_{t < 0}$ is an integral Brakke flow (\cite[Definition 2.1]{ST22}; under Case A by \cite[Lemma 8]{Ilm95}, under Case B by hypothesis), so $\nu_t$ is integral with locally bounded absolutely continuous first variation for a.e. $t < 0$. Pick one $t_0 < 0$ where $\nu_{t_0}$ is the weight of an integral $m$-varifold $V_{t_0}$ with locally bounded first variation (no singular part) and $H_{V_{t_0}}(x) = -x^\perp/(2(-t_0))$. Then $V_{-1} := (\eta_{0, \sqrt{-t_0}})_\# V_{t_0}$ (weight $\nu_{-1} = (-t_0)^{-m/2}(x \mapsto (-t_0)^{-1/2} x)_\# \nu_{t_0}$) is an integral $m$-varifold with locally bounded first variation, no singular part, and $H_{V_{-1}}(x) = -\frac{1}{2} x^\perp$ $\nu_{-1}$-a.e. Part (1) applied to $V_{-1}$ gives $\dim_{\mathcal{H}}(\mathrm{Sing}\,\nu_{-1}) \le m - 1$ and $\mathcal{H}^m(\mathrm{Sing}\,\nu_{-1}) = 0$, and $V_t = (\eta_{0, (-t)^{-1/2}})_\# V_{-1}$ (weight $\nu_t(A) = (-t)^{m/2}\nu_{-1}((-t)^{-1/2} A)$) carries this to all $t < 0$.
+\end{proof}
+
+\subsection{Proof of Theorem 1.4 (Almgren--Pitts Min-Max Varifolds and Non-Circular Finite Metric Regularity)}
+
+\begin{proof}[Proof of Theorem 1.4]
+(1) Let $S \in \mathcal{IV}_m(M)$ be any stationary integral $m$-varifold in the closed smooth Riemannian manifold $(M^{m+n}, g)$---for instance, a min-max realization of the Gromov $p$-width $\omega_p^m(M, g)$ (see \cite{LMN18} for the codimension-one Weyl law and \cite[Theorem 1.2 and Definition 3.2]{GT26} for arbitrary-codimension realizations with $\mathrm{index}(S) \le pn$ in the non-$(pn+1)$-unstable sense; we use only stationarity of $S$, not existence or the sweepout convention of \cite[Section 2.2]{GT26}). Theorem 1.1 gives $\dim_{\mathcal{H}_g}(\mathrm{Sing}\,S) \le m - 1$ and $\mathcal{H}^m_g(\mathrm{Sing}\,S) = 0$ directly.
+
+(2) Fix $m, n \ge 1$ and $Q \ge 1$, choosing $J_{\mathrm{met}} = J_{\mathrm{met}}(m, n, Q)$ last in Section 2.1 above $j_{\mathrm{fit}}(q') = j_{\mathrm{center}}(q') + 1$, $k_0(q')$, $q(q') + 2$, $s(q') + 2$, and $j_{\mathrm{coeff}}(q')$ ($1 \le q' \le Q$). For $g \in C^{J_{\mathrm{met}}+2}(U)$, normal coordinates give $C^{J_{\mathrm{met}}}$ metric bounds and $\sum_{k=0}^{J_{\mathrm{met}}} \|\nabla^{g, k} R_g\|_{L^\infty} \le \Lambda_g < \infty$. These derivatives cover every local fit ($C^{j_{\mathrm{fit}}}$), glued center ($C^{j_{\mathrm{center}}}$), Fermi map ($C^{j_{\mathrm{fit}}-1}$ or $C^{j_{\mathrm{center}}-1}$), Sobolev inversion ($H^{s+2}$, $s + 2 \le J_{\mathrm{met}} - 10$), and slow physical dilation ($|\nabla^k R_{\tilde{g}_i}|$, $0 \le k \le J_{\mathrm{met}}$) across Sections 2--6.
+\begin{itemize}
+\item Take any density-$Q$ point $p$ satisfying the typical-point hypotheses of Theorem 1.2 (unique planar tangent $Q|\Pi|$ and $r^{-m}\|V\|_g(B_r^g(p)\cap\{\theta \neq Q\}) \to 0$). Proposition 5.2 yields $V \llcorner W = Q|\Sigma|$ on a neighborhood $W \ni p$, with $\Sigma \subseteq W$ an embedded $C^{j_{\mathrm{center}}}$ $g$-minimal $m$-submanifold. Locally in the smooth coordinate atlas of $M$, $\Sigma$ is a graph solving the $g$-minimal system whose coefficients depend smoothly on $g$ and $\partial g \in C^{J_{\mathrm{met}},\alpha}_{\mathrm{loc}}(U)$ ($0 < \alpha < 1$). Interior Schauder bootstrapping then raises $\Sigma$ to $C^{J_{\mathrm{met}}+2,\alpha}_{\mathrm{loc}}$ for every $0 < \alpha < 1$.
+\item The set $\mathrm{Sing}_{\le Q} V = \mathrm{Sing}\,V \cap \{\Theta^m_g(\mu, \cdot) \le Q\}$ is Borel. Choosing the compact subset $K \subset \mathrm{Sing}_{\le Q} V$ in Section 6 forces every density level selected in the opening step of Proposition 6.1 to be an integer $Q' \le Q$, which uses only $g \in C^{J_{\mathrm{met}}(m, n, Q)+2}(U)$ (with no density cap on nearby points outside $K$). Thus $\dim_{\mathcal{H}_g}(\mathrm{Sing}_{\le Q} V) \le m - 1$ and $\mathcal{H}^m_g(\mathrm{Sing}_{\le Q} V) = 0$.
+\end{itemize}
+\end{proof}
+
+\subsection{Sharpness and Geometric Boundary Remarks}
+\begin{enumerate}
+\item \textbf{Sharpness in Every Dimension and Codimension:} In every dimension $m \ge 1$ and codimension $n \ge 1$, the union $V = |\Pi_1| + |\Pi_2|$ of two distinct $m$-planes $\Pi_1, \Pi_2 \subseteq \mathbb{R}^{m+n}$ meeting along an $(m - 1)$-plane $L = \Pi_1 \cap \Pi_2$ is a stationary integral $m$-varifold with $\mathrm{Sing}\,V = L$, attaining $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) = m - 1$. On the compact round sphere $S^{m+n}$, the union $V = |S^m_1| + |S^m_2|$ of two distinct totally geodesic $m$-spheres intersecting along a totally geodesic $(m - 1)$-sphere $S^{m-1}$ likewise gives a closed global stationary integral $m$-varifold attaining $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) = m - 1$.
+\item \textbf{Exact Sharpness Against Bounded Mean Curvature:} Theorems 1.1--1.3 fail when one assumes only bounded generalized mean curvature $H_V \in L^\infty$. In Brakke's example \cite[Section 6.1, pp. 162--163]{Bra78} (cf. \cite[pp. 2--3]{BDD25}), replacing a double plane by dense bent-catenoid necks leaves a positive-area set of double-density points without local embeddedness despite bounded mean curvature. More simply, let $K \subset B_1 \subset \mathbb{R}^m$ be a nowhere dense closed set with $\mathcal{H}^m(K) > 0$, and let $\varphi \in C^\infty_c(B_2)$ be a nonnegative smooth function whose zero set in $B_1$ equals $K$ (obtained by multiplying a smooth nonnegative function vanishing on $K$ by a cutoff equal to $1$ on $B_1$). Then $V = |\mathbb{R}^m \times \{0\}| + |\operatorname{graph}(\varphi)|$ in $\mathbb{R}^{m+1}$ has bounded generalized mean curvature, yet every density point of $K$ lies in $\mathrm{Sing}\,V$ and even satisfies the hypotheses of Theorem 1.2. By Theorem 1.3, once $H_V = (\nabla^g f)^\perp$ comes from a smooth variational weight (including MCF self-shrinkers and solitons), conformal stationarity recovers $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$.
+\item \textbf{Compatibility with Curved Topological Accumulation:} For every $m \ge 3$, De Lellis, Hirsch, Lihn, and Spolaor \cite[Theorem 1.1 and Remark 4.2]{DHLS26} build smooth Riemannian $(m + 1)$-manifolds with stationary integral $m$-varifolds that are properly immersed smooth minimal hypersurfaces away from a singular point $p$ carrying a flat multiplicity-$2$ tangent plane and infinite topology accumulating at $p$ (via non-embedded necks). Since the multiplicity-$1$ defect ratio at $p$ tends to $2\omega_m \neq 0$, Theorem 1.2 does not apply at $p$, whereas Theorem 1.1 holds across all such examples.
+\end{enumerate}
+
+\section{Discussion}
+
+Theorems~\ref{thm:main-dim}--\ref{thm:minmax-finite} move the codimension-one singular-set bound for stationary integral varifolds beyond Euclidean space and round spheres. They cover arbitrary smooth Riemannian manifolds, smoothly weighted conformal geometries, mean curvature flow solitons, Brakke tangent flows, and higher-codimension Almgren--Pitts min-max minimal varifolds. In contrast to Brakke's counterexamples \cite{Bra78}, where bounded generalized mean curvature $H_V \in L^\infty$ allows singular sets of positive $\mathcal{H}^m$-measure, Theorem~\ref{thm:f-stationary} shows that any smooth variational weight $H_V = (\nabla^g f)^\perp$ restores $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$ via conformal stationarity.
+
+Several natural problems stay open. First, Theorem~\ref{thm:main-dim} bounds only the Hausdorff dimension and does not settle whether $\mathrm{Sing}\,V$ is countably $(m-1)$-rectifiable or has locally finite $\mathcal{H}^{m-1}$-measure. Second, the finite metric regularity $g \in C^{J_{\mathrm{met}}(m, n, Q)+2}$ in Theorem~\ref{thm:minmax-finite}(2) grows with the density bound $Q$, because local $g$-minimal fitting and slow dilation consume a finite tower of curvature derivatives; whether $C^3$ or $C^{2,\alpha}$ suffices uniformly in $Q$ is open. Third, the curved multiplicity-$2$ examples of De Lellis, Hirsch, Lihn, and Spolaor \cite{DHLS26} accumulate infinite topology at isolated flat singular points inside $\dim_{\mathcal{H}}(\mathrm{Sing}\,V) \le m - 1$, raising the question of classifying tangent cones along the $(m - 1)$-dimensional singular stratum in curved spaces.
+
+\begin{openquestion}[Countable $(m-1)$-Rectifiability and Local $\mathcal{H}^{m-1}$-Finiteness]\label{oq:rectifiability}
+For a stationary integral $m$-varifold $V$ in a smooth Riemannian manifold $(M^{m+n}, g)$, is the interior singular set $\mathrm{Sing}\,V$ countably $(m - 1)$-rectifiable, and does it have locally finite $\mathcal{H}^{m-1}_g$-measure?
+\end{openquestion}
+
+\begin{openquestion}[Optimal Finite Metric Regularity]\label{oq:metric-reg}
+Does $\dim_{\mathcal{H}_g}(\mathrm{Sing}\,V) \le m - 1$ hold uniformly across all multiplicities for stationary integral $m$-varifolds in $C^3$ (or $C^{2,\alpha}$) Riemannian manifolds $(M^{m+n}, g)$, without fixing a density bound $Q$?
+\end{openquestion}
+
+By Proposition~\ref{prop:conformal}, every smoothly weighted $f$-stationary integral $m$-varifold is stationary for the conformal metric $\tilde{g} = e^{2f/m}g$. Any structural theorem on the $(m - 1)$-dimensional singular stratum in smooth Riemannian manifolds therefore carries over directly to higher-codimension mean curvature flow self-shrinkers and Brakke tangent flows:
+
+\begin{conjecture}[Structure of the Top-Dimensional Singular Stratum for Curved Stationary and Self-Shrinker Varifolds]\label{conj:top-stratum}
+Let $(M^{m+n}, g)$ be a smooth Riemannian manifold and let $V$ be a stationary or $f$-stationary integral $m$-varifold in $(M^{m+n}, g)$ ($f \in C^\infty(M)$). Then $\mathrm{Sing}\,V$ is countably $(m - 1)$-rectifiable, and away from a set of $\mathcal{H}^{m-1}_g$-measure zero every tangent cone to $V$ along $\mathrm{Sing}\,V$ is a finite union of half-$m$-planes meeting along a common $(m - 1)$-dimensional spine.
+\end{conjecture}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bra78]{Bra78}
+K.~A. Brakke, \emph{The Motion of a Surface by Its Mean Curvature}, Mathematical Notes \textbf{20}, Princeton University Press, Princeton, NJ, 1978.
+
+\bibitem[BDD25]{BDD25}
+C.~Brena, S.~Decio, and C.~De~Lellis, \emph{Remarks and conjectures on stationary varifolds}, Rend.\ Lincei Mat.\ Appl.\ \textbf{36} (2025), no.~3, 409--443, arXiv:2503.00651v1.
+
+\bibitem[BDF25]{BDF25}
+C.~Brena, C.~De~Lellis, and F.~Franceschini, \emph{$C^\infty$ rectifiability of stationary varifolds}, preprint (2025), arXiv:2503.00649v1.
+
+\bibitem[CM12]{CM12}
+T.~H. Colding and W.~P. Minicozzi~II, \emph{Generic mean curvature flow I; generic singularities}, Ann.\ of Math.\ (2) \textbf{175} (2012), no.~2, 755--833, arXiv:0908.3788v1.
+
+\bibitem[DHLS26]{DHLS26}
+C.~De~Lellis, J.~Hirsch, Z.~Lihn, and L.~Spolaor, \emph{Stationary varifolds with singularities II}, preprint (September 17, 2026), arXiv:2609.20647v1.
+
+\bibitem[DS16a]{DS16a}
+C.~De~Lellis and E.~Spadaro, \emph{Regularity of area minimizing currents II: center manifold}, Ann.\ of Math.\ (2) \textbf{183} (2016), no.~2, 499--575, arXiv:1306.1191v5.
+
+\bibitem[DS16b]{DS16b}
+C.~De~Lellis and E.~Spadaro, \emph{Regularity of area minimizing currents III: blow-up}, Ann.\ of Math.\ (2) \textbf{183} (2016), no.~2, 577--617, arXiv:1306.1194v4.
+
+\bibitem[GT26]{GT26}
+M.~Gaudet and T.~Talipov, \emph{Morse index of min--max stationary integral varifolds}, preprint (January 6, 2026), arXiv:2601.02860v1.
+
+\bibitem[HS24]{HS24}
+J.~Hirsch and L.~Spolaor, \emph{Dimension of the singular set for 2-valued stationary Lipschitz graphs}, Duke Math.\ J.\ \textbf{175} (2026), no.~8, 1453--1518, arXiv:2401.00279v1.
+
+\bibitem[HIMW19]{HIMW19}
+D.~Hoffman, T.~Ilmanen, F.~Mart\'in, and B.~White, \emph{Notes on translating solitons for Mean Curvature Flow}, in \emph{Minimal Surfaces: Integrable Systems and Visualisation}, Springer Proc.\ Math.\ Stat., Springer, 2021, pp.~147--168, arXiv:1901.09101v4.
+
+\bibitem[Ilm95]{Ilm95}
+T.~Ilmanen, \emph{Singularities of Mean Curvature Flow of Surfaces}, preprint (1995), arXiv:2601.21133v1 (January 29, 2026).
+
+\bibitem[Kol26]{Kol26}
+S.~Kolasi\'nski, \emph{Rectifiability of every finite order for stationary integral varifolds}, preprint (September 17, 2026), arXiv:2609.19979v1.
+
+\bibitem[KMW26]{KMW26}
+B.~Krummel, P.~Minter, and N.~Wickramasekera, \emph{A branch set stratification for stationary varifolds with epsilon-regularity}, preprint (June 1, 2026), arXiv:2606.01511v1.
+
+\bibitem[LMN18]{LMN18}
+Y.~Liokumovich, F.~C. Marques, and A.~Neves, \emph{Weyl law for the volume spectrum}, Ann.\ of Math.\ (2) \textbf{187} (2018), no.~3, 933--961, arXiv:1607.08721v2.
+
+\bibitem[NV20]{NV20}
+A.~Naber and D.~Valtorta, \emph{The singular structure and regularity of stationary varifolds}, J.\ Eur.\ Math.\ Soc.\ \textbf{22} (2020), no.~10, 3305--3382, arXiv:1505.03428v4.
+
+\bibitem[Ope26a]{Ope26a}
+OpenAI, \emph{Almost-everywhere regularity of stationary integral varifolds}, preprint (September 23, 2026), pinned GitHub permalink\par\noindent
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Almost-everywhere-regularity-of-stationary-integral-varifolds-September-23-2026/paper.pdf}
+
+\bibitem[Ope26b]{Ope26b}
+OpenAI, \emph{A Codimension-One Bound for the Singular Set of a Stationary Integral Varifold}, preprint (October 5, 2026), pinned GitHub permalink\par\noindent
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-Codimension-One-Bound-for-the-Singular-Set-of-a-Stationary-Integral-Varifold-October-5-2026/varifold-singular-dimension.pdf}
+
+\bibitem[ST22]{ST22}
+S.~Stuvard and Y.~Tonegawa, \emph{End-time regularity theorem for Brakke flows}, Math.\ Ann.\ \textbf{390} (2024), no.~3, 3317--3353, arXiv:2212.07727v2.
+
+\end{thebibliography}
+
+\end{document}
