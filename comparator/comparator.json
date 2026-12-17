@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RiemannianVarifoldRegularity",
+  "definition_names": [],
+  "theorem_names": [
+    "RiemannianVarifoldRegularity.noncircular_regularity_hierarchy_and_slow_dilation",
+    "RiemannianVarifoldRegularity.lem_2_1_monotonicity_ode_and_mvi_core",
+    "RiemannianVarifoldRegularity.hausdorff_dimension_frostman_bilipschitz_and_sharpness",
+    "RiemannianVarifoldRegularity.prop_2_2_conformal_f_stationarity_and_solitons",
+    "RiemannianVarifoldRegularity.sec_3_block_projection_polar_frame_and_s2_witness",
+    "RiemannianVarifoldRegularity.prop_3_1_riemann_bianchi_codazzi_cancellation",
+    "RiemannianVarifoldRegularity.prop_5_2_frequency_inequality_and_height_contradiction",
+    "RiemannianVarifoldRegularity.prop_6_3_adapted_radial_test_centers_and_fubini",
+    "RiemannianVarifoldRegularity.nv_individual_varifold_interfaces",
+    "RiemannianVarifoldRegularity.nv_joint_varifold_interface",
+    "RiemannianVarifoldRegularity.thm_1_1_riemannian_singular_dim_and_ae_regularity",
+    "RiemannianVarifoldRegularity.thm_1_2_riemannian_mult_q_local_regularity",
+    "RiemannianVarifoldRegularity.thm_1_3_f_stationary_and_mcf_solitons",
+    "RiemannianVarifoldRegularity.thm_1_3_part2_brakke_tangent_flows",
+    "RiemannianVarifoldRegularity.thm_1_4_minmax_and_noncircular_finite_metric_regularity",
+    "RiemannianVarifoldRegularity.sec_4_to_6_signed_excess_and_blowup_pipeline"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

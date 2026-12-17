@@ -28,20 +28,27 @@
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \title[Regularity of Stationary Integral Varifolds in Curved Manifolds]{Generalized Minimal Surfaces Are Smooth Almost Everywhere in Every Curved Space and Dimension}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 14, 2026. This version: December 15, 2026.}
+\dedicatory{\normalfont\footnotesize First version: December 14, 2026.\textsuperscript{\normalfont 1}\quad This version: December 17, 2026.}
 \subjclass[2020]{Primary 49Q15; Secondary 53A10, 53E10, 28A75}
 \keywords{stationary integral varifolds, singular set, Riemannian manifolds, mean curvature flow self-shrinkers, Almgren--Pitts min-max theory}
 
 \begin{document}
 
 \begin{abstract}
-Allard's 1972 regularity theorem shows that a stationary integral $m$-varifold is smooth on an open dense set, yet whether its interior singular set can have positive $m$-dimensional measure in a curved manifold has remained open without stability or minimizing assumptions. We prove that in any smooth Riemannian manifold $(M^{m+n}, g)$, every stationary integral $m$-varifold satisfies $\dim_{\mathcal{H}_g}(\mathrm{Sing}\,V) \le m - 1$ and hence $\mathcal{H}^m_g(\mathrm{Sing}\,V) = 0$, with no stability, minimizing, orientability, density, or codimension hypotheses. We also prove the Riemannian multiplicity-$Q$ local regularity criterion. By conformal equivalence, the same codimension-one bound follows for every smoothly weighted ($f$-stationary) integral varifold (including higher-codimension mean curvature flow self-shrinkers, solitons, and negative-time slices of Brakke tangent flows) and for higher-codimension Almgren--Pitts min-max minimal varifolds.
+Allard's 1972 regularity theorem shows that a stationary integral $m$-varifold is smooth on an open dense set, yet whether its interior singular set can have positive $m$-dimensional measure in a curved manifold has remained open without stability or minimizing assumptions. We prove that in any smooth Riemannian manifold $(M^{m+n}, g)$, every stationary integral $m$-varifold satisfies $\dim_{\mathcal{H}_g}(\mathrm{Sing}\,V) \le m - 1$ and hence $\mathcal{H}^m_g(\mathrm{Sing}\,V) = 0$, with no stability, minimizing, orientability, density, or codimension hypotheses. We also prove the Riemannian multiplicity-$Q$ local regularity criterion. By conformal equivalence, the same codimension-one bound follows for every smoothly weighted ($f$-stationary) integral varifold (including higher-codimension mean curvature flow self-shrinkers, solitons, and negative-time slices of Brakke tangent flows) and for higher-codimension Almgren--Pitts min-max minimal varifolds. Core structural steps of the proofs are verified in Lean.\footnotemark[2]
 \end{abstract}
 
 \maketitle
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-15, 09:42:09 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_riemannian-varifold-regularity}).
+\chronitem 2026-12-15, 09:46:45 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25230904}{doi:10.5281/zenodo.25230904} (latest version at \href{https://doi.org/10.5281/zenodo.25230903}{doi:10.5281/zenodo.25230903}).
+\chronitem 2026-12-15, 09:53:49 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.02328v1}{hexagon:2612.02328v1} (published live at 12:00:35 UTC the same day).
+\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_riemannian-varifold-regularity/tree/v2/lean}).}
+\footnotetext[2]{Core structural steps of this paper's proofs are formalized in the Lean~4 proof assistant (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_riemannian-varifold-regularity/tree/v2/lean}). Details: 16 statements are formalized. Ten are proved outright: the key identities and estimates behind Lemma~\ref{lem:monotonicity} and Propositions~\ref{prop:conformal}, \ref{prop:horiz-fv}, \ref{prop:proj-jac}, \ref{prop:center-freq} and~\ref{prop:fermi-shift}, the block-projection algebra and the $S^2 \times \mathbb{R}$ non-orthogonality witness of Section~3, the explicit non-circular regularity thresholds, the Hausdorff-measure facts used for Theorem~\ref{thm:main-dim} (Frostman's lemma, local bi-Lipschitz invariance, and two-plane sharpness), and two witnesses showing that all stated inputs can hold at once. The other six, namely Theorems~\ref{thm:main-dim}--\ref{thm:minmax-finite} and the chain of Sections~4--6, are proved from explicitly stated inputs, among them the cited results of \cite{Ope26a,Ope26b,BDD25,NV20,Ilm95,ST22,GT26,LMN18}. A companion development (zero custom \mbox{axioms}; checked with Lean's kernel checker, building on the TauCeti Riemannian-geometry library; Lean source: \url{https://github.com/david44hello/paper_riemannian-varifold-regularity/tree/v2/lean_tauceti}) proves 23 further statements outright, among them the Vitali density transfer, the chart-distance bi-Lipschitz transfer, the Levi-Civita curvature cancellations of Proposition~\ref{prop:horiz-fv}, geodesic normal balls, and the gradient splitting of Proposition~\ref{prop:conformal}. Fermi-coordinate Jacobi expansions, the varifold first-variation calculus, elliptic inversion, center-manifold gluing, heat-semigroup estimates, Euclidean dimension reduction, and Brakke-flow compactness remain outside the formalization.}
 
 \section{Introduction}
 
@@ -1294,7 +1301,7 @@ Let $(M^{m+n}, g)$ be a smooth Riemannian manifold and let $V$ be a stationary o
 \end{conjecture}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{99}
 

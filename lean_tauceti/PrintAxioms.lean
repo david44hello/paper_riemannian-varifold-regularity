@@ -1,0 +1,35 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import RiemannianVarifoldRegularityTauCeti
+
+-- Module 1: Vitali Density Transfer & Proposition 5.2 Positive-Height Elimination (7 theorems)
+#print axioms RiemannianVarifoldRegularityTauCeti.height_cutoff
+#print axioms RiemannianVarifoldRegularityTauCeti.no_positive_height
+#print axioms RiemannianVarifoldRegularityTauCeti.density_cover
+#print axioms RiemannianVarifoldRegularityTauCeti.hausdorff_le_mass
+#print axioms RiemannianVarifoldRegularityTauCeti.null_singular_of_typical
+#print axioms RiemannianVarifoldRegularityTauCeti.density_to_ball_estimate
+#print axioms RiemannianVarifoldRegularityTauCeti.regularity_from_density_and_moments
+
+-- Module 2: Smooth Riemannian Manifold Conformal Transfer (6 theorems)
+#print axioms RiemannianVarifoldRegularityTauCeti.local_hausdorff_transfer
+#print axioms RiemannianVarifoldRegularityTauCeti.countable_distortion_cover
+#print axioms RiemannianVarifoldRegularityTauCeti.chart_distance_bound
+#print axioms RiemannianVarifoldRegularityTauCeti.mdiff_distance_bound
+#print axioms RiemannianVarifoldRegularityTauCeti.riemannian_transfer
+#print axioms RiemannianVarifoldRegularityTauCeti.conformal_manifold_singular_bound
+
+-- Module 3: Smooth-Manifold Levi-Civita Curvature Cancellations (5 theorems)
+#print axioms RiemannianVarifoldRegularityTauCeti.leviCivita_pair_symmetry
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_first_bianchi_vertical_variation
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_vertical_skew_trace_zero
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_cartan_codazzi_jacobi_cancellation
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_normal_ricci_jacobi_symm
+
+-- Module 4: Smooth Geodesic Normal Balls & Conformal Riemannian Gradient (5 theorems)
+#print axioms RiemannianVarifoldRegularityTauCeti.exists_geodesic_normal_ball
+#print axioms RiemannianVarifoldRegularityTauCeti.riemannianExp_local_diffeo_and_deriv_zero
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_mgradient_orthogonal_splitting
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_mgradient_exp_conformal
+#print axioms RiemannianVarifoldRegularityTauCeti.smooth_conformal_first_variation_integrand
