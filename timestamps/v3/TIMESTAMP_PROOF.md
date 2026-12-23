@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 03:24:27 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `47963718d47d81bdb63fe135734934de9d33844ce0d9c8ea3253ce7313c2df8d`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 03:24:21 UTC** (signed by DigiCert, serial `0xF1AF605969B3211375AD520E57BB40E5`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 03:24 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981270 at 2026-12-23 03:56:44 UTC** (block hash `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `47963718d47d81bdb63fe135734934de9d33844ce0d9c8ea3253ce7313c2df8d`) at **`2026-12-23 03:24:21 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `goel_riemannian_varifold_regularity_v3_frozen.pdf.tsr` certifies `goel_riemannian_varifold_regularity_v3_frozen.pdf` (SHA-256 `2be0cc8ddb777e92cb1fe789e9735bbec02590aba41c16e24fd0f1014e920b78`) at **`2026-12-23 03:24:21 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `47963718d47d81bdb63fe135734934de9d33844ce0d9c8ea3253ce7313c2df8d`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:24 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `goel_riemannian_varifold_regularity_v3_frozen.pdf.ots` certifies `goel_riemannian_varifold_regularity_v3_frozen.pdf` (SHA-256 `2be0cc8ddb777e92cb1fe789e9735bbec02590aba41c16e24fd0f1014e920b78`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:24 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `47963718d47d81bdb63fe135734934de9d33844ce0d9c8ea3253ce7313c2df8d`) — **Confirmed in Bitcoin block #981270 at `2026-12-23 03:56:44 UTC`** (block `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`).
+- **OpenTimestamps (`.ots`):** `goel_riemannian_varifold_regularity_v3_frozen.pdf.ots` certifies `goel_riemannian_varifold_regularity_v3_frozen.pdf` (SHA-256 `2be0cc8ddb777e92cb1fe789e9735bbec02590aba41c16e24fd0f1014e920b78`) — **Confirmed in Bitcoin block #981270 at `2026-12-23 03:56:44 UTC`** (block `00000000000000000001ebf01f7dd0538ecbb0bcbcbde857f33f7096a5a278e3`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25550603
